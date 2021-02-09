@@ -1,0 +1,48 @@
+==H3DAPI==
+H3DAPI depends on other libraries. Some of them are required for H3DAPI to compile others are optional. The build system used by H3DAPI will detect which libraries are installed on the system and only enable the features that the system can support. For Windows most libraries are included. Those missing must be downloaded, compiled and installed on the system used if that feature is desired. H3DAPI also depends on the libraries that HAPI use, see [[Dependencies#HAPI | below]] for more information.
+===Required Libraries===
+Without these H3DAPI will not build.
+* [http://glew.sourceforge.net GLEW] - Extended OpenGL functions.
+* [http://www.opengl.org OpenGL] - Installed on all systems. Used to render graphics.
+* [http://sources.redhat.com/pthreads-win32 Pthreads] - Included with Windows distribution, most probably installed on other systems.
+* [http://freeglut.sourceforge.net Freeglut] - Could also use GLUT but Freeglut is a better choice. Must be compiled with -fexceptions as a compiler flag to allow c++ exceptions.
+
+===Optional Libraries===
+Without these some features of H3DAPI will be disabled and some of the distributed examples will not work.
+* [http://xml.apache.org/xerces-c Xerces] - For parsing X3D-files.
+* [https://sourceforge.net/projects/ftgl/ FTGL] - For rendering fonts in OpenGL.
+* [https://www.openal.org/downloads/ OpenAL] - For sound in H3DAPI.
+* [https://curl.haxx.se/libcurl/c/ libcurl] - Used for handling urls.
+* [http://www.68k.org/~michael/audiofile libaudiofile] - For reading sound files.
+* [http://xiph.org/downloads libvorbis] - To read more sound files.
+* [http://xiph.org/downloads libogg] - Ogg vorbis sound file support.
+* [http://www.python.org Python] - For python scripting support.
+* [http://www.wxwidgets.org wxWidgets] - Needed for H3DViewer.
+* [http://freeimage.sourceforge.net FreeImage] - Used to read images.
+* [http://www.freetype.org FreeType] - Used by text nodes.
+* [http://www.3dconnexion.com 3dxware] - Used to communication with 3dxware devices. Used by SpaceWareSensorNode.
+* [http://developer.nvidia.com/object/cg_toolkit.html Cg] - Shading language for NVIDIA.
+* [https://developer.oculus.com/downloads/ Oculus SDK (OVRsdk)] - Used to add support for oculus rift.
+* [https://www.sixense.com/platform/software/ Sixense SDK] - Used to support razer hydra.
+* [https://www.zlib.net zlib] - To read packaged files
+* [http://teem.sourceforge.net/nrrd/index.html nrrd] - Used to read files in the nrrd format.
+* [https://dicom.offis.de/dcmtk.php.en DICOM Toolkit] - Used to read files in the DICOM format.
+* [http://www.openexr.com OpenEXR] - Used to read files in the OpenEXR format.
+
+==HAPI==
+HAPI depends on other libraries. Some of them are required for HAPI to
+compile others are optional. The build system used by HAPI will detect which
+libraries are installed on the system and only enable the features that the
+system can support. For Windows most libraries are included. Those missing must
+be downloaded, compiled and installed on the system used if that feature is
+desired. Note that not all haptics libraries does exists for all operating systems.
+===Required Libraries===
+Without these HAPI will not build.
+* [http://sources.redhat.com/pthreads-win32 Pthreads] - Included with Windows distribution, most probably installed on other systems.
+===Optional Libraries===
+Without these some features of HAPI will be disabled and some of the distributed examples will not work.
+* [http://www.wxwidgets.org wxWidgets] - Needed for the example HAPIDemo distributed with HAPI.
+* [http://www.opengl.org OpenGL] - Installed on all systems. When using OpenGL for graphics rendering this feature should be on in HAPI to make programming easier. Needed for the example FeedbackBufferCollectorExample distributed with HAPI.
+* [http://freeglut.sourceforge.net Freeglut] - Could also use GLUT but Freeglut is a better choice. Must be compiled with -fexceptions as a compiler flag to allow c++ exceptions. Used by the example FeedbackBufferCollectorExample distributed with HAPI.
+* [https://www.3dsystems.com/haptics-devices/openhaptics OpenHaptics] - For support of devices from SensAble. Obtained through SensAble. OpenHaptics is not open source.
+* [http://www.forcedimension.com/products/sdk/overview DHD-API/DRD-API] - For support of devices from ForceDimension. Obtained through ForceDimension.

@@ -1,0 +1,48 @@
+{| cellpadding="8" align="center"
+|- style="background:#099; color:white"
+| <center><strong><big>H3DAPI</big></strong></center>
+| <center><strong><big>HAPI</big></strong></center>
+| <center><strong><big>Toolkits</big></strong></center>
+|- style="vertical-align:top"
+|
+* [[What you can do with H3DAPI]]
+* [[H3DAPI Installation|Installation]]
+* [[Design concepts]]
+* [[Getting started with H3DAPI]]
+* [[Advanced H3DAPI programming]]
+* [[H3DAPI Tutorials]]
+* [[H3DAPI Python Interface]]
+* [[Haptic device settings in H3D]]
+* [[Further reading]]
+* [[H3DAPI FAQ|FAQ]]
+* [[License]]
+* [[H3DAPI Examples repository|Examples repository]]
+* [[Dependencies]]
+|
+* [[What you can do with HAPI]]
+* [[HAPI Installation|Installation]]
+* [[Getting started with HAPI]]
+* [[Advanced HAPI programming]]
+* [[HAPI FAQ|FAQ]]
+* [[License]]
+* [[HAPI Examples repository|Examples repository]]
+* [[Dependencies#HAPI|Dependencies]]
+|
+* [[Volume Haptics Toolkit]]
+* [[Candy]]
+* [[HVR]]
+* [[HART]]
+* [[Various useful nodes]]
+* [[MedX3D]]
+* [[H3DPhysics (RigidBodyPhysics)]]
+* [[UI]]
+* [[H3DNetworkUtils]]
+|- style="background:#099; color:white"
+| colspan="3" | <center><strong><big>Useful Information</big></strong></center>
+|-
+| colspan="3" | 
+Links
+* The company behind H3D API http://www.sensegraphics.com
+* AccuTrans 3D. Good tool for converting different 3d file formats to and from X3D. http://www.micromouse.ca/
+
+|}

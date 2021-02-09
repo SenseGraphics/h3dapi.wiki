@@ -1,0 +1,10 @@
+==Reading Materials==
+* [http://www.h3dapi.org/modules/judoc/ Manuals and doxygen for H3DAPI, VHTK and UI]
+* [http://www.web3d.org/x3d/specifications X3D Specification]
+* [http://www.cmake.org/HTML/Documentation.html CMake Documentation]
+* [https://gitlab.kitware.com/cmake/community/wikis/Home CMake Wiki]
+* [http://www.python.org/doc Python Documentation]
+* [http://www.cppreference.com C++ Reference]
+
+==Videos==
+[http://www.youtube.com/h3dapi H3DAPI on Youtube].
