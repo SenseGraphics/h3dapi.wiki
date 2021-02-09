@@ -80,29 +80,42 @@ assume it will work on other systems as well.
 
 1.  Open /etc/apt/sources.list as sudo. Use for example the terminal
     command
+
         sudo gedit /etc/apt/sources.list
+
 2.  At the end of that file, add the following
+
         deb ftp://www.h3dapi.org/pub/releases/linux/debian/ distro sensegraphics
+
     where "distro" is your Linux distribution. For Ubuntu 18.04 this is
     "bionic".
 3.  If you would like to make it easy to download the source, then also
     add
+
         deb-src ftp://www.h3dapi.org/pub/releases/linux/debian/ distro sensegraphics
+
 4.  Save the file and exit.
 5.  In terminal, write
+
         sudo apt-get update
+
     followed by
+
         sudo apt-get install h3dviewer
+
 6.  Select Yes for all questions about "not known debian package".
     Alternatively you might have to use the \[ trusted=yes \] option for
     the urls you added to sources.list. Note that this is really not a
     recommended approach by debian, but if you want our debian package
     you have to trust the package. To use the trusted option do the
     following
+
         deb [ trusted=yes ] ftp://www.h3dapi.org/pub/releases/linux/debian/ distro sensegraphics
+
 7.  When installation finished, write H3DViewer and H3DViewer will
     start.
 8.  If any of the H3D toolkits are desired, then write
+
         sudo apt-get install libh3dmedx3d libh3dphysics libh3dui
 
 Sadly we can not distribute H3DViewer with prebuilt OpenHaptics support
@@ -112,7 +125,9 @@ H3DAPI, and if so, do the following.
 1.  In terminal cd to a directory in which you want to download the
     source.
 2.  Write
+
         apt-get source libh3dapi libhapi libh3dutil libh3dmedx3d libh3dui libh3dphysics
+
 3.  The last three libs listed are only required if you need their
     features.
 4.  After download is finished you will have tar.gz files in your
@@ -128,110 +143,116 @@ H3DAPI, and if so, do the following.
 If you want to build H3DAPI on Linux yourself follow these steps.
 
 1.  Install version 2.8.7 or later of CMake. To do this on Ubuntu open a
-    terminal and write:
-      -   
-        `sudo apt-get install cmake`
+    terminal and write: `sudo apt-get install cmake`
 2.  Download the source for H3DAPI at <http://www.h3d.org>
 3.  Download the source for HAPI. Build and install HAPI on your system
-    since H3DAPI requires HAPI. See the [ HAPI Installation
+    since H3DAPI requires HAPI. See the [HAPI Installation
     guide.](HAPI_Installation#Installation_on_GNU.2FLinux "wikilink")
 
-\# H3DAPI depends on other libraries. The build system used by H3DAPI
-will detect which libraries are installed on the system and only enable
-the features that the system can support. If more features are desired
-the, corresponding library has to be installed. Note that some libraries
-are required for H3DAPI to compile. See the [ list of external
-libraries](Dependencies#H3DAPI "wikilink"). For linux, the library
-[fontconfig](http://www.fontconfig.org) is also needed.
+4. H3DAPI depends on other libraries. The build system used by H3DAPI
+   will detect which libraries are installed on the system and only enable
+   the features that the system can support. If more features are desired
+   the, corresponding library has to be installed. Note that some libraries
+   are required for H3DAPI to compile. See the [list of external
+   libraries](Dependencies#H3DAPI "wikilink"). For linux, the library
+   [fontconfig](http://www.fontconfig.org) is also needed.
 
-\#\* If using Ubuntu, several of these libraries can be obtained by
-using the apt-get feature. The first two debian packages are the C++
-compilers needed to compile H3DAPI. Note that several of these library
-packages might look a bit different from when this was originally
-written and might contains version numbers and such, it all depends on
-which Ubuntu version is used. We leave it up to the user to figure out
-the different nuances. In a terminal write:
+   If using Ubuntu, several of these libraries can be obtained by
+   using the apt-get feature. The first two debian packages are the C++
+   compilers needed to compile H3DAPI. Note that several of these library
+   packages might look a bit different from when this was originally
+   written and might contains version numbers and such, it all depends on
+   which Ubuntu version is used. We leave it up to the user to figure out
+   the different nuances. In a terminal write:
+   
+       sudo apt-get update; sudo apt-get install gcc g++ libftgl-dev libalut-dev
+       libopenal-dev libglew-dev libcurl4-openssl-dev libaudiofile-dev libfontconfig1-dev
+       libvorbis-dev python2.7-dev libfreeimage-dev libxi-dev libxmu-dev libxerces-c-dev
+       zlib1g-dev libdcmtk-dev libteem-dev libtiff5-dev libopenexr-dev libfreetype6-dev
+       libavcodec-dev libavformat-dev libswscale-dev libglu1-mesa-dev
+   
+   Freeglut can be obtained using the following commands(not sure if the
+  ` -fexceptions` build is still needed. It is to handle H3D exceptions
+   properly but perhaps the default freeglut installations are fine for
+   later versions of Ubuntu. In that case install freeglut3-dev):
+   
+       wget http://ovh.dl.sourceforge.net/sourceforge/freeglut/freeglut-2.4.0.tar.gz
+   
+       tar -xzvf freeglut-2.4.0.tar.gz
+   
+       cd freeglut-2.4.0
+   
+       ./configure CFLAGS="-fexceptions" CXXFLAGS="-fexceptions"
+   
+       make
+   
+       sudo make install
+   
+   Depending on which version of the gcc compiler is used, two lines in the
+   file freeglut\_joystick.c should be removed or uncommented before
+   compiling freeglut, otherwise the build will fail. In this link there is
+   a patch that does this <http://bugs.gentoo.org/131856>  
+     
+   To install WxWidgets (version 3.0) write:
+   
+       sudo apt-get install libwxgtk3.0-dev
 
-    sudo apt-get update; sudo apt-get install gcc g++ libftgl-dev libalut-dev
-    libopenal-dev libglew-dev libcurl4-openssl-dev libaudiofile-dev libfontconfig1-dev
-    libvorbis-dev python2.7-dev libfreeimage-dev libxi-dev libxmu-dev libxerces-c-dev
-    zlib1g-dev libdcmtk-dev libteem-dev libtiff5-dev libopenexr-dev libfreetype6-dev
-    libavcodec-dev libavformat-dev libswscale-dev libglu1-mesa-dev
-
-  
-Freeglut can be obtained using the following commands(not sure if the
--fexceptions build is still needed. It is to handle H3D exceptions
-properly but perhaps the default freeglut installations are fine for
-later versions of Ubuntu. In that case install freeglut3-dev):
-
-    wget http://ovh.dl.sourceforge.net/sourceforge/freeglut/freeglut-2.4.0.tar.gz
-
-    tar -xzvf freeglut-2.4.0.tar.gz
-
-    cd freeglut-2.4.0
-
-    ./configure CFLAGS="-fexceptions" CXXFLAGS="-fexceptions"
-
-    make
-
-    sudo make install
-
-Depending on which version of the gcc compiler is used, two lines in the
-file freeglut\_joystick.c should be removed or uncommented before
-compiling freeglut, otherwise the build will fail. In this link there is
-a patch that does this <http://bugs.gentoo.org/131856>  
-  
-To install WxWidgets (version 3.0) write:
-
-    sudo apt-get install libwxgtk3.0-dev
-
-1.  Now it is time to generate the make files. In the terminal change
+5.  Now it is time to generate the make files. In the terminal change
     directory to the H3DAPI/build directory and write:
+
         mkdir linux
+    
     The reason for creating a new directory called 'linux' is to easily
     remove all the cmake generated files in the future in case this is
     needed. Now change directory to the new 'linux' directory. Then
     write:
+    
         cmake ../
       
-    To build H3DAPI write: (tip: write "make -j3" if you have a core
-    duo, and "make -j5" for quads: faster)
+    To build H3DAPI write: (tip: write `make -j3` if you have a core
+    duo, and `make -j5` for quads: faster)
+    
         make
       
     To install H3DAPI write:
+
         sudo make install
       
     H3DAPI libraries are now installed on your system.
-2.  NOTE: This step is only important if you use H3D 2.3.0 or earlier.  
+6.  **NOTE:** This step is only important if you use H3D 2.3.0 or earlier.  
     There are two applications provided that can be used to load the
     example x3d-files provided. These applications are H3DLoad and
     H3DViewer. To build and install these programs do the following:
-      -   
-        Change folder to H3DAPI/H3DLoad/build.
-            mkdir linux
-            cd linux
-            cmake ../
-            sudo make install
+      
+    Change folder to H3DAPI/H3DLoad/build.
+    
+        mkdir linux
+        cd linux
+        cmake ../
+        sudo make install
           
-        Change folder to H3DAPI/H3DViewer/build
-            mkdir linux
-            cd linux
-            cmake ../
-            sudo make install.
+    Change folder to H3DAPI/H3DViewer/build
+        
+        mkdir linux
+        cd linux
+        cmake ../
+        sudo make install.
           
-        If only one of these applications is desired then only build and
-        install one of them.
-3.  To use the SettingGUI.py program located in the H3DAPI/settings
+    If only one of these applications is desired then only build and
+    install one of them.
+7.  To use the SettingGUI.py program located in the H3DAPI/settings
     folder the H3D\_ROOT environment variable needs to be set to the
     folder H3DAPI. When this is done the program can be started by
     navigating to the appropriate folder and write (make sure you have
     [wxPython installed](http://wxpython.org/download.php#binaries)):
+
         python SettingsGUI.py
       
     Without this program H3DLoad and H3DViewer will not be configured
     correctly for the examples provided.
-4.  Test your installation by changing directory to
+8.  Test your installation by changing directory to
     H3DAPI/example/x3dmodels/berk and write:
+
         H3DLoad berk.x3d
 
 ### Setting Up Runtime Environment
@@ -245,7 +266,9 @@ have to perform a few steps manually.
 
 1.  Create a folder for H3DAPI at your preferred location, e.g. under
     /usr/local/share on the Ubuntu distribution
+
         sudo mkdir /usr/local/share/h3dapi
+    
 2.  Copy the runtime parts of H3DAPI to your new h3dapi folder. That
     would be the "settings" folder and optionally also the "examples"
     folder. You may also create a "python" folder where you may add
@@ -253,19 +276,22 @@ have to perform a few steps manually.
 3.  For some Linux platforms you'll need to add the path /usr/local/lib
     to ldconfig, and for 64 bits platforms sometimes also
     /usr/local/lib64. This is done by writing
+    
         echo -e "/usr/local/lib\n/usr/local/lib64" | sudo tee /etc/ld.so.conf.d/locallib.conf
         sudo ldconfig
+
 4.  Make sure that /usr/local/bin is a part of the PATH variable in
     /etc/environment
 5.  Set H3D\_ROOT to the H3DAPI path you created earlier by writing
+
         echo export H3D_ROOT=/usr/local/share/h3dapi | sudo tee /etc/profile.d/h3dapi.sh
         sudo chmod 755 /etc/profile.d/h3dapi.sh
+
 6.  You may optionally add an index.urn file to the H3DAPI root. To this
     file you should add URN style short cuts to resources in the H3DAPI
-    folder. A good URN rule to add would be <urn:h3dapi>`:
-    /usr/local/share/h3dapi/` This way you can access Python scripts and
+    folder. A good URN rule to add would be `urn:h3dapi:/usr/local/share/h3dapi/` This way you can access Python scripts and
     images under the H3DAPI root using this shorter and more portable
-    URL <urn:h3dapi:python/TheScript.py>
+    URL `urn:h3dapi:python/TheScript.py`
 
 ## Installation on Mac OS
 
@@ -281,8 +307,10 @@ H3DAPI and hope that your version of OSX is supported.
 
 1.  Download and install MacPorts as instructed on
     <http://www.macports.org>.
-2.  Open a Terminal window and run the command "sudo port install
-    h3dviewer"
+2.  Open a Terminal window and run the command
+        
+        sudo port install h3dviewer
+    
 3.  An app called H3DViewer will now be installed.
 
 #### Do everything manually
@@ -297,7 +325,7 @@ on MacOS X follow these steps.
     version of XCode could be used or fix it in some other way.
 3.  Download the source for H3DAPI at <http://www.h3d.org>.
 4.  Download the source for HAPI. Build and install HAPI on your system,
-    see the [ HAPI installation guide](HAPI_Installation "wikilink").
+    see the [HAPI installation guide](HAPI_Installation "wikilink").
     H3DAPI requires HAPI to build.
 5.  H3DAPI depends on other libraries. The build system used by H3DAPI
     will detect which libraries are installed on the system and only
@@ -367,7 +395,9 @@ For Windows:
     repository to c:\\h3d using TortoiseSVN GUI:
     <https://svn.h3dapi.org/H3DAPI/metarepos/H3DCoreWin/trunk/H3D> or by
     the following command
+    
         svn checkout https://svn.h3dapi.org/H3DAPI/metarepos/H3DCoreWin/trunk/H3D
+    
 4.  On Windows it makes developing smoother if an official H3DAPI
     release is installed and the folders created by it are used to
     checkout the source in. The reason for this is to not have to
@@ -380,14 +410,10 @@ For Windows:
     ](H3DAPI_Installation#Installation_on_Windows "wikilink") above.
 
 For Linux:  
-\# Create a directory for the repository
+1. Create a directory for the repository: `mkdir H3D`
+2.  Checkout the latest code from the server
 
-\#: `mkdir H3D`
-
-1.  Checkout the latest code from the server
-      -   
-        ` svn checkout
-         `<https://svn.h3dapi.org/H3DAPI/metarepos/H3DCore/trunk/H3D>
+        svn checkout <https://svn.h3dapi.org/H3DAPI/metarepos/H3DCore/trunk/H3D>
 
 To build it, refer to the part [ Installation on GNU/Linux
 ](H3DAPI_Installation#Installation_on_GNU/Linux "wikilink") above.
@@ -409,7 +435,7 @@ listed below:
 Note that H3DPhysics used to be named RigidBodyPhysics. All the
 RigidBodyPhysics nodes are still there, in the new library.
 
-\=Step by step H3D Trunk compile & install with Visual Studio 15 (a.k.a.
+Step by step H3D Trunk compile & install with Visual Studio 15 (a.k.a.
 2017) This step by step assumes console command usage of CMake. It works
 just as well with CMake GUI.
 
@@ -418,12 +444,9 @@ just as well with CMake GUI.
     c:\\H3D\\External, c:\\H3D\\build
 3.  Checkout H3D to:
     <https://svn.h3dapi.org/H3DAPI/metarepos/H3DCoreWin/trunk/H3D>
-4.  In c:\\H3D\\build, run
-
-` cmake . -G "Visual Studio 15 2017"`
-
-1.  Double-click on "H3DCoreWin.sln" to open Visual Studio.
-2.  Now, choose "Release" instead of "Debug" in the Solutions
+4.  In c:\\H3D\\build, run `cmake . -G "Visual Studio 15 2017"`
+4.  Double-click on "H3DCoreWin.sln" to open Visual Studio.
+6.  Now, choose "Release" instead of "Debug" in the Solutions
     Configuration dropdown menu and then build (F7).
-3.  Make a cup of coffee...
-4.  Right-click on INSTALL and choose "build"
+7.  Make a cup of coffee...
+8.  Right-click on INSTALL and choose "build"
