@@ -1,3 +1,0 @@
-H3D API, HAPI and H3DUtil are released under a [http://www.gnu.org/licenses/ GPL] (GNU, GENERAL PUBLIC LICENSE) version 2 or later.
-
-For closed source commercial and academic use please contact [http://www.sensegraphics.com SenseGraphics AB] prior to application development.

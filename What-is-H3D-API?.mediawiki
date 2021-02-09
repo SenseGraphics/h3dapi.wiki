@@ -1,4 +1,0 @@
-H3D API is an open-source, cross-platform, scene-graph API . H3D is written entirely in C++ and uses
-OpenGL for graphics rendering and [[What_is_HAPI%3F|HAPI]] for haptics rendering.
-
-H3D API uses the [http://www.web3d.org X3D] standard for defining virtual environments and the [http://www.python.org Python] scripting language can be used for more dynamical features in the scene. Using X3D and Python application prototypes can rapidly be developed and using C++ they can be optimized and get more advanced features.
