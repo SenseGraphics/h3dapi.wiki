@@ -5,36 +5,36 @@
 | <center><strong><big>Toolkits</big></strong></center>
 |- style="vertical-align:top"
 |
-* [[What you can do with H3DAPI]]
-* [[H3DAPI Installation|Installation]]
-* [[Design concepts]]
-* [[Getting started with H3DAPI]]
-* [[Advanced H3DAPI programming]]
-* [[H3DAPI Tutorials]]
-* [[H3DAPI Python Interface]]
-* [[Haptic device settings in H3D]]
-* [[Further reading]]
-* [[H3DAPI FAQ|FAQ]]
+* [[What_you_can_do_with_H3DAPI]]
+* [[H3DAPI_Installation|Installation]]
+* [[Design_concepts]]
+* [[Getting_started_with_H3DAPI]]
+* [[Advanced_H3DAPI_programming]]
+* [[H3DAPI_Tutorials]]
+* [[H3DAPI_Python_Interface]]
+* [[Haptic_device_settings_in_H3D]]
+* [[Further_reading]]
+* [[H3DAPI_FAQ|FAQ]]
 * [[License]]
-* [[H3DAPI Examples repository|Examples repository]]
+* [[H3DAPI_Examples_repository|Examples repository]]
 * [[Dependencies]]
 |
-* [[What you can do with HAPI]]
-* [[HAPI Installation|Installation]]
-* [[Getting started with HAPI]]
-* [[Advanced HAPI programming]]
-* [[HAPI FAQ|FAQ]]
+* [[What_you_can_do_with_HAPI]]
+* [[HAPI_Installation|Installation]]
+* [[Getting_started_with_HAPI]]
+* [[Advanced_HAPI_programming]]
+* [[HAPI_FAQ|FAQ]]
 * [[License]]
-* [[HAPI Examples repository|Examples repository]]
+* [[HAPI_Examples_repository|Examples repository]]
 * [[Dependencies#HAPI|Dependencies]]
 |
-* [[Volume Haptics Toolkit]]
+* [[Volume_Haptics_Toolkit]]
 * [[Candy]]
 * [[HVR]]
 * [[HART]]
-* [[Various useful nodes]]
+* [[Various_useful_nodes]]
 * [[MedX3D]]
-* [[H3DPhysics (RigidBodyPhysics)]]
+* [[H3DPhysics_(RigidBodyPhysics)]]
 * [[UI]]
 * [[H3DNetworkUtils]]
 |- style="background:#099; color:white"
@@ -43,6 +43,4 @@
 | colspan="3" | 
 Links
 * The company behind H3D API http://www.sensegraphics.com
-* AccuTrans 3D. Good tool for converting different 3d file formats to and from X3D. http://www.micromouse.ca/
-
 |}
