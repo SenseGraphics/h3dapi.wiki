@@ -47,7 +47,7 @@ color = d['M'].diffuseColor
 mouse = d['S']
 </syntaxhighlight>
 
-In <code>mouse.py</code> we use the <code>createX3DNodeFromString</code> function to create the scene that we want. We have a Navigationinfo node of which type we set to <code>false</code> to disable navigation, a Shape with a Sphere geometry and a MouseSensor. The <code>createX3DNodeFromString</code> function returns the reference to the top Group node, which we store in the variable <code>root</code> and a dictionary of all the DEF-ed nodes in string, that we store in the variable <code>d</code>. The dictionary returned uses the DEF value as its key. Thus <code>d['M']</code> and {{d|['S']}} give us the Material node and MouseSensor node respectively.
+In <code>mouse.py</code> we use the <code>createX3DNodeFromString</code> function to create the scene that we want. We have a Navigationinfo node of which type we set to <code>false</code> to disable navigation, a Shape with a Sphere geometry and a MouseSensor. The <code>createX3DNodeFromString</code> function returns the reference to the top Group node, which we store in the variable <code>root</code> and a dictionary of all the DEF-ed nodes in string, that we store in the variable <code>d</code>. The dictionary returned uses the DEF value as its key. Thus <code>d['M']</code> and <code>d['S']</code> give us the Material node and MouseSensor node respectively.
 
 We then add <code>root</code> to the scene graph by appending it to the Group node that we have passed into the script as reference. We also get the <em>transparency</em> and <em>diffuseColor</em> fields and store them in <code>trans</code> and <code>color</code>, and define <code>mouse</code> to refer to the MouseSensor.
 

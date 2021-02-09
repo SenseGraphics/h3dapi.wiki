@@ -2,7 +2,7 @@ H3DAPI has a DeformableShape node that models a geometry that is deformable on c
 
 [[Image:deformableshape.jpg|thumb|center|340 px|Defromable shape.]]
 
-{{examplenote|path=H3DAPI/examples/DeformableShape}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>H3DAPI/examples/DeformableShape</code>''
 
 <syntaxhighlight lang="xml">
 <!!-- deform.x3d -->
@@ -53,7 +53,9 @@ if( di ):
 </syntaxhighlight>
 H3DAPI is built on the haptics API [[What_you_can_do_with_HAPI | HAPI]] that uses proxy-based algorithm for haptics rendering. In our example, we want the proxy to be drawn where the tracker is. The code exerpt above shows how this is done. We call the function getActiveDeviceInfo that returns the DeviceInfo of our scene. If the DeviceInfo is valid then we get a list of all the devices related to the DeviceInfo. The list is then iterated through, and for every device, the proxyWeighting is set to zero so that the position of the proxy is always the same as the tracker.
 
-{{info|note=More information on HAPI and proxy-based rendering available in the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf HAPI manual]}}
+
+'''info :''' More information on HAPI and proxy-based rendering available in the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf HAPI manual]
+
 
 <syntaxhighlight lang="python">
 #deform.py

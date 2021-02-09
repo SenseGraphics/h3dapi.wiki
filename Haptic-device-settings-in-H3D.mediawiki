@@ -52,13 +52,19 @@ To set up multiple 3D Systems devices in H3D, the following steps apply:
 </syntaxhighlight>
 </li>
 <li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
-{{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
+
+'''tip :''' It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.
+
 <li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
-{{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
+
+'''tip :''' H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)
+
 </ol>
 
 ==== Force Dimension ====
-{{warning|note=Dual setup for Force Dimension requires at least HAPI trunk (revision 440) or HAPI branch 1.0.1 (revision 441). This feature is not included in the releases H3DAPI 2.0 and HAPI 1.0.}}
+
+'''warning :''' Dual setup for Force Dimension requires at least HAPI trunk (revision 440) or HAPI branch 1.0.1 (revision 441). This feature is not included in the releases H3DAPI 2.0 and HAPI 1.0.
+
 To set up multiple Force Dimension devices in H3D, the following steps apply:
 <ol>
 <li>Create a new text file with DeviceInfo for multiple devices as in [[Haptic device settings in H3D#Using multiple devices|Using multiple devices]]. Example:
@@ -74,9 +80,13 @@ To set up multiple Force Dimension devices in H3D, the following steps apply:
 </syntaxhighlight>
 </li>
 <li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
-{{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
+
+'''tip :''' It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.
+
 <li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
-{{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
+
+'''tip :''' H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)
+
 </ol>
 
 ==== Novint ====
@@ -100,9 +110,13 @@ To set up multiple Novint Falcon devices in H3D, the following steps apply:
 </syntaxhighlight>
 </li>
 <li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
-{{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
+
+'''tip :''' It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.
+
 <li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
-{{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
+
+'''tip :''' H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)
+
 </ol>
 
 

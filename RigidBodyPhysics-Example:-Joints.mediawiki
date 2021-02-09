@@ -3,7 +3,7 @@
 This series of examples shows you how to you joints in [[H3DPhysics (RigidBodyPhysics)]].
 1 thing to notice is that the way RigidBodyPhysics is designed is very similar to that of ODE.
 
-{{examplenote|path=RigidBodyPhysics/examples/joints/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>RigidBodyPhysics/examples/joints/</code>''
 
 ===BallJoint===
 ===SliderJoint===

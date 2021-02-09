@@ -75,8 +75,6 @@ Table 5.8 in 5.2.6 Root Node Handling is mapped to X3DScene functions addRootNod
 == Other ==
 * Table 7.80: ComponentInfo -> ProtoDeclaration
 * How do one get hold of a X3DField object? Where is this object defined?
-* Why are there no SFVec4f, SFVec4d? [[User:Xo.qhuy|Xo.qhuy]] 03:52, 24 February 2010
-* Section 7.6.4.3: Why does `array` property also include width, height and comp. This is not consistent with its definition in constructor. [[User:Xo.qhuy|Xo.qhuy]] 09:15, 26 February 2010
 
 = RigidBodyPhysics =
 * What is is the set_contacts field in RigidBodyCollection for?

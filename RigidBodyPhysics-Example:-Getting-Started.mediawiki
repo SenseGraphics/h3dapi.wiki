@@ -1,7 +1,7 @@
 [[Image:rbp_gettingstarted.png|thumb]]
 Welcome to the very first example of H3DAPI [[H3DPhysics (RigidBodyPhysics)]] (RBP), in this example we'll show you how to add physics-enabled simulation to current geometry nodes. The example displays 2 objects: a ground and a panel. When you press 'G', RBP is enabled and the panel (according to law of gravitation) falls down to the ground.
 
-{{examplenote|path=RigidBodyPhysics/examples/gettingstarted/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>RigidBodyPhysics/examples/gettingstarted/</code>''
 
 
 ==The example==

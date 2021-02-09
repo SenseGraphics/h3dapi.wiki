@@ -10,7 +10,7 @@ H3DAPI implements six types of force effects:
 
 All the force effects nodes in H3DAPI inherit from H3DForceEffect which only contains the <em>metadata</em> field, and thus is the only field common to all force effects node. We will go through examples for the first five effects here.
 
-{{examplenote|path=H3DAPI/examples/ForceEffects/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>H3DAPI/examples/ForceEffects/</code>''
 
 ==Force field==
 A force field adds a constant force to the scene. Force fields are added with the ForceField node, which has only one field of its own: <em>force</em>, an SFVec3f typed field that specifies the force to render.
@@ -149,7 +149,9 @@ As its name suggests, the position function effect creates a force in the scene 
 </syntaxhighlight>
 <em>xFunction</em>, <em>yFunction</em> and <em>zFunction</em> are of type SFFunctionNode. In this example GeneralFunction is used as the value to each field. GeneralFunction takes a string of needed function in its <em>function</em> field and a string indicating the parameters on the function. In this case we specify the functions f<sub>1</sub>=10y, f<sub>2</sub>=0 and f<sub>3</sub>=0, which eventually determines the force of the effect to be <strong>F</strong> = <10y, 0, 0>.
 
-{{info|note=The source code for this example contains additional interfacing with ToggleGroup. ToggleGroup is discussed in [[Force effects#Magnetic geometry effect|Magnetic geometry effect]] above and will not be repeated here for purpose of brevity.}}
+
+'''info :''' The source code for this example contains additional interfacing with ToggleGroup. ToggleGroup is discussed in [[Force effects#Magnetic geometry effect|Magnetic geometry effect]] above and will not be repeated here for purpose of brevity.
+
 
 
 ==Time function effect==

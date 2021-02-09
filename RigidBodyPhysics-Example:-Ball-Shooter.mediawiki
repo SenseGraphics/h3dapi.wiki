@@ -3,7 +3,7 @@ This simple application demonstrates the use of [[H3DPhysics (RigidBodyPhysics)]
 
 Please make sure you're familiar with RigidBodyPhysics X3D syntax and logic by checking the basic [[RigidBodyPhysics#Examples|RigidBodyPhysics examples]] before reading on.
 
-{{examplenote|path=RigidBodyPhysics/examples/ballshooter/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>RigidBodyPhysics/examples/ballshooter/</code>''
 
 
 ==Analysis==
@@ -19,7 +19,7 @@ So what kind of objects (or more technical term, geometry nodes) do we need?
 ==Writing the X3D code==
 ''Variable prefix convention: rb (RigidBody node), trns (Transform node), shp (Shape node), gfx (Geometry node),''
 We start with the x3d nodes. Among those above, only balls are programmatically created (Python), the rest are defined in X3D.
-<syntaxhighlight lang="xml"><nowiki>      <Transform DEF='trnsBalls' />
+<syntaxhighlight lang="xml">      <Transform DEF='trnsBalls' />
       <Transform DEF="trnsHanger">
         <Shape DEF="shpHanger">
           <Appearance>
@@ -53,7 +53,7 @@ We start with the x3d nodes. Among those above, only balls are programmatically 
           </Appearance>
           <Box DEF="gfxWall0" size='.8 .05 1' />
         </Shape>
-      </Transform></nowiki></syntaxhighlight>
+      </Transform></syntaxhighlight>
 
 And the corresponding X3D code for RigidBody sides (again I only put 1 wall there, the rest please refer to the actual source code)
 <syntaxhighlight lang="xml">      <RigidBodyCollection enabled='true' DEF='RBC' physicsEngine='ODE'>

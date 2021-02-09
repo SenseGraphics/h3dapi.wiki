@@ -1,6 +1,6 @@
 Sound may be included in an H3D scene with the Sound node. In this example, the sound emits from the tip of the haptics tracker in the scene.
 
-{{examplenote|path=H3DAPI/examples/Sound}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>H3DAPI/examples/Sound</code>''
 
 <syntaxhighlight lang="xml">
 <!!-- sound.x3d -->

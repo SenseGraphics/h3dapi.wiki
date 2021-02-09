@@ -1,6 +1,6 @@
 The example here demonstrates the use of the ComposedCubeMapTexture node with the <code>CAMERASPACEREFLECTIONVECTOR</code> mode of TextureCoordinateGenerator to model a reflective surface.
 
-{{examplenote|path=H3DAPI/examples/cubemap/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>H3DAPI/examples/cubemap/</code>''
 
 <syntaxhighlight lang="xml">
 <!!-- CubeMap.x3d-->

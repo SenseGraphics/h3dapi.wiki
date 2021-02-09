@@ -2,7 +2,7 @@ Programmable shaders are programs that users may add to modify the graphics rend
 
 H3DAPI supports both the Cg and GLSL shading languages. The examples here demonstrate the use of these two languages in H3D programs. Note also that some common shaders are implemented as nodes. For example the PhongShader node. When creating a new shader, if it is very common then consider implementing it as node.
 
-{{examplenote|path=H3DAPI/examples/Shader nodes/}}
+✅ ''This tutorial refers to the source code. You can download it from SVN at [[H3DAPI Installation#Source_repositories]] and find it at <code>H3DAPI/examples/Shader nodes/</code>''
 
 == Shading with nVidia Cg ==
 <syntaxhighlight lang="xml">

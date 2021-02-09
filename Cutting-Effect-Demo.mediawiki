@@ -4,9 +4,13 @@
 
 This tutorial describes how to create the illusion of cutting with a knife or scalpel using some simple graphic and haptic effects. Instead of attempting to simulate every detail of cutting using complex algorithms, this tutorial explains how we can create a couple of relatively simple custom H3D nodes, to produce a rough visual and haptic approximation to cutting (see screenshot, right). It?s important to note that this example does not actually change the geometry of the shape during cutting, but simply produces the haptic and graphic effects to create the ''illusion'' of cutting.
 
-{{tip||note=The following tutorial will make a lot more sense if you first download and try the demo application. You can [ftp://www.h3dapi.org/pub/Demos/CuttingSimulation.zip download the source code here]. Please read on for compilation and usage instructions.}} 
 
-{{info||note=This tutorial does not assume much previous experience of H3DAPI, but a basic understanding of 3D geometry and a very basic idea of how the God Object haptic rendering method works will be helpful (see Chapter 4 of the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf HAPI Manual]).}}
+'''tip :''' The following tutorial will make a lot more sense if you first download and try the demo application. You can [ftp://www.h3dapi.org/pub/Demos/CuttingSimulation.zip download the source code here]. Please read on for compilation and usage instructions.
+ 
+
+
+'''info :''' This tutorial does not assume much previous experience of H3DAPI, but a basic understanding of 3D geometry and a very basic idea of how the God Object haptic rendering method works will be helpful (see Chapter 4 of the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf HAPI Manual]).
+
 
 ==Topics==
 
@@ -17,7 +21,9 @@ Subjects discussed in this tutorial include:
 
 ==Overview==
 
-{{info||note=To get the most out of this tutorial you will need a haptic device that supports rotation (i.e. has rotation encoders), so that you can control the angle of the scalpel in the demo. You can still learn from this tutorial if you use another type of haptic device, but the functionality of the demo application will be slightly limited. Also note that this tutorial is designed to work H3D?s built-in haptic renderers (i.e. GodObjectRenderer and RuspiniRenderer), it will not work with OpenHapticsRenderer or Chai3DRenderer.}}
+
+'''info :''' To get the most out of this tutorial you will need a haptic device that supports rotation (i.e. has rotation encoders), so that you can control the angle of the scalpel in the demo. You can still learn from this tutorial if you use another type of haptic device, but the functionality of the demo application will be slightly limited. Also note that this tutorial is designed to work H3D?s built-in haptic renderers (i.e. GodObjectRenderer and RuspiniRenderer), it will not work with OpenHapticsRenderer or Chai3DRenderer.
+
 
 There are two main parts to this tutorial: Haptics and graphics.
 

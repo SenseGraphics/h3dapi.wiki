@@ -4,7 +4,9 @@
 
 Here, we build on the previous [[Lighting a match]] tutorial to create a scene with a bomb that we can detonate with a match. The code for this program will be built on the code in [[Lighting a match]]. The <code>match.py</code> code is practically untouched, all we want to add to the match and matchbox now are additional nodes and routes in the X3D file, a bit of extra scene set-up in <code>init.py</code> and an extra interaction.py that contains only four fields to model this program of mass destruction.
 
-{{tip||note=This tutorial makes extensive reference to the code. To avoid frustration and to follow the code snippets here clearly, you may download the complete code files for this tutorial [http://www.h3d.org/uploads/examples/match_bomb.zip here]. Note that you need H3DAPI version 2.1 or later for this to work.}} 
+
+'''tip :''' This tutorial makes extensive reference to the code. To avoid frustration and to follow the code snippets here clearly, you may download the complete code files for this tutorial [http://www.h3d.org/uploads/examples/match_bomb.zip here]. Note that you need H3DAPI version 2.1 or later for this to work.
+ 
 
 The learning points of this tutorial include:
 * Using ParticleSystem with PointEmitter and ExplosionEmitter

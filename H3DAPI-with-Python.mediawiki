@@ -1,4 +1,6 @@
-{{info|note=Before proceeding through the examples on this page, the reader should have gotten a background on H3D programming from Chapter 4 of the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3D%20API%20Manual.pdf H3DAPI manual].}}
+
+'''info :''' Before proceeding through the examples on this page, the reader should have gotten a background on H3D programming from Chapter 4 of the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3D%20API%20Manual.pdf H3DAPI manual].
+
 
 == Adding Python scripts to the scene graph ==
 Python scripts can added to the scene graph using the PythonScript node.
