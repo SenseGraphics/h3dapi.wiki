@@ -37,7 +37,7 @@ VHTK has been designed to directly provide or assist in the implementation of mo
 
 There are some Python scripts accompanying the distribution of VHTK. These are providing tools useful for the interactive multi-modal visualization of volumetric data. The haptics device position is required by some of these scripts. Also, the position of the device must typically be defined in local coordinates of the space where the script is operating. This position is most easily obtained through the following X3D code
 
-<xml>
+<syntaxhighlight lang="xml">
   <Transform>
 ...
     <LocalInfo DEF="INFO" />
@@ -54,7 +54,7 @@ There are some Python scripts accompanying the distribution of VHTK. These are p
       toNode="INFO" toField="position" />
   <ROUTE
       fromNode="INFO" fromField="position"
-      toNode="SCRIPT" toField="position" /></xml>
+      toNode="SCRIPT" toField="position" /></syntaxhighlight>
 
 
 === Clip Planes ===

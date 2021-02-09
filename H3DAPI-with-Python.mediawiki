@@ -4,18 +4,18 @@
 Python scripts can added to the scene graph using the PythonScript node.
 
 <strong>Example:</strong>
-<xml>
+<syntaxhighlight lang="xml">
 <Scene>
   <PythonScript url="script1.py" />
   <PythonScript url="script2.py"
 </Scene>
-</xml>
-The code above adds two Python scripts defined in {{c|script1.py}} and {{c|script2.py}} to the scene graph. The scripts are run at least once on scene graph initialization.
+</syntaxhighlight>
+The code above adds two Python scripts defined in <code>script1.py</code> and <code>script2.py</code> to the scene graph. The scripts are run at least once on scene graph initialization.
 
 Node references may be passed to a Python script by specifying the nodes as field values to <em>references</em>.
 
 <strong>Example:</strong>
-<xml>
+<syntaxhighlight lang="xml">
 <Scene>
   <Shape DEF="S">
     <Appearance>
@@ -28,37 +28,37 @@ Node references may be passed to a Python script by specifying the nodes as fiel
     <Material USE="M" containerField="references" />
   </PythonScript>
 </Scene>
-</xml>
-References to Shape and Sphere nodes above are passed to the script by specifying them as values to the <em>references</em> field of PythonScript. This is done with {{c|containerField}}={{c|"references"}}. <em>containerField</em> defines the field of the parent node to which the current node is assigned.
+</syntaxhighlight>
+References to Shape and Sphere nodes above are passed to the script by specifying them as values to the <em>references</em> field of PythonScript. This is done with <code>containerField</code>=<code>"references"</code>. <em>containerField</em> defines the field of the parent node to which the current node is assigned.
 
-<em>references</em> is hence an MFNode field. The value of references can be obtained by calling the {{c|getValue}} field method in the script:
-<python>
+<em>references</em> is hence an MFNode field. The value of references can be obtained by calling the <code>getValue</code> field method in the script:
+<syntaxhighlight lang="python">
 # script.py
 shape, mat = references.getValue()
-</python>
-The variables {{c|shape}} and {{c|mat}} now contains the references to the Shape and Material.
+</syntaxhighlight>
+The variables <code>shape</code> and <code>mat</code> now contains the references to the Shape and Material.
 
 
 == Obtaining and modifying field values ==
-Having a field reference, we may use the {{c|getValue}} and {{c|setValue}} field methods to get and modify the field value. In the example above we have already used the {{c|getValue}} method to obtain the references to passed to the script. 
+Having a field reference, we may use the <code>getValue</code> and <code>setValue</code> field methods to get and modify the field value. In the example above we have already used the <code>getValue</code> method to obtain the references to passed to the script. 
 
 <strong>Example:</strong>
-<python>
+<syntaxhighlight lang="python">
 mat.diffuseColor.setValue( RGB(1, 0, 0) )
-</python>
-Using the {{c|mat}} from the previous example, we access Material node's <em>diffuseColor</em> and change its value to red by calling the <em>setValue</em> method.
+</syntaxhighlight>
+Using the <code>mat</code> from the previous example, we access Material node's <em>diffuseColor</em> and change its value to red by calling the <em>setValue</em> method.
 
 
 == Creating and adding nodes to the scene graph ==
 Users may create X3D nodes in Python with any of the following functions:
-* {{c|createX3DFromURL( url )}}
-* {{c|createX3DFromString( string )}}
-* {{c|createX3DNodeFromURL( url )}}
-* {{c|createX3DNodeFromString( string )}}
-Each of the function returns a list of length two, the first element containing a node reference and the second a dictionary of DEF-ed nodes in the url/string. Functions beginning with "{{c|createX3DNode}} returns the reference of the topmost node in the url/string as the first list element, while the other two returns a Group node reference enclosing all the nodes in the url/string.
+* <code>createX3DFromURL( url )</code>
+* <code>createX3DFromString( string )</code>
+* <code>createX3DNodeFromURL( url )</code>
+* <code>createX3DNodeFromString( string )</code>
+Each of the function returns a list of length two, the first element containing a node reference and the second a dictionary of DEF-ed nodes in the url/string. Functions beginning with "<code>createX3DNode</code> returns the reference of the topmost node in the url/string as the first list element, while the other two returns a Group node reference enclosing all the nodes in the url/string.
 
 <strong>Example</strong>
-<python>
+<syntaxhighlight lang="python">
 s, d = createX3DNodeFromString(" \
       <Shape> \
         <Appearance> \
@@ -67,25 +67,25 @@ s, d = createX3DNodeFromString(" \
         </Appearance> \
         <Box DEF=\"BOX\" size=\"0.1 0.2 0.1\" /> \
       </Shape>")
-</python>
-{{c|s}} contains a reference to Shape and d is a dictionary containing the Surface and Box, with the DEF value as keys i.e. {{c|d["SURFACE"]}} and {{c|d["BOX"]}} refer to Surface and Box respectively.
+</syntaxhighlight>
+<code>s</code> contains a reference to Shape and d is a dictionary containing the Surface and Box, with the DEF value as keys i.e. <code>d["SURFACE"]</code> and <code>d["BOX"]</code> refer to Surface and Box respectively.
 
-Nodes may be added to the scene graph by setting them as values to already existing nodes in scene. For example, if we already have a grouping node in the scene that we have a reference to from the script, we may add the newly created Shape node above to the scene as a child of this grouping node. Suppose the reference to the grouping node is stored variable {{c|g_node}}:
+Nodes may be added to the scene graph by setting them as values to already existing nodes in scene. For example, if we already have a grouping node in the scene that we have a reference to from the script, we may add the newly created Shape node above to the scene as a child of this grouping node. Suppose the reference to the grouping node is stored variable <code>g_node</code>:
 
 <strong>Example</strong>
-<python>
+<syntaxhighlight lang="python">
 g_node.addChildren.setValue( [s] )
-</python>
-The code above sets the Shape node {{c|s}} as a new child to {{c|g_node}} by calling {{c|setValue}} to {{c|g_node}}'s <em>addChildren</em> field.
+</syntaxhighlight>
+The code above sets the Shape node <code>s</code> as a new child to <code>g_node</code> by calling <code>setValue</code> to <code>g_node</code>'s <em>addChildren</em> field.
 
 
 == Routing and unrouting ==
-If we have field references in a Python script, we may do routing and unrouting in Python as well using the {{c|route}} method.
+If we have field references in a Python script, we may do routing and unrouting in Python as well using the <code>route</code> method.
 
-<python>
+<syntaxhighlight lang="python">
 field_1.route( field_2 )
 field_1.unroute( field_2 )
-</python>
+</syntaxhighlight>
 
 
 == References ==

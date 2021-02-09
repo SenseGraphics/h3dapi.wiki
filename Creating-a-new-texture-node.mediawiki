@@ -17,26 +17,26 @@ Each of these are MFields, i.e. they can multiple values. There will be one entr
 Now that we know what kind of interface we want we can create a new node.
 We know that it is a texture node we want to make and to make it as general as possible we use a 3d texture by inheriting from X3DTexture3DNode.
 
-<cpp>
+<syntaxhighlight lang="cpp">
   class PaintableTexture : 
     public X3DTexture3DNode {
   public:
-</cpp>
+</syntaxhighlight>
 
 We need a way to update the texture depending on a texture coordinate. In order to do this we create a new field class that accepts input routes of texture coordinates(SFVec3f). We make it an AutoUpdate field because we want it to update every time an event, i.e. every time we get a new event we want to draw a pixel in the texture. The OnNewValueSField template is just a convenience template defining the virtual function onNewValue which will be called as soon as the value of the field has a new value, which can happen when the update function is called or the setValue function is called. It lets us override just one function instead of both the setValue and update functions.
 
-<cpp>
+<syntaxhighlight lang="cpp">
     /// The PainterField class performs the update to the texture 
     /// each time an event is sent to the field.
     class PainterField: public OnNewValueSField< AutoUpdate< SFVec3f > > {
       virtual void onNewValue( const Vec3f &v );
     };
-</cpp>
+</syntaxhighlight>
 
 
 
 Nothing special with the constructor. The seven first arguments are from the base class and the rest are new fields in this node. Note that the last argument is an instance of the PainterField class that we just defined. 
-<cpp>
+<syntaxhighlight lang="cpp">
     /// Constructor.
     PaintableTexture(  Inst< DisplayList > _displayList   = 0,
 		       Inst< SFNode   >  _metadata        = 0,
@@ -51,17 +51,17 @@ Nothing special with the constructor. The seven first arguments are from the bas
 		       Inst< SFColorRGBA  > _backgroundColor = 0,
 		       Inst< SFColorRGBA  > _paintColor      = 0,
 		       Inst< PainterField > _paintAtTexCoord = 0 );
-</cpp>
+</syntaxhighlight>
 
 We need to set the inital color of the texture somewhere. We do this in the initialize function of the node. The initialize function is a virtual function in all nodes that is called once at the first reference of each node.
-<cpp>
+<syntaxhighlight lang="cpp">
     /// Initializes the texture to the specified resolution and background 
     /// color.
     virtual void initialize();
-</cpp>
+</syntaxhighlight>
 
 Specify the field members of the node. All fields that we want to be publicly available should be declared here.
-<cpp>
+<syntaxhighlight lang="cpp">
     /// The width of the image to paint(number of pixels).
     ///
     /// <b>Default value:</b> 128 \n
@@ -93,28 +93,28 @@ Specify the field members of the node. All fields that we want to be publicly av
     ///
     /// <b>Default value:</b> RGBA( 0, 0, 0, 1 ) \n
     auto_ptr< PainterField > paintAtTexCoord;
-</cpp>
+</syntaxhighlight>
 
 Finally we have a database entry in the H3D API node database, the database of all nodes available and its fields.
-<cpp>
+<syntaxhighlight lang="cpp">
     /// The H3DNodeDatabase for this node.
     static H3DNodeDatabase database;
-</cpp>
+</syntaxhighlight>
 
 Moving on to the cpp-file!
 
 
 First we have the node database entry. It will add this node to the node data base, making it possible to use it from X3D and Python. The first argument is the name of the node as a string. This is the name it will have when using it in X3D. The next two arguments are values that are needed for the node database system. When creating a new node, just copy the two arguments and replace the PaintableTexture node name with your node name. The last argument is optional and if specified means that you will inherit the public fields from the database of a base class. If you do not only the fields that are added to the database in this field are available.
-<cpp>
+<syntaxhighlight lang="cpp">
 // Add this node to the H3DNodeDatabase system.
 H3DNodeDatabase PaintableTexture::database( "PaintableTexture", 
                                             &(newInstance<PaintableTexture>), 
                                             typeid( PaintableTexture ),
                                             &X3DTexture3DNode::database );
-</cpp>
+</syntaxhighlight>
 
 To specify the fields that are to be available from X3D/Python they have to be added to the database of the node. The FIELDDB_ELEMENT is a macro for doing just that. The first argument is the name of the node, the second the name of the field and the third the access type of the field. So now we add the fields we want.
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Add the x3d field interface.
 namespace PaintableTextureInternals {
   FIELDDB_ELEMENT( PaintableTexture, width, INITIALIZE_ONLY );
@@ -124,10 +124,10 @@ namespace PaintableTextureInternals {
   FIELDDB_ELEMENT( PaintableTexture, paintColor, INPUT_OUTPUT );
   FIELDDB_ELEMENT( PaintableTexture, paintAtTexCoord, INPUT_ONLY );
 }
-</cpp>
+</syntaxhighlight>
 
 The beginning of the constructor is just a call to the base class and initialization of the member field variables.
-<cpp>
+<syntaxhighlight lang="cpp">
 PaintableTexture::PaintableTexture( 
 				   Inst< DisplayList > _displayList,
 				   Inst< SFNode   >  _metadata,
@@ -150,26 +150,26 @@ PaintableTexture::PaintableTexture(
   backgroundColor( _backgroundColor ),
   paintColor( _paintColor ),
   paintAtTexCoord( _paintAtTexCoord ) {
-</cpp>
+</syntaxhighlight>
 
 Then we initialize the fields of the node and set the type_name. This should be done in all nodes. The type_name is used to give better warning and error messages.
-<cpp>
+<syntaxhighlight lang="cpp">
   type_name = "PaintableTexture";
   database.initFields( this );
-</cpp>
+</syntaxhighlight>
 
 Then we set the default values of our fields.
-<cpp>
+<syntaxhighlight lang="cpp">
   width->setValue( 128 );
   height->setValue( 128 );
   depth->setValue( 1 );
   backgroundColor->setValue( RGBA( 1, 1, 1, 1 ) );
   paintColor->setValue( RGBA( 0, 0, 0, 1 ) );
 }
-</cpp>
+</syntaxhighlight>
 
 Ok, so time for the initialize function. We want to create a new image with all pixels set the the background color. The color we get from the field is in the range [0,1] and we want to create a 32-bit RGBA image. This means that for each component we have 256 values, so we multiply the color value with 255 to get it in this range. 
-<cpp>
+<syntaxhighlight lang="cpp">
 void PaintableTexture::initialize() {
   H3DInt32 w = width->getValue();
   H3DInt32 h = height->getValue();
@@ -196,23 +196,23 @@ void PaintableTexture::initialize() {
                                    data ) );
   X3DTexture3DNode::initialize();
 }
-</cpp>
+</syntaxhighlight>
 
 Finally we need to implement the field that actually does the painting. There are several convenience functions available for changing image data in the field. One way would be to take out the actual image from the field, change the image and then send an event on the image field. This would however cause the entire texture to be reloaded into texture memory, even though maybe only one pixel has been modified. If you use the functions in the SFImage field the pixels that have changed will be tracked and only a small part of the texture have to be replaced. This requires all the calls to function that change the texture to be encapsulated within beginEditing() and endEditing(). The beginEditing() will reset the tracking of pixels and start recording which pixels have changed while the endEditing will send an event on the image field, which will later result in an update in the texture of only the modified area.
-<cpp>
+<syntaxhighlight lang="cpp">
 void PaintableTexture::PainterField::onNewValue( const Vec3f &tc ) {
   PaintableTexture *pt = static_cast< PaintableTexture * >( getOwner() );
   pt->image->beginEditing();
   pt->image->setPixel( tc, pt->paintColor->getValue() );
   pt->image->endEditing();
 }
-</cpp>
+</syntaxhighlight>
 
 And that is it! Now we have the node we need. All we have to do now is create a scene with our texture and connect the fields properly. So let's make one.
 
 We create a simple scene with a rectangle geometry to paint on and our new texture applied. As explained above every geometry node has a contactTexCoord field with the texture coordinate of the contact point. However we can not use this directly since it is an MFVec3f and the PaintableTexture we just created only accept an SFVec3f of the texture coordinate to paint on. This means that we will have to convert the MFVec3f somehow to a SFVec3f. We will do this by writing a little python script that will do this by using the texture coordinate of the contact point of the first haptics device. First we add a PythonScript node and add routes from the contactTexCoord field of the geometry to our field in the python script that will do the conversion. The output of this field will then be routed to the paintAtTexCoord field of the texture. 
 
-<xml>
+<syntaxhighlight lang="xml">
 <Group>
  <Shape>
      <Appearance>
@@ -226,11 +226,11 @@ We create a simple scene with a rectangle geometry to paint on and our new textu
   <ROUTE fromNode="GEOM" fromField="contactTexCoord" toNode="PS" toField="firstTexCoord" />
   <ROUTE_NO_EVENT fromNode="PS" fromField="firstTexCoord" toNode="TEXTURE" toField="paintAtTexCoord" />
 </Group>
-</xml>
+</syntaxhighlight>
 
 All we have to do now is to write the simple python script that takes an MFVec3f and contains an SFVec3f.
 
-<python>
+<syntaxhighlight lang="python">
 #import the H3DInterface module that contains all the H3D API python bindings
 from H3DInterface import *
 
@@ -248,6 +248,6 @@ class FirstTouchTexCoord( TypedField( SFVec3f, MFVec3f ) ):
 # create an instance of our class that we route to in the x3d file
 firstTexCoord = FirstTouchTexCoord()
 
-</python>
+</syntaxhighlight>
 
 And now we can load the x3d file and start painting. This node can of course easily be extended to support more advanced painting modes, have a reset function to clear the image etc, but that is left as an exercise to the user. If you do this however, or make any other node that you thing others can benefit from, please share it in the downloads section and write an entry in the wiki describing your node. If we all add nodes we will soon have a large library of nodes that we can all benefit from.

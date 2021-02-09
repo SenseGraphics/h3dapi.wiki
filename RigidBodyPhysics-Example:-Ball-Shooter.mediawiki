@@ -1,5 +1,5 @@
 [[Image:Ballshooter1.jpg|thumb]]
-This simple application demonstrates the use of [[RigidBodyPhysics]] engine. It's a ball shooting game where player control the haptics device and try to shoot the ball to the goal. We will walk you through some important notes and tips working with RigidBodyPhysics.
+This simple application demonstrates the use of [[H3DPhysics (RigidBodyPhysics)]] engine. It's a ball shooting game where player control the haptics device and try to shoot the ball to the goal. We will walk you through some important notes and tips working with RigidBodyPhysics.
 
 Please make sure you're familiar with RigidBodyPhysics X3D syntax and logic by checking the basic [[RigidBodyPhysics#Examples|RigidBodyPhysics examples]] before reading on.
 
@@ -19,7 +19,7 @@ So what kind of objects (or more technical term, geometry nodes) do we need?
 ==Writing the X3D code==
 ''Variable prefix convention: rb (RigidBody node), trns (Transform node), shp (Shape node), gfx (Geometry node),''
 We start with the x3d nodes. Among those above, only balls are programmatically created (Python), the rest are defined in X3D.
-<xml><nowiki>      <Transform DEF='trnsBalls' />
+<syntaxhighlight lang="xml"><nowiki>      <Transform DEF='trnsBalls' />
       <Transform DEF="trnsHanger">
         <Shape DEF="shpHanger">
           <Appearance>
@@ -53,10 +53,10 @@ We start with the x3d nodes. Among those above, only balls are programmatically 
           </Appearance>
           <Box DEF="gfxWall0" size='.8 .05 1' />
         </Shape>
-      </Transform></nowiki></xml>
+      </Transform></nowiki></syntaxhighlight>
 
 And the corresponding X3D code for RigidBody sides (again I only put 1 wall there, the rest please refer to the actual source code)
-<xml>      <RigidBodyCollection enabled='true' DEF='RBC' physicsEngine='ODE'>
+<syntaxhighlight lang="xml">      <RigidBodyCollection enabled='true' DEF='RBC' physicsEngine='ODE'>
         <CollisionCollection DEF='CC' frictionCoefficients='2 2' bounce="0.2" slipFactors='1 1' containerField='collider'>
           <CollidableShape DEF='csHanger' containerField='collidables'>
             <Shape USE='shpHanger' containerField='shape'/>
@@ -80,18 +80,18 @@ And the corresponding X3D code for RigidBody sides (again I only put 1 wall ther
           <Geometry USE='csWall0' containerField='geometry'/>
           <Box USE='gfxWall0' containerField='massDensityModel'/>
         </RigidBody>
-      </RigidBodyCollection></xml>
+      </RigidBodyCollection></syntaxhighlight>
 
 ==Fully control the nodes created in Python==
-When using {{c|createX3DNodeFromString/Url}}, a dictionary storing all DEFed nodes will be returned, we simply put these into a global dictionary:
-<python>objs = {} # global object dictionary
+When using <code>createX3DNodeFromString/Url</code>, a dictionary storing all DEFed nodes will be returned, we simply put these into a global dictionary:
+<syntaxhighlight lang="python">objs = {} # global object dictionary
 def RegisterObjs(dn) :
   global objs
   for key, value in dn.items():
     objs[key] = value
-</python>
+</syntaxhighlight>
 then when creating a node:
-<python>  ballname = 'Ball' + str(counter)
+<syntaxhighlight lang="python">  ballname = 'Ball' + str(counter)
   trnsBall, dn = createX3DNodeFromString("""<Transform DEF='trns"""+ballname+"""'>
                                               <Shape DEF='shp"""+ballname+"""'>
                                                 <Appearance>
@@ -103,13 +103,13 @@ then when creating a node:
                                             </Transform>""")
   # add to global dictionary
   RegisterObjs(dn)
-</python>
-Then we can use {{c|objs['trnsWall0']}} to refer to the wall0's {{c|Transform}} node, {{c|objs['gfxBall1']}} to ball1's {{c|Geometry}} node, etc.
+</syntaxhighlight>
+Then we can use <code>objs['trnsWall0']</code> to refer to the wall0's <code>Transform</code> node, <code>objs['gfxBall1']</code> to ball1's <code>Geometry</code> node, etc.
 
 ==Trigger when ball hits goal==
-Because there's no {{c|OnHit}} event for the goal (in fact there is no event-system for a RigidBody node at all), we have to manually check it. One solution is: for every ball generated, a route is attached to it to track the change in position. Below is an implementation of the route.
+Because there's no <code>OnHit</code> event for the goal (in fact there is no event-system for a RigidBody node at all), we have to manually check it. One solution is: for every ball generated, a route is attached to it to track the change in position. Below is an implementation of the route.
 
-<python># Class handle when the goal is hit (i.e new score made), routed from rbBall.position
+<syntaxhighlight lang="python"># Class handle when the goal is hit (i.e new score made), routed from rbBall.position
 class GoalHit(AutoUpdate(SFVec3f)):
   def update(self, event):
     global game, objs
@@ -133,22 +133,22 @@ class GoalHit(AutoUpdate(SFVec3f)):
       if (d >= 0 and d <= GameConst.BALL_RADIUS + goal_dz + 0.001):
         return True
     return False
-goalhit = GoalHit()</python>
+goalhit = GoalHit()</syntaxhighlight>
 so when we create a new ball, add a route to it
-<python>  rbBall.position.route(goalhit)</python>
+<syntaxhighlight lang="python">  rbBall.position.route(goalhit)</syntaxhighlight>
 
 ==Performance boosts: removing old balls==
 Due to the nature of the above routes (route from rbBall.position), the program checks for every single movement, this eats up the CPU resources unnecessarily as the number of balls increase. One solution for that is to remove the old balls (floating on the floor). The below code does just that: remove ball n-x when it's ball n's turn.
-<python># inside def NewBall()
+<syntaxhighlight lang="python"># inside def NewBall()
   if id > 0:
     ballname = 'Ball'+str(id)
     RemoveMFItem(trnsBalls.children, objs["trns"+ballname])
     RemoveMFItem(rbc.bodies, objs["rb"+ballname])
     RemoveMFItem(cc.collidables, objs["cs"+ballname])
     objs["rb"+ballname].position.unroute(goalhit)
-  #endif</python>
-And function {{c|RemoveMFItem}}:
-<python>def RemoveMFItem(mf, val):
+  #endif</syntaxhighlight>
+And function <code>RemoveMFItem</code>:
+<syntaxhighlight lang="python">def RemoveMFItem(mf, val):
   list = mf.getValue()
   list.remove(val)
-  mf.setValue(list)</python>
+  mf.setValue(list)</syntaxhighlight>

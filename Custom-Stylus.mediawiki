@@ -10,7 +10,7 @@ I will document the process of creating a basic stylus similar to that of the ba
 The following device uses a cylinder with a rectangular prism at the end to simulate a primitive scalpel. Some things to note are the translation and size of the models. For my setup the size should be on a magnitude between 10^-2 to 10^-3. The proxy point should be even smaller.
 
 Every model must include a proxy position. This is the point that touches the surface of objects and is used in the evaluation of forces. This is referenced by setting the shape definition as "PROXY" as seen below. When creating an H3D project the position of this shape is used for the haptic rendering.
-<xml>
+<syntaxhighlight lang="xml">
     <Group>
         <Shape>
             <Appearance>
@@ -18,10 +18,10 @@ Every model must include a proxy position. This is the point that touches the su
             </Appearance>
         <Sphere DEF="PROXY" radius = "0.000025"/>
         </Shape>
-</xml>
+</syntaxhighlight>
 
 A transform should move the position of the rest of the objects relative to the proxy point. At this point the rest of the file continues like a traditional X3D file.
-<xml>
+<syntaxhighlight lang="xml">
         <Transform translation="0 0.040 0">
             <Shape>
                 <Cylinder radius=".003" height=".07"/>
@@ -39,7 +39,7 @@ A transform should move the position of the rest of the objects relative to the 
                 </Shape>
         </Transform>
     </Group>
-</xml>
+</syntaxhighlight>
 
 In order for the stylus to be used it must be put in the folder \H3D\H3DAPI\settings\common\stylus. To use this model the H3D config file must be changed. This can be done using the H3DLoad interface or by editing h3dload.ini directly.
 
@@ -55,16 +55,16 @@ The resulting stylus is pictured in the scene here:
 The following file was created using Autodesk 3DS Max. It was exported as a VRML file and converted to X3D using [http://www.deem7.com/vrmlmerge VRMLMerge].
 
 It is in VRML formatting so the following code must be added for the proxy object:
-<xml>
+<syntaxhighlight lang="xml">
     DEF PROXY Transform{
     children[ Shape{
     geometry Sphere{radius 0.000001}
     }]}
-</xml>
+</syntaxhighlight>
 
 In case the model is too big the object must be scaled. This can be done by wrapping an additional Transform around the 3D scene.
 
-<xml>
+<syntaxhighlight lang="xml">
     DEF gen Transform{
     translation 0.0 0.0 0.0
     scale 0.025 0.025 0.025
@@ -75,7 +75,7 @@ In case the model is too big the object must be scaled. This can be done by wrap
 
     ]
     }
-</xml>
+</syntaxhighlight>
 
 
 This is the result:

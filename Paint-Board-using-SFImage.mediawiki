@@ -9,8 +9,8 @@ The example draws inspiration from the [[Various_useful_nodes#PaintableTexture|P
 
 The idea is simple. We hold an SFImage variable that contains the pixel texture of the board, and upon touching of the haptic device with the board, we catch the contact point, translate to board's position and change the color of the board through SFImage.
 
-SFImage contains an array of the following: {{c|[<width> <height> <type> <pixel_array>..]}}, by changing the individual of the MFInt32 pixel array, you can change the texture of the object.
-The length of the pixel_array is {{c|width*height}}. Essentially, the entire length of {{c|SFImage.array}} is {{c|3+width*height}}
+SFImage contains an array of the following: <code>[<width> <height> <type> <pixel_array>..]</code>, by changing the individual of the MFInt32 pixel array, you can change the texture of the object.
+The length of the pixel_array is <code>width*height</code>. Essentially, the entire length of <code>SFImage.array</code> is <code>3+width*height</code>
 
 Function below describe how to initialize the variable:
     function initialize() {

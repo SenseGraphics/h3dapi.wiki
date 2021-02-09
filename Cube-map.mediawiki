@@ -1,8 +1,8 @@
-The example here demonstrates the use of the ComposedCubeMapTexture node with the {{c|CAMERASPACEREFLECTIONVECTOR}} mode of TextureCoordinateGenerator to model a reflective surface.
+The example here demonstrates the use of the ComposedCubeMapTexture node with the <code>CAMERASPACEREFLECTIONVECTOR</code> mode of TextureCoordinateGenerator to model a reflective surface.
 
 {{examplenote|path=H3DAPI/examples/cubemap/}}
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- CubeMap.x3d-->
   <Scene>
     <NavigationInfo type = "NONE" />
@@ -14,22 +14,22 @@ The example here demonstrates the use of the ComposedCubeMapTexture node with th
        rightUrl ="../textures/r_arch_00000.png"
        bottomUrl="../textures/d_arch_00000.png"
        topUrl    ="../textures/t_arch_00000.png"   />
-</xml>
+</syntaxhighlight>
 
-The NavigationInfo <em>type</em> is set to {{c|NONE}} to disable scene navigation. The <em>position</em> of Viewpoint is then set to a value from which the user will observe the scene. Background is then added, composing of 2D images which are placed at the front, back, left, right, top and bottom of the scene.
+The NavigationInfo <em>type</em> is set to <code>NONE</code> to disable scene navigation. The <em>position</em> of Viewpoint is then set to a value from which the user will observe the scene. Background is then added, composing of 2D images which are placed at the front, back, left, right, top and bottom of the scene.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- CubeMap.x3d-->
     <DynamicTransform angularMomentum="0.1 0.25 0">
       <FitToBoxTransform boxCenter="0 0 0" boxSize="0.25 0.25 0.25"
                          uniformScalingOnly="true" active="true">
-</xml>
+</syntaxhighlight>
 
 If we run the source code we will see that the shape in our program rotates in place. This is achievable with the DynamicTransform node. The value of <em>angularMomentum</em> determines the angular momentum of the DynamicTransform and its children, causing them to be continually rotated.
 
 FitToBoxTransform transforms its contents into a box-region of size specified in <em>boxSize</em> positioned at <em>boxCenter</em>. In this example, the transformation does uniform scaling to fit its contents into the box. <em>active</em> is True to enable updates on the transformation matrix.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- CubeMap.x3d-->
         <Shape>
           <Appearance>
@@ -49,12 +49,12 @@ FitToBoxTransform transforms its contents into a box-region of size specified in
                             containerField="bottom"/>
             </ComposedCubeMapTexture>
           </Appearance>
-</xml>
+</syntaxhighlight>
 Shape is then added with its usual Appearance and Material nodes. To enable cube map environmental texturing, we inlcude an X3DEnivonmentTexture node as the value to the <em>texture</em> field of Appearance. In this example we use the ComposedCubeMapTexture node, which defines a cubic environment map source as an explicit set of images drawn from individual 2D texture nodes. We use the ImageTexture as these individual 2D texture nodes, and are assigned to the <em>back</em>, <em>front</em>, <em>left</em>, <em>right</em>, <em>top</em> and <em>bottom</em> faces of the cube map respectively. These images are the same as those defining Background. 
 
 Having set up the cube map we proceed to create a reflection of the cube map environment on our shape.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- CubeMap.x3d-->
           <TexGenGeometry>
             <SuperShape DEF="SS" resolution="128"
@@ -68,9 +68,9 @@ Having set up the cube map we proceed to create a reflection of the cube map env
       </FitToBoxTransform>
     </DynamicTransform>
   </Scene>
-</xml>
+</syntaxhighlight>
 
-To create a reflective surface we disable the default texturing of our geometry (in this case a SuperShape). Instead of using the default texture coordinates assigned by H3D, our intention is to texture our geometry with generated texture coordinates that would simulate reflection from our cube map. We indicate this to the system with the TexGenGeometry node. We then generate the texture coordinates by adding TextureCoordinateGenerator, and set the <em>mode</em> to {{c|CAMERASPACEREFLECTIONVECTOR}}. 
+To create a reflective surface we disable the default texturing of our geometry (in this case a SuperShape). Instead of using the default texture coordinates assigned by H3D, our intention is to texture our geometry with generated texture coordinates that would simulate reflection from our cube map. We indicate this to the system with the TexGenGeometry node. We then generate the texture coordinates by adding TextureCoordinateGenerator, and set the <em>mode</em> to <code>CAMERASPACEREFLECTIONVECTOR</code>. 
 
 [[Image:cubemap.jpg|thumb|center|360 px|Reflective appearance created with ComposedCubeMapTexture.]]
 

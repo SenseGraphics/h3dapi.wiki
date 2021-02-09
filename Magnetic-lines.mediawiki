@@ -2,7 +2,7 @@ This example shows the use of MagneticSurface.
 
 {{examplenote|path=H3DAPI/examples/magneticlines}}
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- magneticlines.x3d -->
 <Group>
   <Shape>
@@ -16,7 +16,7 @@ This example shows the use of MagneticSurface.
     </LineSet>
   </Shape>
 </Group>
-</xml>
+</syntaxhighlight>
 
 We create a Shape with LineSet to model the lines in our program. To simulate magnetic lines, we merely add the MagneticSurface node in Appearance.
 

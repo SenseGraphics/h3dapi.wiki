@@ -48,7 +48,7 @@ These examples only use an X3D-file. There might be H3D-specific nodes in use th
 This example shows how easy it is to use H3DAPI to let the user draw in a texture using the haptics device as pencil. There are limits to this approach though. A too large texture will not be updated at graphics frame rate. For such cases (and for arbitrary textures) a C++ approach would have to be used. As an example of a C++ approach see [[Tutorials#PaintableTexture_.28new_texture_node.29 | PaintableTexture tutorial]]
 
 paintTexture.x3d:
-<xml><Group>
+<syntaxhighlight lang="xml"><Group>
     <Transform rotation="1 0 0 0">
       <Shape>
         <Appearance DEF="APPEARANCE" >
@@ -66,10 +66,10 @@ paintTexture.x3d:
   <ROUTE fromNode="GEOM" fromField="contactTexCoord"
          toNode="PS"      toField="drawTexCoord"/>
 
-</Group></xml>
+</Group></syntaxhighlight>
 
 paintTexture.py
-<python>
+<syntaxhighlight lang="python">
 from H3DInterface import *
 
 # make sure the proxy is drawn at the position of the haptics device
@@ -114,7 +114,7 @@ class DrawTexCoord( AutoUpdate( MFVec3f ) ):
 
 drawTexCoord = DrawTexCoord()
 
-</python>
+</syntaxhighlight>
 
 ==Extending H3DAPI==
 Take a look at the source code. All classes inheriting from classes with the X3D-prefix or H3D-prefix are example implementation of the feature the base class represents.

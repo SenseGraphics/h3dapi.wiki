@@ -12,7 +12,7 @@ This example focuses on the first two. MagneticSurface and DepthMapSurface tutor
 
 
 == Smooth surface ==
-<xml>
+<syntaxhighlight lang="xml">
 <Shape>
   <Appearance>
     <Material diffuseColor="0.5 0.7 0" />
@@ -20,12 +20,12 @@ This example focuses on the first two. MagneticSurface and DepthMapSurface tutor
   </Appearance>
   <Box size="0.1 0.1 0.05"/>
 </Shape>
-</xml>
+</syntaxhighlight>
 
 As discussed in [[A simple scene]], surface nodes define the surface properties of a geometry. The SmoothSurface node in this example defines a smooth surface, with two fields <em>stiffness</em> and <em>damping</em>, which determines the stiffness and velocity damping of the surface.
 
 == Frictional surface ==
-<xml>
+<syntaxhighlight lang="xml">
 <Shape>
   <Appearance>
     <Material diffuseColor="0.5 0.7 0" />
@@ -33,7 +33,7 @@ As discussed in [[A simple scene]], surface nodes define the surface properties 
   </Appearance>
   <Box size="0.1 0.1 0.05"/>
 </Shape>
-</xml>
+</syntaxhighlight>
 
 FrictionalSurface actually inherits from SmoothSurface. FrictionalSurface has two additional fields to determine frictional properties: <em>staticFriction</em> defines the friction that is experienced upon initial movement when resting on the surface, while <em>dynamicFriction</em> defines the friction that is experienced when moving along the surface.
 

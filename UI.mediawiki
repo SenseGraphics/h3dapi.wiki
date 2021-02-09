@@ -39,21 +39,21 @@ UI is distributed with a couple of example x3d files. These files might be the e
 
 Here we will show a simple example which shows a button and a slider bar. All widget nodes are child nodes and can therefore be placed inside a transform or group node just like other child nodes. It is however quite convenient to use the Frame node for specific positioning of the contained nodes. The frame, like all other widget nodes have a desiredSize field which is the size that the author of the scene wants the Frame to have.
 
-<xml><Frame desiredSize="0.1 0.05 0.001">
+<syntaxhighlight lang="xml"><Frame desiredSize="0.1 0.05 0.001">
 </Frame>
-</xml>
+</syntaxhighlight>
 
 If the above scene is loaded nothing will be displayed, since the Frame is simply a container and nothing else. To actually show something a button is added. In this case a TouchButton which toggles on release is added. The text on the button is "Button" and the contained FontStyle node determines how the text font, size and position.
 
-<xml><Frame desiredSize="0.1 0.05 0.001">
+<syntaxhighlight lang="xml"><Frame desiredSize="0.1 0.05 0.001">
   <TouchButton DEF="BUTTON" buttonMode="TOGGLE_RELEASE" text="Button">
     <FontStyle size="0.014" justify='"MIDDLE", "MIDDLE"' />
   </TouchButton>
-</Frame></xml>
+</Frame></syntaxhighlight>
 
 Next a SliderBar is added and some properties of the SliderBar and its text is set.
 
-<xml><Frame desiredSize="0.1 0.05 0.001">
+<syntaxhighlight lang="xml"><Frame desiredSize="0.1 0.05 0.001">
   <TouchButton DEF="BUTTON" buttonMode="TOGGLE_RELEASE" text="Button">
     <FontStyle size="0.014" justify='"MIDDLE", "MIDDLE"' />
   </TouchButton>
@@ -61,11 +61,11 @@ Next a SliderBar is added and some properties of the SliderBar and its text is s
              stepLength="0.01" markerColor="1 0 0" textColor="0 1 0">
     <FontStyle size="0.016" justify='"MIDDLE", "MIDDLE"' />
   </SliderBar>
-</Frame></xml>
+</Frame></syntaxhighlight>
 
 In order to position the TouchButton and SliderBar relative to each other the GridInfo node is used. The padding field simply decides how much space there should be around a children of the Frame while the column and columnSpan fields decide where they should be positioned. The column field is set to 1 for the TouchButton in order to position it in the second column. For the SliderBar the sticky field is used to make the SliderBar stretch and fill all the space assigned to it. The columnSpan field is in this case used to make the SliderBar span three columns which will place the TouchButton at the horizontal center.
 
-<xml><Frame desiredSize="0.1 0.05 0.001">
+<syntaxhighlight lang="xml"><Frame desiredSize="0.1 0.05 0.001">
   <TouchButton DEF="BUTTON" buttonMode="TOGGLE_RELEASE" text="Button">
     <FontStyle size="0.014" justify='"MIDDLE", "MIDDLE"' />
     <GridInfo padding="0.001 0.001" column="1"/>
@@ -75,11 +75,11 @@ In order to position the TouchButton and SliderBar relative to each other the Gr
     <FontStyle size="0.016" justify='"MIDDLE", "MIDDLE"' />
     <GridInfo sticky="W+E+N+S" padding="0.001 0.001" columnSpan="3"/>
   </SliderBar>
-</Frame></xml>
+</Frame></syntaxhighlight>
 
 The last thing to do is to give the TouchButton some kind of functionality. In this case we simply route the state field to the horizontal field of the SliderBar. Which means that when the TouchButton is enabled the slider will be a horizontal slider, otherwise it is a vertical slider.
 
-<xml><?xml version="1.0" encoding="utf-8"?>
+<syntaxhighlight lang="xml"><?xml version="1.0" encoding="utf-8"?>
 <X3D profile='H3DAPI' version='1.4'>
   <Scene>
   <Frame desiredSize="0.1 0.05 0.001">
@@ -97,7 +97,7 @@ The last thing to do is to give the TouchButton some kind of functionality. In t
   <ROUTE fromNode="BUTTON" fromField="state"
          toNode="SLIDERBAR" toField="horizontal" />
 </Scene>
-</X3D></xml>
+</X3D></syntaxhighlight>
 
 Note that the widgets in this example are very ugly. To improve the appearance of the widgets simply add textures to them. How this is done can be see in the examples that are distributed with the UI source or H3DAPI windows installation.
 

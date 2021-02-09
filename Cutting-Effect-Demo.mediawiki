@@ -160,7 +160,7 @@ The DirectionalFrictionSurfaceNode class really only needs to perform two tasks.
 
 
 ''Source Code: DirectionalFrictionSurfaceNode.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Override to create the HAPI surface
 void DirectionalFrictionSurfaceNode::initialize()
 {
@@ -175,13 +175,13 @@ void DirectionalFrictionSurfaceNode::initialize()
     dynamicFriction->getValue(),
     useRelativeValues->getValue() ) );
 }
-</cpp>
+</syntaxhighlight>
 
 The second task that the DirectionalFrictionSurfaceNode must perform, after creating HAPI?s DirectionalFrictionSurface instance, is to keep updating that instance as its own field values change. For example, if the stiffness field of DirectionalFrictionSurfaceNode is changed, we need the stiffness variable in the DirectionalFrictionSurface instance to be updated too. Fortunately, because we derived from H3DFrictionalSurfaceNode, this parent class will take care of updating all the standard friction surface parameters (stiffness, damping, staticFriction and dynamicFriction). All that remains for our DirectionalFrictionSurfaceNode class to do is to keep the ?wrappedSurface? parameter up to date. We do this by specialising the update function of DirectionalFrictionSurfaceNode?s ?wrappedSurface? field. Then when the field value is changed, we register a blocking callback in the haptic thread in order to update the ?wrappedSurface? variable in the DirectionalFrictionSurface instance. Using a blocking callback just means that the ?wrappedSurface? value is guaranteed not to change during an execution of the getProxyMovement() or getForces() functions. Here is the callback that is executed, it just copies the new HAPISurfaceObject into the DirectionalFrictionSurface?s ?wrappedSurface? variable.
 
 
 ''Source Code: DirectionalFrictionSurfaceNode.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Callback to copy wrappedSurface to the HAPI directional surface implementation
 H3DUtil::PeriodicThreadBase::CallbackCode DirectionalFrictionSurfaceNode::syncWrappedSurface ( void* data )
 {
@@ -192,7 +192,7 @@ H3DUtil::PeriodicThreadBase::CallbackCode DirectionalFrictionSurfaceNode::syncWr
 
   return H3DUtil::PeriodicThreadBase::CALLBACK_DONE;
 }
-</cpp>
+</syntaxhighlight>
 
 ====DirectionalFrictionSurface====
 
@@ -208,11 +208,11 @@ For an example of this, see the following code from HAPI?s FrictionalSurface.cpp
 
 
 ''Source Code (HAPI): FrictionalSurface.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // SmoothSurface
 Vec3 local_probe = contact_info.localProbePosition();
 contact_info.setLocalProxyMovement( Vec2( local_probe.x , local_probe.z ) );
-</cpp>
+</syntaxhighlight>
 
 
 =====The Friction Algorithm=====
@@ -223,7 +223,7 @@ Calculating the total proxy movement for our directional friction effect consist
 
 
 ''Source Code: DirectionalFrictionalSurface.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
   // A unit vector orientated down the z-axis of the device stylus in world coords
   Vec3 zDeviceGlobal= contact_info.hapticsDevice()->getOrientation() * Vec3 ( 0.0, 0.0, 1.0 );
 
@@ -234,22 +234,22 @@ Calculating the total proxy movement for our directional friction effect consist
   // simply zeroing the y component of zDeviceLocal should give the projection of zDeviceLocal onto the surface
   Vec2 cuttingDirection ( zDeviceLocal.x, zDeviceLocal.z );
   cuttingDirection.normalizeSafe();
-</cpp>
+</syntaxhighlight>
 
 :'''2'''. Next we work out the proxy movement allowed by the friction surface representing friction along the cutting direction. Recall that the frictional properties along the cutting direction are defined by the friction parameters that our DirectionalFrictionalSurface class inherits from FrictionalSurface. Therefore we can simply call our parent class method FrictionalSurface::getProxyMovement() to obtain this. The movement of the proxy so far, after performing this step, is labeled 2 on the diagram. Note that the proxy moves from the previous proxy position (blue dot) towards the device position (red dot). If the friction parameters were zero (i.e., no friction), then the proxy movement would take the proxy all the way along the dotted line, to a point on the surface, closest to the device position.
 
 
 ''Source Code: DirectionalFrictionalSurface.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
   // Calculate proxy movement using standard friction parameters
   FrictionSurface::getProxyMovement ( contact_info );
-</cpp>
+</syntaxhighlight>
 
 :'''3'''. So we have calculated the movement of the proxy permissible by friction along the line of cutting. But the movement we calculated is always towards the device position (and in the local x-z plane of the surface), and is not constrained by the direction of cutting. So the next step is to project the proxy movement onto the cutting direction, effectively restricting movement to the line of cutting. The resulting projection is labeled 3 on the diagram. As well as constraining movement to the cutting line, we also want to restrict movement to the direction of cutting, i.e., we don?t want to allow backwards movement. Therefore, we check the angle between the proxy movement and the cutting direction before doing the projection and if the proxy movement would be backwards, we zero it.
 
 
 ''Source Code: DirectionalFrictionalSurface.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
   // Project the calculated proxy movement vector onto the cutting direction vector
   // i.e. Constrain movement to the cutting direction
   HAPIFloat zDeviceDotProxyMovement= cuttingDirection.dotProduct ( contact_info.localProxyMovement() );
@@ -258,7 +258,7 @@ Calculating the total proxy movement for our directional friction effect consist
   Vec2 constrainedProxyMovement;
   if ( zDeviceDotProxyMovement > 0 )
     constrainedProxyMovement= zDeviceDotProxyMovement * cuttingDirection;
-</cpp>
+</syntaxhighlight>
 
 :'''4'''. Now we have movement that is constrained to the cutting direction and can be affected by friction. However, currently there is no possibility to allow any movement away from the cutting direction. We would like to permit some movement away from the cutting line, which could be controlled by separate friction parameters. This is where our ?wrappedSurface? member variable comes in. We will use this surface to calculate the proxy movement from the proxy position on the cutting line, which we calculated previously (labeled 3 on the diagram) towards the device position (red dot). This will allow the next proxy position (green dot) to slip away from the cutting direction by an amount that can be controlled by adjusting the friction parameters of the ?wrappedSurface?.
 
@@ -268,7 +268,7 @@ Calculating the total proxy movement for our directional friction effect consist
 
 
 ''Source Code: DirectionalFrictionalSurface.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
     // Estimate the new proxy position after applying the constrained proxy movement
     Vec3 constrainedProxyPos = 
       contact_info.globalContactPoint() + 
@@ -290,7 +290,7 @@ Calculating the total proxy movement for our directional friction effect consist
     // Total proxy movement is: movement constrained along direction of cutting + movement not constrained
     contact_info.setLocalProxyMovement ( constrainedProxyMovement + 
       myContactInfo.localProxyMovement() );
-</cpp>
+</syntaxhighlight>
 
 ===Graphics===
 
@@ -315,42 +315,42 @@ Let?s examine our PaintableTexture class first. There are various modifications 
 
 
 ''Source Code: PaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Field to track contact with the surface so as to begin and end drawing correctly
 auto_ptr< UpdateContact > contact;
 
 /// If sent a value of true, this field will reset the image to the background color
 auto_ptr< UpdateClearAll > clearAll;
-</cpp>
+</syntaxhighlight>
 
 The ?contact? field is intended to receive a Boolean value indicating whether or not the haptic device is in contact with the shape?s geometry. It is used to call two virtual functions defined by PaintableTexture, listed in the following code segment. This is to simplify the task of implementing our specialized subclass of PaintableTexture, CuttingPaintableTexture, which is described later. We need to know when the device breaks contact with the geometry, because our CuttingPaintableTexture class will render the cutting path as a series of line segments. So unlike the previous implementation of PaintableTexture, which colors only discrete pixels ? one per frame ? it?s important to track the contact status of the device so that we can introduce a break in the line if the haptic device is lifted up from the surface, and then put down on the surface again in a different location.
 
 
 ''Source Code: PaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Override to customise drawing to texture. Called once on contact with surface.
 virtual void beginPainting () {}
 
 /// Override to customise drawing to texture. Called once on loss of contact with surface.
 virtual void endPainting () {}
-</cpp>
+</syntaxhighlight>
 
 The functions are called by creating a custom SFBool field type using the OnValueChangeSField<> template and using this as the PaintableTexture?s ?contact? field:
 
 
 ''Source Code: PaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Field to track contact with the surface so as to begin and end drawing correctly
 class CUTTING_API UpdateContact: public OnValueChangeSField< AutoUpdate< SFBool > > {
   virtual void onValueChange( const bool &v );
 };
-</cpp>
+</syntaxhighlight>
 
 The onValueChange() function is then implemented to call beginPainting() and endPainting() appropriately, when the value changes:
 
 
 ''Source Code: PaintableTexture.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Field to track contact with the surface so as to begin and end drawing correctly
 void PaintableTexture::UpdateContact::onValueChange( const bool &v )
 {
@@ -361,7 +361,7 @@ void PaintableTexture::UpdateContact::onValueChange( const bool &v )
   else
     owner->endPainting ();
 }
-</cpp>
+</syntaxhighlight>
 
 :Note: Although we?ve defined two functions here to track the contact status, we?ll see later that to implement CuttingPaintableTexture, it is only necessary to use endPainting(). The function beginPainting() is just provided for symmetry, and incase it might be useful to as yet unforeseen additional subclasses.
 
@@ -371,10 +371,10 @@ As in the [[Creating a new texture node|previous tutorial example]], our Paintab
 
 
 ''Source Code: PaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Override to customise drawing to texture
 virtual void paintToTexture ( const Vec3f& textureCoord );
-</cpp>
+</syntaxhighlight>
 
 ====CuttingPaintableTexture====
 
@@ -382,7 +382,7 @@ Having implemented the basic functionality in PaintableTexture, now we move on t
 
 
 ''Source Code: CuttingPaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// The current contact force
 auto_ptr< SFVec3f > force;
 
@@ -394,7 +394,7 @@ auto_ptr < SFFloat > widthForceWeight;
 
 /// The maximum allowable width of the rendered cutting line
 auto_ptr < SFInt32 > maxWidth;
-</cpp>
+</syntaxhighlight>
 
 CuttingPaintableTexture defines an additional field called ?force?, to which the contact force of the haptic device on the geometry will be routed. The value will be used to help calculate the color and width of the line to render to the texture.
 
@@ -403,13 +403,13 @@ In order to implement the rendering of the cutting line we override two virtual 
 
 
 ''Source Code: CuttingPaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Override to customise drawing to texture
 virtual void paintToTexture ( const Vec3f& textureCoord );
 
 /// Override to customise drawing to texture. Called once on loss of contact with surface.
 virtual void endPainting ();
-</cpp>
+</syntaxhighlight>
 
 The paintToTexture() function performs the actual rendering, whereas endPainting() notifies our class when the haptic device breaks contact with our shape?s geometry, enabling us to insert a break in the cutting line. In order to implement the rendering we define a few helper functions shown below:
 
@@ -417,7 +417,7 @@ The paintToTexture() function performs the actual rendering, whereas endPainting
 '''''Line drawing helper functions'''''
 
 ''Source Code: CuttingPaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// Draws a solid line of the specified width between the two texture coordinates specified
 void drawLine2D ( const Vec3f& a, const Vec3f& b, const RGBA& color, unsigned int size );
 
@@ -430,7 +430,7 @@ void setPixels ( unsigned int x, unsigned int y, const RGBA& color, unsigned int
 
 /// Convert texture coord to pixel in the image
 void textureCoordToPixel ( const Vec3f& tc, unsigned int& x, unsigned int& y, unsigned int& z );
-</cpp>
+</syntaxhighlight>
 
 The first function drawLine2D(), is the only one which we will use directly to implement the drawing of the cutting line. It will draw a line segment on the texture between texture coordinates a and b, of the specified color and size (i.e. width). The other three functions are employed by the first so that it can perform its task. The implementation of these three functions is described briefly below, but for more detail refer to the source file CuttingPaintableTexture.cpp.
 
@@ -444,13 +444,13 @@ Of course, on the first call to paintToTexture() there will be no previous value
 
 
 ''Source Code: CuttingPaintableTexture.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 /// The previous texture coordinate
 Vec3f previousTexCoord;
 
 /// Is the previous texture coordinate valid
 bool validPreviousTexCoord;
-</cpp>
+</syntaxhighlight>
 
 With these variables in place, and ?validPreviousTexCoord? initialized to false in the constructor, we can implement paintToTexture() as shown below:
 
@@ -458,7 +458,7 @@ With these variables in place, and ?validPreviousTexCoord? initialized to false 
 '''''Line/Cut drawing function'''''
 
 ''Source Code: CuttingPaintableTexture.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Override to customise drawing to texture
 void CuttingPaintableTexture::paintToTexture ( const Vec3f& textureCoord )
 {
@@ -489,7 +489,7 @@ void CuttingPaintableTexture::paintToTexture ( const Vec3f& textureCoord )
     validPreviousTexCoord= true;
   }
 }
-</cpp>
+</syntaxhighlight>
 
 If the haptic device is in contact with the geometry of the shape and we already have a valid value stored for the previous texture coordinate, then we proceed to draw a line segment between ?previousTexCoord? and ?textureCoord? (the texture coordinates at the previous and current points of contact. The drawing of the line is performed by drawLine2D() described above, so all we need to do is to provide appropriate parameters to this function. ?previousTexCoord? and ?textureCoord? are used directly as the start and end coordinates passed to drawLine2D(). But we also need to calculate the current line width and color based on the current haptic device contact force. To calculate the current line width, we multiply the magnitude of the contact force by the ?widthForceWeight? field, and cap it at a maximum given by the field ?maxWidth?:
 
@@ -497,12 +497,12 @@ If the haptic device is in contact with the geometry of the shape and we already
 '''''Working out line width'''''
 
 ''Source Code: CuttingPaintableTexture.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Work out the line width
 H3DInt32 width= (H3DInt32)(force->getValue().length() * widthForceWeight->getValue ());
 if ( width > maxWidth->getValue() )
   width= maxWidth->getValue();
-</cpp>
+</syntaxhighlight>
 
 To calculate the current color to use for the line, we multiply the magnitude of the contact force by the ?colorForceWeight?, and cap it at a maximum of 1. Then the result is used to ?blend? between the ?backgroundColor? field and the ?paintColor? fields, both defined in PaintableTexture, in order to produce the final line color. If the value is 0 then the line color will be equal to ?backgroundColor?. If the value is 1, then the line color will be ?paintColor?, and values in between will be linearly blended to produce a smooth transition from one color to the other:
 
@@ -510,27 +510,27 @@ To calculate the current color to use for the line, we multiply the magnitude of
 '''''Working out line color'''''
 
 ''Source Code: CuttingPaintableTexture.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Work out the line color
 H3DFloat blend= force->getValue().length() * colorForceWeight->getValue();
 if ( blend > 1 ) 
   blend= 1;
 
 RGBA color= backgroundColor->getValue()*(1.0-blend) + paintColor->getValue()*blend;
-</cpp>
+</syntaxhighlight>
 
 The implementation of CuttingPaintableTexture is almost complete, but for one remaining issue. When the haptic device is lifted up from the geometry of the shape and then later placed back down again in a new location, in this special case, we do not want to draw a line segment between the current and previous texture coordinates. Instead, we want to start drawing a completely new line. To achieve this behavior, CuttingPaintableTexture overrides the endPainting() virtual function defined previously in PaintableTexture, in order to reset the ?validPreviousTexCoord? variable to false. The endPainting() function is called whenever the haptic device breaks contact with the shape?s geometry. The result is that when the device makes contact with the geometry again, there will be no valid previous texture coordinate, and nothing will be drawn until the next iteration- meaning that a break will be introduced into the path of the rendered cutting line:
 
 
 ''Source Code: CuttingPaintableTexture.cpp''
-<cpp>
+<syntaxhighlight lang="cpp">
 // Override to customise drawing to texture. Called once on loss of contact with surface.
 void CuttingPaintableTexture::endPainting () 
 {
   // Is the previous texture coordinate valid?
   validPreviousTexCoord= false;
 }
-</cpp>
+</syntaxhighlight>
 
 ===Putting it all Together===
 
@@ -540,7 +540,7 @@ Our scene contains one Shape node, which will provide a surface to cut with the 
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- The cutting/skin area -->
 <DeformableShape DEF="CuttingSurface" >
  <CoordinateDeformer>
@@ -554,7 +554,7 @@ Our scene contains one Shape node, which will provide a surface to cut with the 
  <Rectangle2D size="0.4 0.3" DEF="HapticGeometry" solid="false"
               containerField="hapticGeometry" />
 </DeformableShape>
-</xml>
+</syntaxhighlight>
 
 The CoordinateDeformer node and the H3DFunctionNode contained within it, define how the coordinates of the shape?s geometry will deform when touched by the haptic device. Here we have used a GaussianFunction node to produce a ?bell shaped? deformation at the location of the contact point.
 
@@ -568,22 +568,22 @@ To use the CuttingSurface.py script, from X3D we create a PythonScript node and 
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- This python script generates the visual cutting surface geometry -->
 <!!-- and sets properties of the haptic devices in the scene           -->
 <PythonScript url="python/CuttingSurface.py">
  <DeformableShape USE="CuttingSurface" containerField="references" />
 </PythonScript>
-</xml>
+</syntaxhighlight>
 
 From within CuttingSurface.py we can then access the ?references? field of the PythonScript node. This contains a list of all the instances that we passed into the PythonScript node from X3D, in the order that they were listed in X3D. In this case we just expect one node, the DeformableShape:
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # Get the node references passed in to the script
 deform_node, = references.getValue()
-</python>
+</syntaxhighlight>
 
 ====Generating the Graphic Geometry====
 
@@ -591,7 +591,7 @@ The following Python code is taken from the DeformableShape demo shipped with H3
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # This python file creates an rectangular IndexedTriangleSet with
 # columns X rows coordinates.
 
@@ -623,13 +623,13 @@ for c in range( columns - 1 ):
     v2 = (r+1) * columns + c+1
     v3 = (r+1) * columns + c
     index = index + [v0, v1, v2, v0, v2, v3 ]
-</python>
+</syntaxhighlight>
 
 Now that the coordinates have been created, the script creates a Coordinate node and a TextureCoordinate node that use them. An IndexedTriangleSet node is created which will represent the geometry of the shape, and the two Coordinate nodes are assigned to it:
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # Now create the geometry node and its coordinate nodes
 its =  createX3DNodeFromString( "<IndexedTriangleSet DEF=\"CUTTING_GEOM\" solid=\"FALSE\" />" )[0]
 
@@ -642,16 +642,16 @@ tex_coord.point.setValue( tex_coords )
 its.index.setValue( index )
 its.coord.setValue( coord ) 
 its.texCoord.setValue( tex_coord )
-</python>
+</syntaxhighlight>
 
 Finally, the geometry is applied to the DeformableShape originally passed into the script via the ?references? field:
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # Apply the geometry node to the DeformableShape node
 deform_node.geometry.setValue( its )
-</python>
+</syntaxhighlight>
 
 ====Proxy Weighting====
 
@@ -661,15 +661,15 @@ The device stylus is rendered at the position given by the ?weightedProxyPositio
 
 
 ''Source Code (H3DAPI): H3DHapticsDevice.h''
-<cpp>
+<syntaxhighlight lang="cpp">
 value =  tracker_pos + weighting * ( proxy_pos - tracker_pos );
-</cpp>
+</syntaxhighlight>
 
 The following code segment from CuttingSurface.py is used to loop over all haptic devices in the scene and set the ?proxyWeighting? field to 0.8. This value will allow the surface to deform more visibly than the default value for the field, which is 0.95.
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # Loop over all haptic devices in the scene
 di = getActiveDeviceInfo()
 if( di ):
@@ -681,7 +681,7 @@ if( di ):
     # Closer to 0 = More deformable
     d.proxyWeighting.setValue( 0.8 )
     ...
-</python>
+</syntaxhighlight>
 
 ====The Scalpel Stylus Model====
 
@@ -691,7 +691,7 @@ The 3D model that will give the stylus of the haptic device the graphical appear
 
 
 ''Source Code: CuttingSurface.py''
-<python>
+<syntaxhighlight lang="python">
 # Loop over all haptic devices in the scene
 di = getActiveDeviceInfo()
 if( di ):
@@ -700,7 +700,7 @@ if( di ):
     ...
     # Specify a node to use as the graphical representation of the haptic device
     d.stylus.setValue ( createX3DNodeFromURL ( "x3d/Scalpel.x3d" )[0] )
-</python>
+</syntaxhighlight>
 
 This code loops over all the haptic devices in the scene and creates the scalpel model from file using createX3DNodeFromURL(). The resulting node is then assigned to the ?stylus? field of the haptic device, ensuring that it is used as the graphical representation of the haptic device in the simulation.
 
@@ -712,12 +712,12 @@ Before we can use any of our custom nodes defined in C++, we need to import them
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
     <!!-- Import additional H3D nodes from CuttingNodes project -->
     <ImportLibrary library="bin\\CuttingNodes" />            <!!-- Windows -->
     <ImportLibrary library="lib/libCuttingNodes.dylib" />    <!!-- MacOSX -->
     <ImportLibrary library="lib/libCuttingNodes.so" />       <!!-- Linux/Unix -->
-</xml>
+</syntaxhighlight>
 
 ====Using the DirectionalFrictionSurfaceNode====
 
@@ -727,7 +727,7 @@ Embedded within our DirectionalFrictionSurfaceNode we have specified a standard 
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- The cutting/skin area -->
 <DeformableShape DEF="CuttingSurface" >
 
@@ -746,7 +746,7 @@ Embedded within our DirectionalFrictionSurfaceNode we have specified a standard 
 ...
 
 </DeformableShape>
-</xml>
+</syntaxhighlight>
 
 ====Using the CuttingPaintableTexture node====
 
@@ -754,7 +754,7 @@ To use our CuttingPaintableTexture on the DeformableShape in our simulation, we 
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- The cutting/skin area -->
 <DeformableShape DEF="CuttingSurface" >
 
@@ -778,7 +778,7 @@ To use our CuttingPaintableTexture on the DeformableShape in our simulation, we 
 ...
 
  </DeformableShape>
-</xml>
+</syntaxhighlight>
 
 The final step in using the CuttingPaintableTexture node is to provide the texture node with the values that it will require to render the cutting line. Namely, these are the texture coordinates of the current device/surface contact position, and the force of contact. These values are available from the X3DGeometryNode contained in the Shape?s ?hapticGeometry? field. The X3DGeometryNode node has a number of MField types which contain arrays of values that relate to information about the X3DGeometryNode and a specific haptic device instance.
 
@@ -788,20 +788,20 @@ Here is the X3D code which creates the PythonScript node for CuttingTexture.py, 
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- This python script routes the contact information from the haptic geometry -->
 <!!-- to the cutting texture in order to draw the visual feedback of the cutting -->
 <PythonScript url="python/CuttingTexture.py">
  <CuttingPaintableTexture USE="CuttingTexture" containerField="references" />
  <Rectangle2D USE="HapticGeometry" containerField="references" />
 </PythonScript>
-</xml>
+</syntaxhighlight>
 
 The file CuttingTexture.py itself, is shown in the next code segment. First, we declare the new field types by subclassing TypedField and overriding the update() function. Note the parameters given to the TypedField class (which acts like a template class in C++). The first parameter is the type that this field will have. The second parameter is the type of fields that this field can have routed to it. In both examples below, our field is an SField type that can have an MField type routed to it. After the field types are declared, we create instances of them to do the conversions:
 
 
 ''Source Code: CuttingTexture.py''
-<python>
+<syntaxhighlight lang="python">
 from H3DInterface import *
 
 # A field type which takes the value of the first bool in the MFBool routed to it
@@ -826,22 +826,22 @@ class FirstVec3f( TypedField(SFVec3f, MFVec3f) ):
 firstContact= FirstBool()
 firstTexCoord= FirstVec3f()
 firstContactForce= FirstVec3f()
-</python>
+</syntaxhighlight>
 
 Next we set up the actual routes. This could have been done in X3D too, but we?ll do it in Python. First we need the references to the X3DGeometryNode and CuttingPaintableTexture that we passed in earlier:
 
 
 ''Source Code: CuttingTexture.py''
-<python>
+<syntaxhighlight lang="python">
 # Get references to nodes passed in
 paintableTexture, geometry = references.getValue()
-</python>
+</syntaxhighlight>
 
 Then for each of the three fields (?isTouched?, ?contactTexCoord? and ?force?) we route the values from ?geometry? to ?paintableTexture?:
 
 
 ''Source Code: CuttingTexture.py''
-<python>
+<syntaxhighlight lang="python">
 # Set up routes from geometry to paintable texture
 geometry.isTouched.route ( firstContact )
 firstContact.route ( paintableTexture.contact )
@@ -849,7 +849,7 @@ geometry.contactTexCoord.route ( firstTexCoord )
 firstTexCoord.route ( paintableTexture.paintAtTexCoord )
 geometry.force.route ( firstContactForce )
 firstContactForce.route ( paintableTexture.force )
-</python>
+</syntaxhighlight>
 
 So now, when our X3DGeometryNode is touched by the haptic device, the contact status, force and texture coordinate will all be routed to the CuttingPaintableTexture and so generate the visual appearance of cutting.
 
@@ -863,7 +863,7 @@ Since the user interface elements are implemented as X3D nodes, creating the use
 
 
 ''Source Code: UI.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- Billboard containing UI controls - always faces viewer -->
 <Billboard axisOfRotation='0 0 0'>
 
@@ -907,7 +907,7 @@ Since the user interface elements are implemented as X3D nodes, creating the use
 ...
 
 </Billboard>
-</xml>
+</syntaxhighlight>
 
 :Note: Because we will be embedding this file (UI.x3d) within another (CuttingSimulation.x3d), in order to access the nodes defined in UI.x3d from CuttingSimulation.x3d, we need to add an EXPORT line for each node that we will want to access. In the above code we only need to export the SliderBar node.
 
@@ -924,7 +924,7 @@ The SliderBar?s ?value? field (which is of type SFFloat), cannot be routed direc
 
 
 ''Source Code: UI.py''
-<python>
+<syntaxhighlight lang="python">
 # A field type whose value will be a MFString, containing one string,
 # which will be the formatted string representation of the
 # SFFloat field routed to it.
@@ -937,19 +937,19 @@ againstDynFric= FloatToString()
 againstStaticFric= FloatToString()
 withDynFric= FloatToString()
 withStaticFric= FloatToString()
-</python>
+</syntaxhighlight>
 
 We create as many instances of the field FloatToString as there are slider bars. Then in UI.x3d, for each SliderBar and its associated Label, we set up a route from the SliderBar?s ?value? field to the appropriate FloatToString field in the PythonScript node, then from the FloatToString field to the Label?s ?text? field:
 
 
 ''Source Code: UI.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- Use python script to update slider lables with values -->
 <PythonScript DEF="UI_PS" url="../python/UI.py" />
 <ROUTE fromNode="SB_AgainstDynFric" fromField="value" toNode="UI_PS" toField="againstDynFric" />
 <ROUTE fromNode="UI_PS" fromField="againstDynFric" toNode="L_AgainstDynFric" toField="text" />
 ...
-</xml>
+</syntaxhighlight>
 
 =====Using the User Interface=====
 
@@ -957,23 +957,23 @@ To actually display the user interface defined in UI.x3d, the nodes created by U
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- Import User Interface -->
 <Inline DEF="UI" url="x3d/UI.x3d" />
-</xml>
+</syntaxhighlight>
 
 In order to make the user interface affect the model, we set up routes from the user interface to the fields of nodes in the model. In order to be able to reference the nodes embedded within the Inline node (by their DEF name), we need to add an IMPORT line for each node that we?ll refer to. This is the counterpart to the EXPORT line which we used previously in UI.x3d. In the following code segment we set up a route to control the dynamic friction parameter using the slider bar declared earlier. This is repeated for each SliderBar in the interface.
 
 
 ''Source Code: CuttingSimulation.x3d''
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- Setup routes between model and UI -->
 
 <!!-- Friction against the line of cutting -->
 <IMPORT inlineDEF="UI" exportedDEF="SB_AgainstDynFric" AS="SB_AgainstDynFric"/>
 <ROUTE fromNode="SB_AgainstDynFric" fromField="value" toNode="FrictionSurface" toField="dynamicFriction" />
 ...
-</xml>
+</syntaxhighlight>
 
 You can [[UI|learn more about the H3D UI component here]].
 

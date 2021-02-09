@@ -8,7 +8,7 @@ Here we will look at two example uses of the DepthMapSurface
 
 
 == DepthMapSurface on a Sphere ==
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- depthMappedSphere.x3d -->
 <Group>
   <Shape>
@@ -22,11 +22,11 @@ Here we will look at two example uses of the DepthMapSurface
     <Sphere radius="0.1" />
   </Shape>
 </Group>
-</xml>
+</syntaxhighlight>
 
 The code excerpt above cretes a Sphere with an ImageTexture. On its own this code is complete and would create the graphical presentation of the sphere. 
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- depthMappedSphere.x3d -->
       ...
       ...
@@ -39,7 +39,7 @@ The code excerpt above cretes a Sphere with an ImageTexture. On its own this cod
       </DepthMapSurface>
       ...
       ...
-</xml>
+</syntaxhighlight>
 When the DepthMapSurface is added it not only makes haptics possible on the Sphere, but also creates a surface for the Sphere that has depth corresponding to the color of its depth map. Like FrictionalSurface, its <em>stiffness</em>, <em>staticFriction</em> and <em>dynamicFriction</em> set the surface stiffness and frictional properties. The <em>maxDepth</em> field indicates that the maximum difference between black (RGB(0, 0, 0)) and white (RGB(1, 1, 1)) is 0.007 metres. When <em>whiteIsOut</em> is true, white becomes the "higher" surface while black "sinks" into the surface. If it is false then it is the other way round. 
 
 The ImageTexture node provides the image that the DepthMapSurface uses. Its <em>containerField</em> is set to depthMap to indicate that it belongs to the <em>depthMap</em> field of its parent node, the DepthMapSurface.
@@ -48,7 +48,7 @@ The ImageTexture node provides the image that the DepthMapSurface uses. Its <em>
 
 == DepthMapSurface on an IndexedFaceSet ==
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- depthMappedITS.x3d -->
 <Group>
   <Shape>
@@ -69,7 +69,7 @@ The ImageTexture node provides the image that the DepthMapSurface uses. Its <em>
     </IndexedTriangleSet>
   </Shape>
 </Group>
-</xml>
+</syntaxhighlight>
 
 Instead of using Sphere as the geometry as before, this example uses the IndexedTriangleSet. 
 

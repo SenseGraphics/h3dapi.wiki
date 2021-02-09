@@ -142,23 +142,23 @@ When you have written your own nodes you would probably like to be able to use t
 
 A more flexible way is to compile your nodes into a DLL or shared library. This is very useful if you have made a toolkit with nodes for a specific purpose, e.g. user interface widgets. Your nodes can be easily used by anyone that has H3DAPI installed. They just need to import your dll in the X3D-file as shown below and have the new nodes available. 
 
-<xml><Group>
+<syntaxhighlight lang="xml"><Group>
 <ImportLibrary library="c:\H3D\bin\UINodes.dll" />  
 // Below this line all nodes specified in UINodes.dll are available.
 .
 .
 
-</Group></xml>
+</Group></syntaxhighlight>
 
 ===What is this Inst<> thing I keep seeing in all the node constructors?===
 Inst is short for instantiated and the Inst<> template is used to make sure that the value of the parameter in the constructor is not a NULL pointer. An example:
 
-<cpp>class MyNode: public Node {
+<syntaxhighlight lang="cpp">class MyNode: public Node {
   MyNode( Inst< SFBound > _bound = 0 ):
     bound( _bound ) { 
     ... 
   }
-};</cpp>
+};</syntaxhighlight>
 
 
 If an SFBound field is given as argument to this constructor it will behave as it would even if the Inst< SFBound > declaration was not present. If however the value given to the constructor is NULL then the Inst template will create a new object of its template parameter type(in this case SFBound) and that will be used as the value for _bound. 
@@ -211,20 +211,20 @@ There are also a number of field type template modifiers that can be used to mod
 ===What if I want a field to contain another type than the ones already available?===
 If you want to have a field that contains an instance of another type than the ones already available you can use the SField<> and MField<> templates. The SField< Type > template is used to specify fields that contain a single value and the MField< Type > template is used for multiple values of the same type. E.g. if you have written your own class named MyClass and want a field that contains it you can get your field type by:
 
-<cpp>typedef SField<MyClass> SFMyClass;</cpp>
+<syntaxhighlight lang="cpp">typedef SField<MyClass> SFMyClass;</syntaxhighlight>
 
 Now you have an SFMyClass field type that can be used. However if you want to be able to specify the value of the field in an x3d file, and not only directly in your C++ code you will have to define the function setValueFromString.
 
-<cpp>class SFMyClass: public SField< MyClass > {
+<syntaxhighlight lang="cpp">class SFMyClass: public SField< MyClass > {
    virtual void setValueFromString( const string &s ) {
       // code to convert the string to MyClass instance.
       ...
     }
- };</cpp>
+ };</syntaxhighlight>
 
 ===How can I make the update function execute as soon as it receives an event?===
 The normal model for field value updates is lazy evaluation. That means that the value of the field is not updated unless someone asks for its value. In some cases however, we want the update() function to always execute as soon as an event occurs. A good example of this is if we have a field that is used to react to button clicks. In order to get the wanted behaviour the AutoUpdate modifier template can be used.
-<cpp>class ButtonHandler: AutoUpdate< SFBool > {
+<syntaxhighlight lang="cpp">class ButtonHandler: AutoUpdate< SFBool > {
   virtual void update() {
      bool b = static_cast< SFBool * >(event.ptr)->getValue();  
      if( b ) {
@@ -232,7 +232,7 @@ The normal model for field value updates is lazy evaluation. That means that the
      }  
      return b;
   }
-};</cpp>
+};</syntaxhighlight>
 
 This will make the update function execute as soon as an event is received. If we had omitted the AutoUpdate part we would have to have some code somewhere else that asks for the value of the ButtonHandler instance or the update function would never execute.
 
@@ -244,20 +244,20 @@ When compiling in visual studio. This error usually occurs when compiling a vers
 ===How do I use Python in H3DAPI?===
 The PythonScript node is a binding to the Python scripting language, which can be used to e.g. modify scenes and handle events. In order to use Python you will have to add one of these nodes to the scene graph. The PythonScript node specifies an url to where the actual Python code is located. So if you have written a simle Python file named Hello.py which contains
 
-<python>print "Hello"</python>
+<syntaxhighlight lang="python">print "Hello"</syntaxhighlight>
 
 You can get this code to execute by adding a PythonScript node to your scene graph. This can be done by specifying it directly in an x3d file, e.g.
 
-<xml><Scene>
+<syntaxhighlight lang="xml"><Scene>
 <PythonScript url="Hello.py" />
-</Scene></xml>
+</Scene></syntaxhighlight>
 
 If you use H3DLoad on the x3d file the Python code should execute and "Hello" should be printed to the command prompt.
 
 ===How do I get access to the H3DAPI specific types from Python?===
 In order to get access to H3DAPI specific types like Vec3f, Rotation etc and Field types you have to import the Python module named H3DInterface. This contains all H3D specific Python bindings. It can be imported by writing
 
-<python>from H3DInterface import *</python>
+<syntaxhighlight lang="python">from H3DInterface import *</syntaxhighlight>
 
 in your Python file.
 
@@ -273,16 +273,16 @@ Your PYTHONPATH environment variable does not point to a directory containing H3
 ===I get the message "ValueError: Python object not a Field type. " when trying to use my specialized field class. What is wrong?===
 Probably you have defined an __init__ function in your specialized field, e.g.
 
-<python>class NewField( SFBool ):
+<syntaxhighlight lang="python">class NewField( SFBool ):
   def __init__( self ):
-    self.scale = 1</python>
+    self.scale = 1</syntaxhighlight>
 
 In Python you always have to run the base class constructor explicitly in order for the object to be of the base class type, so the class definition above will actually not be an SFBool type even though it is specified as that. In order to get it to work you will have to call the base class __init__ function explicitly, e.g.
 
-<python>class NewField( SFBool ):
+<syntaxhighlight lang="python">class NewField( SFBool ):
   def __init__( self ):
     SFBool.__init__(self)
-    self.scale = 1</python>
+    self.scale = 1</syntaxhighlight>
 
 So a good thing to remember when coding Python is that if you define an __init__ function, make sure that you call the base class __init__ function in it.
 
@@ -291,7 +291,7 @@ So a good thing to remember when coding Python is that if you define an __init__
 ====Simple Usage====
 The SpaceWareSensor node is a node providing access to the values from a SpaceMouse from 3DConnexion. A simple example for its usage is given below:
 
-<xml><Group>
+<syntaxhighlight lang="xml"><Group>
   <SpaceWareSensor DEF="SW"/>
   <Transform DEF="XF" >
   <Shape>
@@ -303,14 +303,14 @@ The SpaceWareSensor node is a node providing access to the values from a SpaceMo
   </Transform>
   <ROUTE fromNode="SW" fromField="accumulatedRotation" toNode="XF"
   toField="rotation" />
-</Group></xml>
+</Group></syntaxhighlight>
 
 This will render a Box that can be rotated using a SpaceMouse. It might be a little fast depending on the settings in the driver for the SpaceMouse. To slow down the rotation the rotationScale field can be used. A value of 0.5 will make the Box rotate at half the speed.
 
 ====Use for Navigation in H3DAPI 1.5 or earlier====
 If you always want to be able to rotate the scene with a SpaceMouse without making any changes to the x3d file you can make your own loader that creates the SpaceWareSensor and adds it to the scene automatically. The default loader (H3DLoad.cpp) sets up keyboard and mouse to rotate the scene. The following example sets up the SpaceWareSensor instead. 
 
-<cpp>#include "X3D.h"
+<syntaxhighlight lang="cpp">#include "X3D.h"
 #include "Group.h"
 #include "Transform.h"
 #include "Scene.h"
@@ -377,7 +377,7 @@ int main(int argc, char* argv[]) {
   catch (const Exception::H3DException &e) {
     cerr << e << endl;
   }
-}</cpp>
+}</syntaxhighlight>
 
 ====Use for Navigation in H3DAPI 2.0 or later====
 NOTE that for H3DAPI 2.0 or later H3DLoad does not set up keyboard and mouse to rotate the scene but the navigation paradigm from the X3D specification is used instead. This means that the viewpoint is moved around. By default the navigation is EXAMINE which means that it looks like the world is rotated around the center. With H3DAPI 2.0 or later it is possible to choose navigation with SpaceWareSensor by pressing F4 after loading a file with H3DLoad.

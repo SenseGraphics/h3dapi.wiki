@@ -12,7 +12,7 @@ This is a simple scene to illustrate the use of the more common nodes in X3D.
 == Scene ==
 In an X3D file encoded in XML format, nodes are represented with tags enclosed in angle brackets, and fields are written as elements within a tag. You could see this is the example code - nodes are highlighted bold and black, fields are blue and field values are red.
 
-<xml>
+<syntaxhighlight lang="xml">
 <Scene>
   <Transform translation="0.2 0 0">
     <Shape>
@@ -34,7 +34,7 @@ In an X3D file encoded in XML format, nodes are represented with tags enclosed i
   </Transform>
   <Shape USE="S" />
 </Scene>
-</xml>
+</syntaxhighlight>
 
 The example above begins with the Scene node, which is the topmost node that takes care of haptics and graphics rendering of the scene graph. A strict X3D encoding would have required proper header tags in the file but H3D des not impose this. However, an H3D scene must only have one root node, in this case, it is the Scene node. Any grouping node (which we will get to in a while) may also be used as the root node.
 
@@ -55,7 +55,7 @@ The first Shape in our example uses Sphere as a geometry to the shape. An Appear
 The only main difference between the first and second Shape node is the use of a different geometry node. The second shape uses the IndexedFaceSet. Both Sphere and IndexedFaceSet inherit from the X3DGeometryNode. The [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1X3DGeometryNode.html H3D::X3DGeometry class reference] lists all other geometry nodes available in H3D.
 
 == DEF and USE ==
-Note that the second shape is defined "S" with the expression {{c|DEF}}={{c|"S"}}. This allows us to refer to the same object elsewhere by using the {{c|USE}} keyword. A node that USEs a DEF-ed node does not create another object. It merely copies the DEF-ed object. The last node in the example uses {{c|S}}, which means that the fish-like shape is copied once more to the scene.
+Note that the second shape is defined "S" with the expression <code>DEF</code>=<code>"S"</code>. This allows us to refer to the same object elsewhere by using the <code>USE</code> keyword. A node that USEs a DEF-ed node does not create another object. It merely copies the DEF-ed object. The last node in the example uses <code>S</code>, which means that the fish-like shape is copied once more to the scene.
 
 == References ==
 * [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1X3DGroupingNode.html H3D::X3DGroupingNode class reference]

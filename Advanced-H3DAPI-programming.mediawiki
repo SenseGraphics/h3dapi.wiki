@@ -13,27 +13,27 @@ Extending H3DAPI usually means that new nodes needs to be added to add new funct
 The best tip when extending a node is to think through what functionality this node will add. Check if this functionality already exists in other nodes and check which abstract classes these inherit from. Abstract classes in H3D usually have names that start with "H3D" or "X3D". The next thing to do is to check which virtual functions exist in these classes and which of these virtual functions might have to be overridden. The default behaviour of the functions might quite often be sufficient.
 
 For all classes that inherits directly from X3DNode (most nodes do), these are the virtual functions that needs to be considered.
-* Run once when an instance of the node is created. <cpp>void initialize()</cpp>
-* Override if the node should render something to screen. <cpp>void render()</cpp>
-* Makes updates not used to render to screen, such as adding haptic objects. TraverseInfo collects and contains information from the traversal. <cpp>void traverseSG( TraverseInfo &ti )</cpp>
+* Run once when an instance of the node is created. <code>void initialize()</code>
+* Override if the node should render something to screen. <code>void render()</code>
+* Makes updates not used to render to screen, such as adding haptic objects. TraverseInfo collects and contains information from the traversal. <code>void traverseSG( TraverseInfo &ti )</code>
 * Intersection with a line and the node.
-<cpp>bool lineIntersect( const Vec3f &from, 
+<syntaxhighlight lang="cpp">bool lineIntersect( const Vec3f &from, 
                     const Vec3f &to,    
-                    LineIntersectResult &result )</cpp>
+                    LineIntersectResult &result )</syntaxhighlight>
 * Closest point on the node to point p.
-<cpp>void closestPoint( const Vec3f &p,
-                   NodeIntersectResult &result )</cpp>
+<syntaxhighlight lang="cpp">void closestPoint( const Vec3f &p,
+                   NodeIntersectResult &result )</syntaxhighlight>
 * Intersection between a moving sphere and the node.
-<cpp>bool movingSphereIntersect( H3DFloat radius,
+<syntaxhighlight lang="cpp">bool movingSphereIntersect( H3DFloat radius,
                             const Vec3f &from, 
                             const Vec3f &to,
-                            NodeIntersectResult &result )</cpp>
-* Sets the name of the field that this node should be added to by default when building up the scene graph. It is "children" by default since a lot of nodes are added as child nodes of group nodes. <cpp>string defaultXMLContainerField()</cpp>
+                            NodeIntersectResult &result )</syntaxhighlight>
+* Sets the name of the field that this node should be added to by default when building up the scene graph. It is "children" by default since a lot of nodes are added as child nodes of group nodes. <code>string defaultXMLContainerField()</code>
 
 
 Following is a simple template-example of a header file of a typical implementation of a Node. This node does not work as it is and has no functionality.
 
-<cpp>#ifndef __NODETEMPLATE_H__
+<syntaxhighlight lang="cpp">#ifndef __NODETEMPLATE_H__
 #define __NODETEMPLATE_H__
 
 // Include needed files here
@@ -55,10 +55,10 @@ namespace H3D {
   protected:
     // protected virtual functions goes here.
   };
-}</cpp>
+}</syntaxhighlight>
 
 The corresponding source file would look like this:
-<cpp>
+<syntaxhighlight lang="cpp">
 #include "H3D/NodeTemplate.h"
 
 using namespace H3D;
@@ -83,7 +83,7 @@ NodeTemplate::NodeTemplate(
 }
 
 // other functions
-</cpp>
+</syntaxhighlight>
 
 
 ====Creating a new geometry node====
@@ -101,14 +101,14 @@ The things that needs to be taken into consideration are:
 A haptics surface node in H3DAPI is a class inheriting from H3DSurfaceNode and such a class is more or less just a wrapper around a HAPISurfaceObject with the addition of node and fields. See the section [[Advanced_HAPI_programming#Custom_made_Haptics_Surface | Custom made Haptics Surface]] for information on how to subclass HAPISurfaceObject.
 
 Provided that a subclass to HAPISurfaceObject exists all that is needed is to override the initialize() function of the base class. The initialize function should look like this.
-<cpp>void MyOwnSurface::initialize() {
+<syntaxhighlight lang="cpp">void MyOwnSurface::initialize() {
   BaseSurfaceClass::initialize();
   // Set hapi_surface auto_ptr to a new instance of
   // the corresponding HAPI surface.
   hapi_surface.reset(
     new HAPI::MyOwnSurface( stiffness->getValue(),
                             damping->getValue() ) );
-}</cpp>
+}</syntaxhighlight>
 
 In order to change values in the surface on the fly, if that is desired, a number of fields might have to be specialized. See the source code for SmoothSurface for an example on how to do this.
 
@@ -116,17 +116,17 @@ In order to change values in the surface on the fly, if that is desired, a numbe
 A haptics renderer is a class that takes care of the haptics renderering based on geometry in the scene. That is how to calculate the forces returned when the haptic stylus is touching (intersects with) geometry in the scene. A new haptics renderer node should inherit from H3DHapticsRendererNode and is basically just a wrapper around the corresponding renderer implemented in HAPI but with fields, see the section [[Advanced_HAPI_programming#Custom_made_Haptics_Renderer | Custom made Haptics Renderer]].
 
 Provided that a haptics renderer class inheriting implemented as in the HAPI section exists all that is needed for the haptics renderer node to function is to override the pure virtual function:
-<cpp>HAPI::HAPIHapticsRenderer *getNewHapticsRenderer()</cpp> If the HAPI renderer have properties that can be set specialized fields needs to be implemented to be able to set these values. See the source found in HapticsRenderer.cpp for examples on how this is done.
+<code>HAPI::HAPIHapticsRenderer *getNewHapticsRenderer()</code> If the HAPI renderer have properties that can be set specialized fields needs to be implemented to be able to set these values. See the source found in HapticsRenderer.cpp for examples on how this is done.
 
 ====Creating a new haptic force effect node====
 A haptic force effect node is a class that calculates a force to be rendered on the haptics device, in H3DAPI this class inherits from the class H3DForceEffect. The important part for this node is to override the traverseSG function so that it adds an instance of a subclass to HAPIForceEffect to the TraverseInfo struct provided. To get information about how to implement a subclass to HAPIForceEffect, see section [[Advanced_HAPI_programming#Custom_made_Haptics_Force_Effect | Custom made Haptics Force Effect]]. If the instance added to the TraverseInfo struct is not an instance unique for that scene graph traversal (graphics frame) the node might not be possible to be used with the DEF/USE statement to be put in several different places in the scene graph. A good example of how to add a haptic force effect can be found in ForceField.h. The traverseSG function of the ForceField node looks like this:
-<cpp>/// Adds a HapticForceField effect to the TraverseInfo.
+<syntaxhighlight lang="cpp">/// Adds a HapticForceField effect to the TraverseInfo.
 virtual void traverseSG( TraverseInfo &ti ) {
   if( ti.hapticsEnabled() ) {
     ti.addForceEffectToAll( new HAPI::HapticForceField( 
       ti.getAccForwardMatrix().getRotationPart() *force->getValue() ) );
   }
-}</cpp>
+}</syntaxhighlight>
 
 ====Adding support for a new haptics device====
 A haptics device class in H3DAPI interfaces with a haptics device. A new haptics device class should inherit from H3DHapticsDevice and is basically a node wrapper around the corresponding class in HAPI. See the section [[Advanced_HAPI_programming#Adding_support_for_new_Haptics_Device | Adding support for new Haptics Device in HAPI]] for information on how to implement support through HAPI.

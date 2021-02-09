@@ -1,1 +1,0 @@
-#REDIRECT [[RigidBodyPhysics Example Basic]]

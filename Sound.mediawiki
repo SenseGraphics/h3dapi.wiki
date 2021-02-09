@@ -2,7 +2,7 @@ Sound may be included in an H3D scene with the Sound node. In this example, the 
 
 {{examplenote|path=H3DAPI/examples/Sound}}
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- sound.x3d -->
 <Group>
   <IMPORT inlineDEF='H3D_EXPORTS' exportedDEF='HDEV' AS='HDEV' />
@@ -12,7 +12,7 @@ Sound may be included in an H3D scene with the Sound node. In this example, the 
   </Sound>
   <ROUTE fromNode="HDEV" fromField="trackerPosition" toNode="SOUND" toField="location" />
 </Group>
-</xml>
+</syntaxhighlight>
 
 The IMPORT statement imports the active haptics device, HDEV, from H3D_EXPORTS. Since we want to refer to the haptics device as HDEV in our scene, it is imported AS='HDEV'.
 

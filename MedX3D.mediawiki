@@ -80,13 +80,13 @@ Simply play around with different styles and options in the "Render Options" dia
 MedX3D is distributed with a couple of example x3d files. These files might be the easiest way to figure out how to specify scene using the MedX3D nodes. Each one of the example x3d files can be loaded with H3DLoad through a terminal by navigating to the MedX3D folder and typing: <pre>H3DLoad "x3d/nameoffile.x3d"</pre> Most of the distributed examples will load the distributed data (foot.nrrd) by default.
 
 It might be good to know the x3d-syntax for how to load volume data from a file. Volume data in MedX3D is specified as an X3DTexture3DNode and should be put in the voxels field of a node that is a subclass of X3DVolumeNode in use, for example a VolumeData node. For most files it is enough to simply use the Image3DTextureNode and specify an url to the file since MedX3D will find the appropriate image loader and load the file:
-<xml><VolumeData>
+<syntaxhighlight lang="xml"><VolumeData>
 <Image3DTexture url="pathtofile"/>
 </VolumeData>
-</xml>
+</syntaxhighlight>
 
 In some cases though the loader to use has to be specified since there might exist properties that are needed to be set in order to load the file correctly. An example of file for which this is needed are files in the raw format. The x3d-code to load a raw-file could look like this:
-<xml><VolumeData>
+<syntaxhighlight lang="xml"><VolumeData>
   <Image3DTexture containerField="voxels"
                   url="data/foot128.raw">
     <RawImageLoader width="128"
@@ -97,7 +97,7 @@ In some cases though the loader to use has to be specified since there might exi
                     pixelComponentType="UNSIGNED"
                     pixelSize="0.01 0.01 0.01" />
   </Image3DTexture>
-</VolumeData></xml>
+</VolumeData></syntaxhighlight>
 
 ==Tweaking MedX3D==
 This section is only important for users planning to extend MedX3D or change the source code.
@@ -105,19 +105,19 @@ This section is only important for users planning to extend MedX3D or change the
 Adding new nodes to MedX3D is just like adding new nodes to H3DAPI. Figure out which node class to inherit from, specify fields and a database object and add fields to the database. Figure out which virtual functions to override in order to get the needed functionality. Since MedX3D is built on the glsl shading language it is more or less required to know this to tweak/extend MedX3D.
 
 One important thing to know when playing around with the shader functionality is that the shader strings are hardcoded in MedX3D. It is however possible to use the distributed shader files instead (in order to avoid the edit/compile/link cycle of C++ which might be slow). To do this simply edit lines in RayCaster.cpp or MultiVolumeRayCaster.cpp to something like this:
-<cpp>string stylefunction_file = 
+<syntaxhighlight lang="cpp">string stylefunction_file = 
     "C:/H3D/MedX3D/src/shaders/StyleFunctions.glsl";
 fragmentshader += readShaderFromFile( stylefunction_file );
 
 string main_file = 
     "C:/H3D/MedX3D/src/shaders/RayCaster_FS_main.glsl";
-fragmentshader += readShaderFromFile( main_file );</cpp>
+fragmentshader += readShaderFromFile( main_file );</syntaxhighlight>
 
 To have MedX3D generate a temporary shader file composed from the three files above simply uncomment a comment in RayCaster.cpp or MultiVolumeRayCaster.cpp to look something like this:
-<cpp>string saveshaderfile = 
+<syntaxhighlight lang="cpp">string saveshaderfile = 
     "c:/tmp" + getName() +".glsl";
   writeShaderToFile( fragmentShaderString->getValue()[0], 
-         saveshaderfile );</cpp>
+         saveshaderfile );</syntaxhighlight>
 
 ==Links to sites with volume data==
 * [http://medvis.org/datasets/ medvis.org] - MedVis describes links to sites with volume data files free to use. The raw file (foot128.raw) distributed with MedX3D is obtained from volvis.org linked to by this site.

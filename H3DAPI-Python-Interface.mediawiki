@@ -1,5 +1,5 @@
 This page provides a reference manual over the functionality provided by the Python script engine in H3DAPI. Some are provided through the H3D package and some through H3DInterface. The simplest thing is to import everything into the global namespace of the script by writing
-<python>from H3DInterface import *</python>
+<syntaxhighlight lang="python">from H3DInterface import *</syntaxhighlight>
 
 == Global fields ==
 

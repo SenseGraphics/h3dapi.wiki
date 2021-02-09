@@ -1,9 +1,9 @@
 [[Image:Deformshape clay.jpg|thumb|right|250px|Deformed clay.]]
-In the previous [[Deformable shape]] example, the geometry returns to its original shape when there is no contact with the haptics device. This behaviour can be changed by adjusting the <em>plasticity</em> field of the CoordinateDeformer node. As indicated by its name, the field controls the plasticity of deformation. The default <em>plasticity</em> value of {{c|0}} defines a non-plastic deformation while {{c|1}} defines a fully plastic deformation.
+In the previous [[Deformable shape]] example, the geometry returns to its original shape when there is no contact with the haptics device. This behaviour can be changed by adjusting the <em>plasticity</em> field of the CoordinateDeformer node. As indicated by its name, the field controls the plasticity of deformation. The default <em>plasticity</em> value of <code>0</code> defines a non-plastic deformation while <code>1</code> defines a fully plastic deformation.
 
 DeformableShape has three fields which are related to the description of <em>plasticity</em>: <em>origCoord</em> which contains the coordinates of the geometry before deformation, specified by the coordinates of DeformableShape's <em>geometry</em>, <em>restingCoord</em> which contains the final coordinates of the geometry after deformation, and <em>deformedCoord</em> which are the coordinates of the geometry as the deformation occurs.
 
-A non-plastic deformation would ensure that the values of <em>restingCoord</em> are always the same as that of <em>origCoord</em>, while in a full plastic deformation, <em>restingCoord</em> is always the same as <em>deformedCoord</em>. The extent to which the <em>restingCoord</em> falls back to the <em>origCoord</em> is adjusted with <em>plasticity</em> value between {{c|0}} and {{c|1}}.
+A non-plastic deformation would ensure that the values of <em>restingCoord</em> are always the same as that of <em>origCoord</em>, while in a full plastic deformation, <em>restingCoord</em> is always the same as <em>deformedCoord</em>. The extent to which the <em>restingCoord</em> falls back to the <em>origCoord</em> is adjusted with <em>plasticity</em> value between <code>0</code> and <code>1</code>.
 
 Having this background knowledge we will look at an example of a plastic deformation.
 
@@ -15,7 +15,7 @@ Having this background knowledge we will look at an example of a plastic deforma
 
 
 == The Scene ==
-<xml>
+<syntaxhighlight lang="xml">
 <Scene>    
   <GlobalSettings>
     <HapticsOptions maxDistance="0.1" useBoundTree="false" />
@@ -31,24 +31,24 @@ Having this background knowledge we will look at an example of a plastic deforma
       </Appearance>
     </DeformableShape>
   </Collision>
-</xml>
-We first include a GlobalSettings node to define the default settings for the scene. Here we set the <em>maxDistance</em> of HapticsOptions to {{c|0.1}} so that haptics is rendered within 0.1m radius of the device tracker. <em>useBoundTree</em> is set to {{c|false}} to disable use of bound tree in extraction of haptics triangles. When bound tree is not used, the haptics triangles are extracted with OpenGL instead. The use of bound tree is disabled in this example to optimize on speed. 
+</syntaxhighlight>
+We first include a GlobalSettings node to define the default settings for the scene. Here we set the <em>maxDistance</em> of HapticsOptions to <code>0.1</code> so that haptics is rendered within 0.1m radius of the device tracker. <em>useBoundTree</em> is set to <code>false</code> to disable use of bound tree in extraction of haptics triangles. When bound tree is not used, the haptics triangles are extracted with OpenGL instead. The use of bound tree is disabled in this example to optimize on speed. 
 
-We disable collision detection for the DeformableShape, which is DEF-ed {{c|D}}. As with the previous [[Deformable shape]] example a CoordinateDeformer and Appearance node are specified for the DeformableShape. The difference here is that the <em>plasticity</em> field is set to {{c|0.3}}, defining a plastic deformation.
+We disable collision detection for the DeformableShape, which is DEF-ed <code>D</code>. As with the previous [[Deformable shape]] example a CoordinateDeformer and Appearance node are specified for the DeformableShape. The difference here is that the <em>plasticity</em> field is set to <code>0.3</code>, defining a plastic deformation.
 
 Both the <em>geometry</em> and <em>hapticGeometry</em> for this example will be created in a Python script.
 
-<xml>
+<syntaxhighlight lang="xml">
   <PythonScript moduleName="CUBE" url="ITSCube.py" />
   <PythonScript url="script.py">
     <DeformableShape USE="D" containerField="references" />
   </PythonScript>
 </Scene>
-</xml>
+</syntaxhighlight>
 
-The remaining X3D code adds these Python scripts to the scene graph. The first script, with moduleName {{c|CUBE}}, contains functions for creating a box with IndexedTriangleSet. The moduleName is important when importing this python script into some other python script. The ITSCube.py file is included at the end of this tutorial since it is quite long. We will use a function from this script in the second script, contained in {{c|script.py}}. This second script takes a reference to the DeformableShape.
+The remaining X3D code adds these Python scripts to the scene graph. The first script, with moduleName <code>CUBE</code>, contains functions for creating a box with IndexedTriangleSet. The moduleName is important when importing this python script into some other python script. The ITSCube.py file is included at the end of this tutorial since it is quite long. We will use a function from this script in the second script, contained in <code>script.py</code>. This second script takes a reference to the DeformableShape.
 
-<python>
+<syntaxhighlight lang="python">
 # script.py
 from H3DInterface import *
 import CUBE
@@ -63,14 +63,14 @@ size = Vec3f(0.15, 0.15, 0.15)
 d.geometry.setValue( CUBE.createConstantITSCube(size, 25, 25) )
 h = CUBE.createConstantITSCube(size, 25, 25)
 d.hapticGeometry.setValue( h )
-</python>
-In {{c|script.py}} we import H3DInterface as usual to obtain all the H3DAPI python functions. We also import the first Python script with the statement {{c|import CUBE}}.
+</syntaxhighlight>
+In <code>script.py</code> we import H3DInterface as usual to obtain all the H3DAPI python functions. We also import the first Python script with the statement <code>import CUBE</code>.
 
-We then check whether there is an active DeviceInfo, and if there is, we iterate through all the active haptics devices and set the <em>proxyWeighting</em> to {{c|0}}. We store the reference to DeformableShape in {{c|d}} and a 3 dimensional vector as {{c|size}}. 
+We then check whether there is an active DeviceInfo, and if there is, we iterate through all the active haptics devices and set the <em>proxyWeighting</em> to <code>0</code>. We store the reference to DeformableShape in <code>d</code> and a 3 dimensional vector as <code>size</code>. 
 
-The next three lines set the <em>geometry</em> and <em>hapticGeometry</em> for the DeformableShape. We use the {{c|createConstantITSCube}} function that we have imported from {{c|CUBE}} to create the needed cubes from IndexedTriangleSet. The {{c|createConstantITSCube}} function takes as parameters the size of the box, and the number of horizontal and vertical coordinates to generate for each face of box.
+The next three lines set the <em>geometry</em> and <em>hapticGeometry</em> for the DeformableShape. We use the <code>createConstantITSCube</code> function that we have imported from <code>CUBE</code> to create the needed cubes from IndexedTriangleSet. The <code>createConstantITSCube</code> function takes as parameters the size of the box, and the number of horizontal and vertical coordinates to generate for each face of box.
 
-If you run the code that we have discussed up to now you should be able to deform the clay. However, if you use H3DViewer and draw the haptic triangles (go to {{c|Rendering >> Settings >> Debug >> Draw haptic triangles}}) you will notice that although the graphical triangles are deformed (because we have set a non-zero <em>plasticity</em>), the haptic triangles are still rendered on the original IndexedTriangleSet cube.
+If you run the code that we have discussed up to now you should be able to deform the clay. However, if you use H3DViewer and draw the haptic triangles (go to <code>Rendering >> Settings >> Debug >> Draw haptic triangles</code>) you will notice that although the graphical triangles are deformed (because we have set a non-zero <em>plasticity</em>), the haptic triangles are still rendered on the original IndexedTriangleSet cube.
 
 [[Image:Deformshape haptictriangles.jpg|thumb|center|300px|Deforming the clay.]]
 [[Image:Deformshape_haptictriangles3.jpg|thumb|center|300px|Haptic triangles of deformed clay still on a cubical geometry.]]
@@ -78,16 +78,16 @@ If you run the code that we have discussed up to now you should be able to defor
 == Adjusting haptic coordinates ==
 Only one line is added to remedy this problem.
 
-<python>
+<syntaxhighlight lang="python">
 # script.py
 d.restingCoord.route( h.coord )
-</python>
+</syntaxhighlight>
 We route DeformableShape's <em>restingCoord</em> to the coordinates of its <em>hapticGeometry</em>. Now the haptic triangles are drawn from the updated coordinates.
 [[Image:Deformshape_haptictriangles2.jpg|thumb|center|300px|Deformed clay with updated haptic triangles.]]
 
 
 == ITSCube.py ==
-<python>
+<syntaxhighlight lang="python">
 from H3DInterface import *
 
 startAtCoord = 0
@@ -192,4 +192,4 @@ def createTrianglesOnCubeFaces( faces, size, num_col, num_row, do_tex_coord, coo
 
   startAtCoord = startAtCoord + 2*(num_col)*(num_row)
 
-</python>
+</syntaxhighlight>

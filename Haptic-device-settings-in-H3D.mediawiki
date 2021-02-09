@@ -1,18 +1,18 @@
 == Device settings ==
-Once H3DAPI is installed, the settings for haptic devices can be accessed from H3DLoad Settings ({{c|$H3D_ROOT/settings/SettingsGUI.py}} or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings). The "Haptics device" list contains all devices supported by H3D. Once a device is selected H3D will search and initialize the first matching device connected to the system. The {{c|AnyDevice}} option automatically selects one device from those connected.
+Once H3DAPI is installed, the settings for haptic devices can be accessed from H3DLoad Settings (<code>$H3D_ROOT/settings/SettingsGUI.py</code> or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings). The "Haptics device" list contains all devices supported by H3D. Once a device is selected H3D will search and initialize the first matching device connected to the system. The <code>AnyDevice</code> option automatically selects one device from those connected.
 
 Selecting a "Default stylus" option changes the graphical representation of the stylus in an H3D scene.
 
 
 == Customizing look of stylus ==
-To add a custom stylus representation, simply create a model in X3D and save the file in the {{c|$H3D_ROOT/settings/common/stylus}} folder. The file will be added to the list of options in "Device stylus". For examples, open up the files in {{c|$H3D_ROOT/settings/common/stylus}} in a text editor to see how they are written.
+To add a custom stylus representation, simply create a model in X3D and save the file in the <code>$H3D_ROOT/settings/common/stylus</code> folder. The file will be added to the list of options in "Device stylus". For examples, open up the files in <code>$H3D_ROOT/settings/common/stylus</code> in a text editor to see how they are written.
 
 
 == Using multiple devices ==
-In an H3D scene, information on haptics devices are stored in the DeviceInfo node. When you select a device from H3DLoad Settings you are actually selecting a pre-written DeviceInfo. All the different DeviceInfos are located in {{c|$H3D_ROOT/settings/common/device}}. To use multiple devices, either define a DeviceInfo directly in the H3D scene, or add a DeviceInfo file to this folder. When the file is added, the new device information will appear in H3DLoad Settings.
+In an H3D scene, information on haptics devices are stored in the DeviceInfo node. When you select a device from H3DLoad Settings you are actually selecting a pre-written DeviceInfo. All the different DeviceInfos are located in <code>$H3D_ROOT/settings/common/device</code>. To use multiple devices, either define a DeviceInfo directly in the H3D scene, or add a DeviceInfo file to this folder. When the file is added, the new device information will appear in H3DLoad Settings.
 
 The example code below specifies a Novint Falcon and a Force Dimension device. Notice that different renderers may be used for different devices.
-<xml>
+<syntaxhighlight lang="xml">
 <DeviceInfo>
   <ForceDimensionDevice positionCalibration="4 0 0 0
                                              0 4 0 0
@@ -27,7 +27,7 @@ The example code below specifies a Novint Falcon and a Force Dimension device. N
     <GodObjectRenderer/>
   </FalconDevice>
 </DeviceInfo>
-</xml>
+</syntaxhighlight>
 
 === Using multiple devices from the same manufacturer ===
 The following instructions apply to devices which have been connected and installed.
@@ -35,12 +35,12 @@ The following instructions apply to devices which have been connected and instal
 ==== 3D Systems ====
 To set up multiple 3D Systems devices in H3D, the following steps apply:
 <ol>
-<li>Go to {{c|PHANToM Configuration > Hardware}}. From the {{c|PHANToM}} drop-down menu, select a device name. If there are no additional names (or to add your own name) click {{c|Add...}} to do so. </li>
-<li>From the {{c|Serial number}} drop-down menu, select a serial number to correspond to the name.</li>
+<li>Go to <code>PHANToM Configuration > Hardware</code>. From the <code>PHANToM</code> drop-down menu, select a device name. If there are no additional names (or to add your own name) click <code>Add...</code> to do so. </li>
+<li>From the <code>Serial number</code> drop-down menu, select a serial number to correspond to the name.</li>
 <li>Repeat steps 1 and 2 until all devices correspond to a name.</li>
 <li>Click OK.</li>
-<li>Create a new text file with DeviceInfo for multiple devices as in [[Haptic device settings in H3D#Using multiple devices|Using multiple devices]]. Set the <em>deviceName</em> field values of PhantomDevice to the device names which were specified with {{c|PHANToM Configuration}} in steps 1 to 4. Example:
-<xml>
+<li>Create a new text file with DeviceInfo for multiple devices as in [[Haptic device settings in H3D#Using multiple devices|Using multiple devices]]. Set the <em>deviceName</em> field values of PhantomDevice to the device names which were specified with <code>PHANToM Configuration</code> in steps 1 to 4. Example:
+<syntaxhighlight lang="xml">
 <DeviceInfo>
   <PhantomDevice deviceName="P1" positionCalibration="3 0 0 0 0 3 0 0 0 0 3 0 0 0 0 1">
     <OpenHapticsRenderer/>
@@ -49,11 +49,11 @@ To set up multiple 3D Systems devices in H3D, the following steps apply:
     <OpenHapticsRenderer/>
   </PhantomDevice>
 </DeviceInfo>
-</xml>
+</syntaxhighlight>
 </li>
-<li>Save the file to {{c|$H3D_ROOT/settings/common/device}}</li>
+<li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
 {{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
-<li>On {{c|H3DLoad Settings}}, from the {{c|Haptics device}} drop-down menu, select the new device configuration.</li>
+<li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
 {{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
 </ol>
 
@@ -62,7 +62,7 @@ To set up multiple 3D Systems devices in H3D, the following steps apply:
 To set up multiple Force Dimension devices in H3D, the following steps apply:
 <ol>
 <li>Create a new text file with DeviceInfo for multiple devices as in [[Haptic device settings in H3D#Using multiple devices|Using multiple devices]]. Example:
-<xml>
+<syntaxhighlight lang="xml">
 <DeviceInfo>
   <ForceDimensionDevice positionCalibration="3 0 0 0 0 3 0 0 0 0 3 0 0 0 0 1">
     <RuspiniRenderer/>
@@ -71,11 +71,11 @@ To set up multiple Force Dimension devices in H3D, the following steps apply:
     <GodObjectRenderer/>
   </ForceDimensionDevice>
 </DeviceInfo>
-</xml>
+</syntaxhighlight>
 </li>
-<li>Save the file to {{c|$H3D_ROOT/settings/common/device}}</li>
+<li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
 {{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
-<li>On {{c|H3DLoad Settings}}, from the {{c|Haptics device}} drop-down menu, select the new device configuration.</li>
+<li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
 {{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
 </ol>
 
@@ -83,12 +83,12 @@ To set up multiple Force Dimension devices in H3D, the following steps apply:
 To set up multiple Novint Falcon devices in H3D, the following steps apply:
 <ol>
 <li>Make sure only one Falcon device is plugged in.</li>
-<li>Go to the Novint installation directory. Run {{c|Falcon/TestUtilities/FalconTest/FalconTest.exe}}. Copy the serial number of the device.</li>
+<li>Go to the Novint installation directory. Run <code>Falcon/TestUtilities/FalconTest/FalconTest.exe</code>. Copy the serial number of the device.</li>
 <li>Repeat steps 1 and 2 for all the devices.</li>
-<li>Open {{c|Falcon/HDAL/config/hdal.ini}}. Change {{c|MANUFACTURER_NAME}} values to the device serial numbers.</li>
-<li>Save and close {{c|hdal.ini}}.</li>
+<li>Open <code>Falcon/HDAL/config/hdal.ini</code>. Change <code>MANUFACTURER_NAME</code> values to the device serial numbers.</li>
+<li>Save and close <code>hdal.ini</code>.</li>
 <li>Create a new text file with DeviceInfo for multiple devices as in [[Haptic device settings in H3D#Using multiple devices|Using multiple devices]], with respective <em>deviceName</em>. Example:
-<xml>
+<syntaxhighlight lang="xml">
 <DeviceInfo>
   <FalconDevice deviceName="FALCON_1" positionCalibration="3 0 0 0 0 3 0 0 0 0 3 0 0 0 0 1">
     <GodObjectRenderer/>
@@ -97,11 +97,11 @@ To set up multiple Novint Falcon devices in H3D, the following steps apply:
     <RuspiniRenderer/>
   </FalconDevice>
 </DeviceInfo>
-</xml>
+</syntaxhighlight>
 </li>
-<li>Save the file to {{c|$H3D_ROOT/settings/common/device}}</li>
+<li>Save the file to <code>$H3D_ROOT/settings/common/device</code></li>
 {{tip|note=It can also be saved to $H3D_ROOT/settings/display/ and in the respective immersive workbench directories.}}
-<li>On {{c|H3DLoad Settings}}, from the {{c|Haptics device}} drop-down menu, select the new device configuration.</li>
+<li>On <code>H3DLoad Settings</code>, from the <code>Haptics device</code> drop-down menu, select the new device configuration.</li>
 {{tip|note=H3DLoad Settings is found at $H3D_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at Start menu > H3DAPI > H3DLoad settings.)}}
 </ol>
 

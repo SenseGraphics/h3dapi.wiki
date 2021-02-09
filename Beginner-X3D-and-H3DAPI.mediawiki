@@ -20,7 +20,7 @@ The following lists the field types in X3D:
 |- style="text-align:center; font-weight:bold;"
 | SF field type || MF field type || Description
 |- style="vertical-align:top" 
-| <em>SFBool</em> || <em>MFBool</em> || Specifies boolean value {{c|true}} or {{c|false}}
+| <em>SFBool</em> || <em>MFBool</em> || Specifies boolean value <code>true</code> or <code>false</code>
 |-
 | <em>SFColor</em><br/><em>SFColorRGBA</em> || <em>MFColor</em><br /><em>MFColorRGBA</em> || Specify color values in RGB and RGBA.
 |-
@@ -52,7 +52,7 @@ Every field has an access type that determines how its value may be accessed. Th
 
 
 === Routes and events === 
-A field can be connected to another field by routing. The connection between fields forms a path for data transfer, where the receiving field is alerted of value changes of the sending field. These alerts are termed "events"; an event is a time-stamped value of the sending field. Suppose if field {{c|A}} is routed to field {{c|B}}. When the value of {{c|A}} changes an event is sent to {{c|B}}. When the value of {{c|B}} is requested it will be updated to the value of the event with the latest timestamp. There are two points to observe in the example. First, the value of {{c|B}} is updated with the value of {{c|A}}. Since fields are typed, fields that are connected must be of the same type for data transfer to work. Second, the value of {{c|B}} is not updated until it is requested. This model of updating changes only when they are necessary is termed lazy-evaluation, and is the default model adopted by H3D (this can be changed, and will be explained in the H3D section). 
+A field can be connected to another field by routing. The connection between fields forms a path for data transfer, where the receiving field is alerted of value changes of the sending field. These alerts are termed "events"; an event is a time-stamped value of the sending field. Suppose if field <code>A</code> is routed to field <code>B</code>. When the value of <code>A</code> changes an event is sent to <code>B</code>. When the value of <code>B</code> is requested it will be updated to the value of the event with the latest timestamp. There are two points to observe in the example. First, the value of <code>B</code> is updated with the value of <code>A</code>. Since fields are typed, fields that are connected must be of the same type for data transfer to work. Second, the value of <code>B</code> is not updated until it is requested. This model of updating changes only when they are necessary is termed lazy-evaluation, and is the default model adopted by H3D (this can be changed, and will be explained in the H3D section). 
 
 Routes and events can be used to create dependencies and animations in X3D.
 

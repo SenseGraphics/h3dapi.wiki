@@ -5,7 +5,7 @@ The ToggleGroup node allows users enable or disable the graphics and/or haptics 
 * Using the ToggleGroup node
 
 
-<xml>
+<syntaxhighlight lang="xml">
 <Scene>
   <ToggleGroup DEF="T">
     <Shape>
@@ -20,7 +20,7 @@ The ToggleGroup node allows users enable or disable the graphics and/or haptics 
   <ROUTE fromNode="M" fromField="rightButton" toNode="T" toField="hapticsOn" />
   <ROUTE fromNode="M" fromField="leftButton" toNode="T" toField="graphicsOn" />
 </Scene>
-</xml>
+</syntaxhighlight>
 
 In the example above, we enclose our shape in a ToggleGroup. We also add a MouseSensor to the scene. <em>rightButton</em> is routed to <em>hapticsOn</em>, while <em>leftButton</em> is routed to <em>graphicsOn</em>. Now when the left mouse button is clicked, the shape is rendered, when the right button is clicked the haptics of the geometry is rendered.
 

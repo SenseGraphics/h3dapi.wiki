@@ -7,22 +7,22 @@ The choice of using wxWidgets falls onto the developer. It is also possible to u
 == The concept of displaying H3D ==
 Before proceeding to code, let us look at the concept of H3D and the strategy we will employ in creating this GUI. As explained in [[Beginner X3D and H3DAPI]], and also in the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3D%20API%20Manual.pdf manual], H3DAPI has a scene graph based architecture. Hence, the entire 3D scene that is created with H3DAPI (whether in X3D, Python or C++) is represented as a scene graph. 
 
-This scene graph is contained by a Scene object. The Scene object is the topmost node in H3D. It holds the scene graph, and the windows in which it will render the scene graph. Each of these window is an object of type [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1H3DWindowNode.html {{c|H3DWindowNode}}]. 
+This scene graph is contained by a Scene object. The Scene object is the topmost node in H3D. It holds the scene graph, and the windows in which it will render the scene graph. Each of these window is an object of type [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1H3DWindowNode.html <code>H3DWindowNode</code>]. 
 
-To display the scene in windows created on a certain GUI application framework (like wxWidgets in this case), we will need to implement the {{c|H3DWindowNode}} abstract class. In this tutorial, we will use a the pre-implemented {{c|WxWidgetsWindow}} class that does this. In H3DAPI, {{c|H3DWindowNode}} is also implemented by [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1GLUTWindow.html {{c|GLUTWindow}}] for applications using the GLUT framework.
+To display the scene in windows created on a certain GUI application framework (like wxWidgets in this case), we will need to implement the <code>H3DWindowNode</code> abstract class. In this tutorial, we will use a the pre-implemented <code>WxWidgetsWindow</code> class that does this. In H3DAPI, <code>H3DWindowNode</code> is also implemented by [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1GLUTWindow.html <code>GLUTWindow</code>] for applications using the GLUT framework.
 
-{{tip|note=The {{c|WxWidgetsWindow}} class is included in the source for this tutorial, and can be reused in your own H3D-wxWidgets project.}}
+{{tip|note=The <code>WxWidgetsWindow</code> class is included in the source for this tutorial, and can be reused in your own H3D-wxWidgets project.}}
 
 Our general strategy is thus so:
-* Create a frame (from self-defined {{c|MyFrame}} class deriving from {{c|wxFrame}})
-* Create a window of type {{c|WxWidgetsWindow}}
+* Create a frame (from self-defined <code>MyFrame</code> class deriving from <code>wxFrame</code>)
+* Create a window of type <code>WxWidgetsWindow</code>
 * Contain created window in the frame, and use the window as window to the H3D scene
 * Implement the event handlers (when a file opened and closed, and when we quit the application)
 
 
 == Creating a WxWidgets GUI application ==
-When using the WxWidgets library, every new application must derive from the wxApp class. We do this in {{c|MyApp.h}}:
-<cpp>
+When using the WxWidgets library, every new application must derive from the wxApp class. We do this in <code>MyApp.h</code>:
+<syntaxhighlight lang="cpp">
 // MyApp.h
 #include <wx/wx.h>
 #include <H3D/Scene.h>
@@ -34,10 +34,10 @@ class MyApp : public wxApp {
     static H3D::AutoRef< H3D::Scene > h3d_scene;
     static H3D::AutoRef< H3D::WxWidgetsWindow > h3d_window;
 };
-</cpp>
-MyApp will override wxApp's {{c|OnInit}} function. {{c|OnInit}} is called to initialize our program. We create two static data members to the class, {{c|h3d_scene}} and {{c|h3d_window}} - each an object of {{c|Scene}} and {{c|WxWidgetsWindow}} respectively. We then define {{c|OnInit}} in {{c|MyApp.cpp}}:
+</syntaxhighlight>
+MyApp will override wxApp's <code>OnInit</code> function. <code>OnInit</code> is called to initialize our program. We create two static data members to the class, <code>h3d_scene</code> and <code>h3d_window</code> - each an object of <code>Scene</code> and <code>WxWidgetsWindow</code> respectively. We then define <code>OnInit</code> in <code>MyApp.cpp</code>:
 
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyApp.cpp
 #include "MyApp.h"
 #include "MyFrame.h"
@@ -66,22 +66,22 @@ bool MyApp::OnInit() {
   SetTopWindow( frame );
   return true;
 }
-</cpp>
-Note the use of macro {{c|IMPLEMENT_APP(MyApp)}}. In wxWidgets the main function is implemented using the IMPLEMENT_APP macro, which creates an application instance and starts our program.
+</syntaxhighlight>
+Note the use of macro <code>IMPLEMENT_APP(MyApp)</code>. In wxWidgets the main function is implemented using the IMPLEMENT_APP macro, which creates an application instance and starts our program.
 
-When the program has started, {{c|OnInit}} is called to initialize it. In {{c|OnInit}}, we put our general strategy in code: creating a {{c|MyFrame}} object {{c|frame}}, a {{c|WxWidgetsWindow}} object contained in {{c|frame}} and resetting the reference of {{c|h3d_window}} to this new window. 
+When the program has started, <code>OnInit</code> is called to initialize it. In <code>OnInit</code>, we put our general strategy in code: creating a <code>MyFrame</code> object <code>frame</code>, a <code>WxWidgetsWindow</code> object contained in <code>frame</code> and resetting the reference of <code>h3d_window</code> to this new window. 
 
-The next four lines of code set the size of {{c|h3d_window}} to the size of the window in {{c|frame}}.
+The next four lines of code set the size of <code>h3d_window</code> to the size of the window in <code>frame</code>.
 
-A new Scene is then created and referred to with {{c|h3d_scene}}. {{c|h3d_scene->window->push_back( h3d_window.get() )}} sets {{c|h3d_window}} as a window to display {{c|h3d_scene}}. Then we set a {{c|Group}} node as the {{c|sceneRoot}} to display a black background.
+A new Scene is then created and referred to with <code>h3d_scene</code>. <code>h3d_scene->window->push_back( h3d_window.get() )</code> sets <code>h3d_window</code> as a window to display <code>h3d_scene</code>. Then we set a <code>Group</code> node as the <code>sceneRoot</code> to display a black background.
 
-The {{c|frame}} is shown, and then set as the top window of our program.
+The <code>frame</code> is shown, and then set as the top window of our program.
 
-So far, we have already set out what our program will do on start-up. We will now proceed to write classes {{c|MyFrame}} and {{c|WxWidgetsWindow}} and define their properties and behaviour.
+So far, we have already set out what our program will do on start-up. We will now proceed to write classes <code>MyFrame</code> and <code>WxWidgetsWindow</code> and define their properties and behaviour.
 
 == Creating the frame ==
 === Specifying frame objects and event handlers ===
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyFrame.h
 #include <wx/wx.h>
 class MyFrame : public wxFrame {
@@ -102,13 +102,13 @@ class MyFrame : public wxFrame {
              long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
     ~MyFrame();
 };
-</cpp>
-{{c|MyFrame}} class basically defines the objects in the frame, and handler functions for events that are triggered on interaction with these objects.
+</syntaxhighlight>
+<code>MyFrame</code> class basically defines the objects in the frame, and handler functions for events that are triggered on interaction with these objects.
 
 
 === Connecting objects to handlers ===
-For brevity's sake we will skip the settings of the menu bar, menu and menu items (done in {{c|MyFrame}} constructor). These settings are pretty intutitive; interested readers can also obtain more information on how to do this from [http://www.wxwidgets.org wxWidgets.org]. However, note that the menu items are later connected to the handler functions with {{c|Connect}}:
-<cpp>
+For brevity's sake we will skip the settings of the menu bar, menu and menu items (done in <code>MyFrame</code> constructor). These settings are pretty intutitive; interested readers can also obtain more information on how to do this from [http://www.wxwidgets.org wxWidgets.org]. However, note that the menu items are later connected to the handler functions with <code>Connect</code>:
+<syntaxhighlight lang="cpp">
 // MyFrame.cpp
 MyFrame::MyFrame( ... ) : wxFrame( ... ) {
   ...	
@@ -120,17 +120,17 @@ MyFrame::MyFrame( ... ) : wxFrame( ... ) {
                                     wxCommandEventHandler( MyFrame::OnQuit ) );
   this->Connect( wxEVT_IDLE, wxIdleEventHandler( MyFrame::OnIdle ) );
 }
-</cpp>
-With these connections, interaction with an item (e.g. {{c|itemOpen}}), will trigger an event handled by the assigned handler (e.g. {{c|OnOpen}}). 
+</syntaxhighlight>
+With these connections, interaction with an item (e.g. <code>itemOpen</code>), will trigger an event handled by the assigned handler (e.g. <code>OnOpen</code>). 
 
 {{info|note=If you are new to WxWidgets, more information is available at [http://www.wxwidgets.org wxWidgets.org].}}
 {{tip|note=The wxFormBuilder tool is useful for rapid wxWidgets GUI development. Check it out [http://wxformbuilder.org/ here].}}
 
 
 === Defining event handlers ===
-The previous sections, we have already specified and connected the event handlers to the respective items. {{c|OnOpen}}, {{c|OnClose}} and {{c|OnQuit}} are called on events generated from clicking the "Open", "Close" and "Quit" menu items. The {{c|OnIdle}} handle is called when our program is idle. The only task left is to define what these handlers do.
+The previous sections, we have already specified and connected the event handlers to the respective items. <code>OnOpen</code>, <code>OnClose</code> and <code>OnQuit</code> are called on events generated from clicking the "Open", "Close" and "Quit" menu items. The <code>OnIdle</code> handle is called when our program is idle. The only task left is to define what these handlers do.
 
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyFrame.cpp
 void MyFrame::OnOpen( wxCommandEvent& event ) {
   wxFileDialog *openFileDialog = new wxFileDialog ( this,
@@ -149,28 +149,28 @@ void MyFrame::OnOpen( wxCommandEvent& event ) {
     }
   }
 }
-</cpp>
-On open, a file dialog box is created and shown with a call to {{c|ShowModal()}}. If a user clicks "{{c|OK}}" on the dialog box, {{c|ShowModal}} returns {{c|wxID_OK}}. When this happens, we get the selected filepath and convert it from {{c|wxString}} type to a multibyte string with {{c|mb_str()}}. Using {{c|createX3DFromURL}}, the topmost node of the scene graph is returned and set as the scene root of H3D scene object. The scene is thus visible.
+</syntaxhighlight>
+On open, a file dialog box is created and shown with a call to <code>ShowModal()</code>. If a user clicks "<code>OK</code>" on the dialog box, <code>ShowModal</code> returns <code>wxID_OK</code>. When this happens, we get the selected filepath and convert it from <code>wxString</code> type to a multibyte string with <code>mb_str()</code>. Using <code>createX3DFromURL</code>, the topmost node of the scene graph is returned and set as the scene root of H3D scene object. The scene is thus visible.
 
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyFrame.cpp
 void MyFrame::OnClose( wxCommandEvent& event ) {
   MyApp::h3d_scene->sceneRoot->setValue( new H3D::Group );
 }
-</cpp>
-On close, the current {{c|sceneRoot}} of {{c|h3d_scene}} replaced by a {{c|Group}} node, which is drawn on the window as an empty black scene.
+</syntaxhighlight>
+On close, the current <code>sceneRoot</code> of <code>h3d_scene</code> replaced by a <code>Group</code> node, which is drawn on the window as an empty black scene.
 
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyFrame.cpp
 void MyFrame::OnQuit( wxCommandEvent& event ) {
 	MyApp::h3d_scene.reset( NULL );
   MyApp::h3d_window.reset( NULL );
   Close( true );
 }
-</cpp>
-On quit, we clear the existing scene and window, and call {{c|Close}} to delete the frame.
+</syntaxhighlight>
+On quit, we clear the existing scene and window, and call <code>Close</code> to delete the frame.
 
-<cpp>
+<syntaxhighlight lang="cpp">
 // MyFrame.cpp
 void MyFrame::OnIdle( wxIdleEvent& event ) {
   for( set< H3D::Scene * >::iterator i = H3D::Scene::scenes.begin();
@@ -180,8 +180,8 @@ void MyFrame::OnIdle( wxIdleEvent& event ) {
       (*i)->idle();
   }
 }
-</cpp>
-When the program is idle, the existing Scene instances are iterated through. During iteration, when an active Scene instance is encountered, its {{c|idle}} function is called.
+</syntaxhighlight>
+When the program is idle, the existing Scene instances are iterated through. During iteration, when an active Scene instance is encountered, its <code>idle</code> function is called.
 
 And that was it, we now have a basic H3D player!
 

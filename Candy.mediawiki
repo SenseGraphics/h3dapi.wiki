@@ -107,10 +107,10 @@ The input box in the wxPython version of the shell allows for a few short-cut co
 
 Running the example using H3DLoad, try executing the following code through the shell:
 
-<python>app = node.children.getValue()[0].appearance.getValue()
+<syntaxhighlight lang="python">app = node.children.getValue()[0].appearance.getValue()
 app.material.getValue().diffuseColor.setValue( RGB(0.1,0.1,0.1) )
 app.material.getValue().specularColor.setValue( RGB(0.9,0.1,0.1) )
-nodes[1].cycleInterval.setValue(5)</python>
+nodes[1].cycleInterval.setValue(5)</syntaxhighlight>
 
 
 === Bubble ===
@@ -200,7 +200,7 @@ appropriate values:
 For example, use the following script to rotate the transform "TR"
 using a classical inspectation navigation:
 
-<xml><PythonScript
+<syntaxhighlight lang="xml"><PythonScript
     DEF="ROTATOR"
     url="urn:candy:python/Rotator.py">
   <MetadataFloat name="eulerAxis" value="1 0 0"
@@ -211,7 +211,7 @@ using a classical inspectation navigation:
                  containerField="references"/>
 </PythonScript>
 <ROUTE fromNode="ROTATOR" fromField="rotation"
-       toNode="TR" toField="rotation"/></xml>
+       toNode="TR" toField="rotation"/></syntaxhighlight>
 
 === ManualTransform ===
 
@@ -224,7 +224,7 @@ rotation of a haptics device it is not recommended to use them both
 simultaneously.
 
 Here is an example setup which is also shown in a YouTube [http://www.youtube.com/watch?v=ytd7p2d4j-c video]:
-<xml>
+<syntaxhighlight lang="xml">
   <MatrixTransform
       DEF="TR">
     
@@ -276,7 +276,7 @@ Here is an example setup which is also shown in a YouTube [http://www.youtube.co
   <ROUTE fromNode="HDEV" fromField="trackerPosition"
          toNode="MR" toField="position"/>
   <ROUTE fromNode="HDEV" fromField="trackerOrientation"
-         toNode="MR" toField="orientation"/></xml>
+         toNode="MR" toField="orientation"/></syntaxhighlight>
 
 === AutoLoadSO ===
 
@@ -284,39 +284,39 @@ This script automatically loads the correct shared object library file for the c
 
 Include this to load the Candy library:
 
-<xml><PythonScript url="urn:candy:python/AutoLoadSO.py"/></xml>
+<syntaxhighlight lang="xml"><PythonScript url="urn:candy:python/AutoLoadSO.py"/></syntaxhighlight>
 
 Include this to load library for XYZ:
 
-<xml><PythonScript url="urn:candy:python/AutoLoadSO.py">
+<syntaxhighlight lang="xml"><PythonScript url="urn:candy:python/AutoLoadSO.py">
   <MetadataString name="library" value="XYZ"
                   containerField="references"/>
-</PythonScript></xml>
+</PythonScript></syntaxhighlight>
 
 Include this to force loading the debug version of XYZ:
 
-<xml><PythonScript url="urn:candy:python/AutoLoadSO.py">
+<syntaxhighlight lang="xml"><PythonScript url="urn:candy:python/AutoLoadSO.py">
   <MetadataString name="library" value="XYZ"
                   containerField="references"/>
   <MetadataInteger name="debug" value="1"
                    containerField="references"/>
-</PythonScript></xml>
+</PythonScript></syntaxhighlight>
 
 It is also possible to force verbose information, by settings the "verbose" argument to 1 (one):
 
-<xml><MetadataInteger name="verbose" value="1" containerField="references"/></xml>
+<syntaxhighlight lang="xml"><MetadataInteger name="verbose" value="1" containerField="references"/></syntaxhighlight>
 
 
 You may also specify an alternative root for the path to the library. This functionality supports both environment variable substitution and URNs:
 
-<xml><MetadataString name="root" value="/usr/local/lib"
-                containerField="references"/></xml>
+<syntaxhighlight lang="xml"><MetadataString name="root" value="/usr/local/lib"
+                containerField="references"/></syntaxhighlight>
 
-<xml><MetadataString name="root" value="$(VHTK_ROOT)/lib"
-                containerField="references"/></xml>
+<syntaxhighlight lang="xml"><MetadataString name="root" value="$(VHTK_ROOT)/lib"
+                containerField="references"/></syntaxhighlight>
 
-<xml><MetadataString name="root" value="urn:vhtk:"
-                containerField="references"/></xml>
+<syntaxhighlight lang="xml"><MetadataString name="root" value="urn:vhtk:"
+                containerField="references"/></syntaxhighlight>
 
 === GettextWrapper ===
 
@@ -329,10 +329,10 @@ string to be translated, or inside the string if you want strict XML.
 
 Example:
 
-<python>import gettext
+<syntaxhighlight lang="python">import gettext
 gettext.bindtextdomain("MyCoolApp","./resources/")
 import GettextWrapper as GW
-node, def = GW.createX3DFromURL("file.x3d")</python>
+node, def = GW.createX3DFromURL("file.x3d")</syntaxhighlight>
 
 You can also use this script to load a full scene with translation
 directly from X3D code. It will look for the references field and use
@@ -347,7 +347,7 @@ the current scene will be replaced.
 
 Example:
 
-<xml><PythonScript url="urn:candy:python/GettextWrapper.py">
+<syntaxhighlight lang="xml"><PythonScript url="urn:candy:python/GettextWrapper.py">
   <MetadataString name="domain" value="MyCoolApp"
                   containerField="references"/>
   <MetadataString name="localedir" value="./resources/"
@@ -355,7 +355,7 @@ Example:
   <Group USE="THE_GROUP" containerField="references"/>
   <MetadataString name="url" value="file.x3d"
                   containerField="references"/>
-</PythonScript></xml>
+</PythonScript></syntaxhighlight>
 
 === FrameTime ===
 
@@ -366,11 +366,11 @@ milliseconds.
 
 Example:
 
-<xml><Transform translation="-.1 -.1 0" DEF="FRAMETIME"/>
+<syntaxhighlight lang="xml"><Transform translation="-.1 -.1 0" DEF="FRAMETIME"/>
   <PythonScript url="urn:candy:python/candy/FrameTime.py">
     <Transform USE="FRAMETIME" containerField="references"/>
   </PythonScript>
-</xml>
+</syntaxhighlight>
 
 === SFtoMF* ===
 

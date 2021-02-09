@@ -2,7 +2,7 @@
 [[Image:Tut-matchbomb02.jpg|250px|right]]
 [[Image:Tut-matchbomb03.jpg|250px|right]]
 
-Here, we build on the previous [[Lighting a match]] tutorial to create a scene with a bomb that we can detonate with a match. The code for this program will be built on the code in [[Lighting a match]]. The {{c|match.py}} code is practically untouched, all we want to add to the match and matchbox now are additional nodes and routes in the X3D file, a bit of extra scene set-up in {{c|init.py}} and an extra interaction.py that contains only four fields to model this program of mass destruction.
+Here, we build on the previous [[Lighting a match]] tutorial to create a scene with a bomb that we can detonate with a match. The code for this program will be built on the code in [[Lighting a match]]. The <code>match.py</code> code is practically untouched, all we want to add to the match and matchbox now are additional nodes and routes in the X3D file, a bit of extra scene set-up in <code>init.py</code> and an extra interaction.py that contains only four fields to model this program of mass destruction.
 
 {{tip||note=This tutorial makes extensive reference to the code. To avoid frustration and to follow the code snippets here clearly, you may download the complete code files for this tutorial [http://www.h3d.org/uploads/examples/match_bomb.zip here]. Note that you need H3DAPI version 2.1 or later for this to work.}} 
 
@@ -16,7 +16,7 @@ The learning points of this tutorial include:
 
 == The wick and sparks ==
 === Setting the scene ===
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <Transform translation="0.2 0.07 -0.30" rotation="-0.1 1 0 -2.5">
     <Transform translation="0.2810 -0.11 0">
@@ -52,25 +52,25 @@ The learning points of this tutorial include:
         <AudioClip DEF="SOUND_WICK" url="./sounds/wick.wav" />
       </Sound>
     </Transform>
-</xml>
+</syntaxhighlight>
 
-As usual, we first create a representation of the bomb. We begin with the wick. In the excerpt above there are three geometries to model the wick: {{c|WICK_TIP}}, {{c|WICK}}, and {{c|SPARKS}} that will travel along the wick when we light it. The wick tip is there to simulate wick lighting. When the match tip touches the wick tip later, it will set the wick ablaze. We make the wick tip transparent as it is only there to detect the match.
+As usual, we first create a representation of the bomb. We begin with the wick. In the excerpt above there are three geometries to model the wick: <code>WICK_TIP</code>, <code>WICK</code>, and <code>SPARKS</code> that will travel along the wick when we light it. The wick tip is there to simulate wick lighting. When the match tip touches the wick tip later, it will set the wick ablaze. We make the wick tip transparent as it is only there to detect the match.
 
-There is also a TimeSensor and PositionInterpolator that will be used together later to simulate the burning of the wick. We determine that it will take 10 seconds to burn the entire length of the wick, and prepare to do this by setting the <em>cycleInterval</em> of the TimeSensor, {{c|TS}} to {{c|10}}. To intensify the suspense, we add a clip of the sizzling sound of a bomb. We will turn this clip on when we do the explosion.
+There is also a TimeSensor and PositionInterpolator that will be used together later to simulate the burning of the wick. We determine that it will take 10 seconds to burn the entire length of the wick, and prepare to do this by setting the <em>cycleInterval</em> of the TimeSensor, <code>TS</code> to <code>10</code>. To intensify the suspense, we add a clip of the sizzling sound of a bomb. We will turn this clip on when we do the explosion.
 
-Note that the wick is modelled with a LineSet, but the coordinates of the LineSet are not specified yet. Likewise for the <em>value</em> and <em>keyValue</em> fields of the PositionInterpolator. We will write a script in {{c|init.py}} to generate these values. 
+Note that the wick is modelled with a LineSet, but the coordinates of the LineSet are not specified yet. Likewise for the <em>value</em> and <em>keyValue</em> fields of the PositionInterpolator. We will write a script in <code>init.py</code> to generate these values. 
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <PythonScript DEF="INIT" url="init.py">
     <PositionInterpolator USE="POS_INTERPOL" containerField="references" />
     <LineSet USE="WICK" containerField="references" />
   </PythonScript>
-</xml>
+</syntaxhighlight>
 
-The {{c|init.py}} script now needs a reference to the {{c|WICK}} and {{c|POS_INTERPOL}}.
+The <code>init.py</code> script now needs a reference to the <code>WICK</code> and <code>POS_INTERPOL</code>.
 
-<python>
+<syntaxhighlight lang="python">
 # init.py
 def generateWickCoords():
   coords = []
@@ -101,13 +101,13 @@ wick.vertexCount.setValue( [len(wick_coords)] )
 wick_coords.reverse()
 pos_interpol.keyValue.setValue( wick_coords )
 pos_interpol.key.setValue( generateInterpolKey(len(wick_coords)) )
-</python>
+</syntaxhighlight>
 
-The {{c|generateWickCoords}} function returns a list of Vec3f modelling the wick as a bounded sine curve. The {{c|generateInterpolKey}} function specifically generates a list of float values that will be assigned to the key field of {{c|POS_INTERPOL}}.
+The <code>generateWickCoords</code> function returns a list of Vec3f modelling the wick as a bounded sine curve. The <code>generateInterpolKey</code> function specifically generates a list of float values that will be assigned to the key field of <code>POS_INTERPOL</code>.
 
-Having called {{c|generateWickCoords}} we set its result (stored in {{c|wick_coords}}) as the coordinates to {{c|WICK}}, and the <em>vertexCount</em> field to the number of coordinates that was generated. Then {{c|wick_coords}} is reversed before it is set to the <em>keyValue</em> field of {{c|POS_INTERPOL}}. It was reversed beforehand so that the sparks would later travel from the tip of the wick to the bomb and not otherwise. Finally, we set the key field of the {{c|POS_INTERPOL}}.
+Having called <code>generateWickCoords</code> we set its result (stored in <code>wick_coords</code>) as the coordinates to <code>WICK</code>, and the <em>vertexCount</em> field to the number of coordinates that was generated. Then <code>wick_coords</code> is reversed before it is set to the <em>keyValue</em> field of <code>POS_INTERPOL</code>. It was reversed beforehand so that the sparks would later travel from the tip of the wick to the bomb and not otherwise. Finally, we set the key field of the <code>POS_INTERPOL</code>.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
     <Transform translation="0 -0.04 0">
       <Shape>
@@ -119,14 +119,14 @@ Having called {{c|generateWickCoords}} we set its result (stored in {{c|wick_coo
       </Shape>
     </Transform>
   </Transform>
-</xml>
+</syntaxhighlight>
 
 After adding the bomb to the scene we can now get into action!
 
 === Lighting the wick ===
 Although it is very natural for a wick to burn through immediately right after it is lit, here we divide this interaction into two subparts; first the lighting of the wick, where the wick is lit and sparks appear at the tip, and second the burning of the wick, when the sparks travel through the wick as the wick gets shorter.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <PythonScript DEF="INTR" url="interaction.py">
     <Sphere USE="WICK_TIP" containerField="references" />
@@ -137,20 +137,20 @@ Although it is very natural for a wick to burn through immediately right after i
     ...
     ...
   </PythonScript>
-</xml>
+</syntaxhighlight>
 
 These interactions we will define in Python. The code above shows the relevant references passed to the script.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <ROUTE fromNode="FIRE" fromField="enabled" toNode="INTR" toField="lightWick" />
   <ROUTE fromNode="WICK_TIP" fromField="isTouched" toNode="INTR" toField="lightWick" />
   <ROUTE fromNode="INTR" fromField="lightWick" toNode="SPARKS" toField="set_enabled" />
-</xml>
+</syntaxhighlight>
 
-We now set up the routes that will be used for the wick-lighting. The interaction is simple: we want the wick to be lit when the match tip touches the wick tip. However, we do not want the wick to light up unless the match is already lit. So we create a self-defined field <em>lightWick</em> that has the enabled field of the match flame and the <em>isTouched</em> field of the wick tip routed to it. It checks the conditions of these two events and if they are right, it will send an event to enable {{c|SPARKS}}.
+We now set up the routes that will be used for the wick-lighting. The interaction is simple: we want the wick to be lit when the match tip touches the wick tip. However, we do not want the wick to light up unless the match is already lit. So we create a self-defined field <em>lightWick</em> that has the enabled field of the match flame and the <em>isTouched</em> field of the wick tip routed to it. It checks the conditions of these two events and if they are right, it will send an event to enable <code>SPARKS</code>.
 
-<python>
+<syntaxhighlight lang="python">
 # interaction.py
 class LightWick( TypedField( SFBool, (SFBool, MFBool) ) ):
   def update( self, event ):
@@ -167,33 +167,33 @@ class LightWick( TypedField( SFBool, (SFBool, MFBool) ) ):
     return False
 
 lightWick = LightWick()
-</python>
+</syntaxhighlight>
 
-The definition of the <em>lightWick</em> field is pretty straightforward. It sends a {{c|True}} value when the conditions are met and false otherwise. Since the wick can only be lit once, as soon as the conditions are met there is no need for the wick (and it would be erroneous) to continue receiving events from enabled field of flame and <em>isTouched</em> of wick tip. As such we unroute the fields. We also graphically and haptically rid the phantom wick tip by setting its radius to zero.
+The definition of the <em>lightWick</em> field is pretty straightforward. It sends a <code>True</code> value when the conditions are met and false otherwise. Since the wick can only be lit once, as soon as the conditions are met there is no need for the wick (and it would be erroneous) to continue receiving events from enabled field of flame and <em>isTouched</em> of wick tip. As such we unroute the fields. We also graphically and haptically rid the phantom wick tip by setting its radius to zero.
 
 Now, to get our sparks ready to to travel through the wick, we set the <em>startTime</em> of the TimeSensor ts to the current time and enable the sound clip for the wick.
 
 === Burning the wick ===
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!--matchbomb.x3d -->
   <ROUTE fromNode="TS" fromField="fraction_changed" toNode="POS_INTERPOL" toField="set_fraction" />
   <ROUTE fromNode="POS_INTERPOL" fromField="value_changed" toNode="SPARKS_EMITTER" toField="position" />
-</xml>
+</syntaxhighlight>
 
-We can model the burning of the wick very discretely with yet two more subparts: the travelling of the sparks from wick tip to wick end, and the shortening of the wick. The wick travel can be achieved with only two routes, as shown above. Previously, when we lit the wick we have also set the <em>startTime</em> of the TimeSensor node and activated it. It now continuously sends events to the <em>set_fraction</em> field of {{c|POS_INTERPOLATOR}}, resulting in value change. This <em>value_changed</em> is routed to the <em>position</em> of the {{c|SPARKS_EMITTER}}, so the sparks will travel from tip to end in the time specified in <em>cycleInterval</em> of the TimeSensor node.
+We can model the burning of the wick very discretely with yet two more subparts: the travelling of the sparks from wick tip to wick end, and the shortening of the wick. The wick travel can be achieved with only two routes, as shown above. Previously, when we lit the wick we have also set the <em>startTime</em> of the TimeSensor node and activated it. It now continuously sends events to the <em>set_fraction</em> field of <code>POS_INTERPOLATOR</code>, resulting in value change. This <em>value_changed</em> is routed to the <em>position</em> of the <code>SPARKS_EMITTER</code>, so the sparks will travel from tip to end in the time specified in <em>cycleInterval</em> of the TimeSensor node.
 
 Our task is not yet finished, as we also need to shorten the wick as it burns, naturally speaking. Programmatically speaking, we shorten the wick as the sparks travels through it:
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!--matchbomb.x3d -->
   <ROUTE fromNode="SPARKS_EMITTER" fromField="position" toNode="INTR" toField="wickLength" />
   <ROUTE fromNode="INTR" fromField="wickLength" toNode="INTR" toField="explode" />
-</xml>
+</syntaxhighlight>
 
-To do this we route the position field of {{c|SPARKS_EMITTER}} to a self-defined field <em>wickLength</em>. by the end of the wick burning we want the bomb to go off, route <em>wickLength</em> to yet another self-defined field explode to signal it when the bomb is "ready" to explode. But first, the <em>wickLength</em> field:
+To do this we route the position field of <code>SPARKS_EMITTER</code> to a self-defined field <em>wickLength</em>. by the end of the wick burning we want the bomb to go off, route <em>wickLength</em> to yet another self-defined field explode to signal it when the bomb is "ready" to explode. But first, the <em>wickLength</em> field:
 
-<python>
+<syntaxhighlight lang="python">
 # interaction.py
 class WickLength( AutoUpdate(TypedField(SFBool, SFVec3f)) ):
   def update( self, event ):
@@ -211,16 +211,16 @@ class WickLength( AutoUpdate(TypedField(SFBool, SFVec3f)) ):
     return False
 
 wickLength = WickLength()
-</python>
+</syntaxhighlight>
 
-{{c|wickLength}} actually does two things: first it shortens the wick as the sparks travel, and second it watches the condition that calls for an explosion i.e. when the wick has burned out. When explosion should occur it sends a {{c|True}} flag.
+<code>wickLength</code> actually does two things: first it shortens the wick as the sparks travel, and second it watches the condition that calls for an explosion i.e. when the wick has burned out. When explosion should occur it sends a <code>True</code> flag.
 
-To shorten the wick it first gets the position coordinate of the sparks ({{c|sparks_pos}}), the a list of coordinates representing the wick ({{c|wick_points}}), and the number points that the wick is composed of ({{c|wick_len}}). Since X3D requires the minimum number of points for a LineSet to be two, it checks that condition. More importantly for our purpose here it compares the x-component of {{c|sparks_pos}} to the x-component of the point at the tip of the wick. If it is less, then the wick should be "burned". We "burn" or shorten the wick by removing the last point at the tip, decreasing {{c|wick_len}}, and resetting the <em>vertexCount</em> and <em>coord</em> of {{c|WICK}} to these new values. Note that we can assume x-component comparison because we model the wick from a sine curve.
+To shorten the wick it first gets the position coordinate of the sparks (<code>sparks_pos</code>), the a list of coordinates representing the wick (<code>wick_points</code>), and the number points that the wick is composed of (<code>wick_len</code>). Since X3D requires the minimum number of points for a LineSet to be two, it checks that condition. More importantly for our purpose here it compares the x-component of <code>sparks_pos</code> to the x-component of the point at the tip of the wick. If it is less, then the wick should be "burned". We "burn" or shorten the wick by removing the last point at the tip, decreasing <code>wick_len</code>, and resetting the <em>vertexCount</em> and <em>coord</em> of <code>WICK</code> to these new values. Note that we can assume x-component comparison because we model the wick from a sine curve.
 
-When {{c|wick_len}} is less than three we have reached the limit of removing any more points from the {{c|WICK}} LineSet. So we disable the TimeSensor TS to prevent it from sending further events, and send out a True flag for the bomb to go kaboom!
+When <code>wick_len</code> is less than three we have reached the limit of removing any more points from the <code>WICK</code> LineSet. So we disable the TimeSensor TS to prevent it from sending further events, and send out a True flag for the bomb to go kaboom!
 
 == The explosion ==
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <Transform translation="0.2 0.03 -0.30">
     <ParticleSystem DEF="EXPLOSION" createParticles="true" enabled="false" maxParticles="2000" 
@@ -239,22 +239,22 @@ When {{c|wick_len}} is less than three we have reached the limit of removing any
   <Sound maxFront="1" maxBack="1"  minFront="1" intensity="1">
     <AudioClip DEF="SOUND_BOMB" url="./sounds/bomb.wav" />
   </Sound>
-</xml>
+</syntaxhighlight>
 
-The explosion takes the form of yet another ParticleSystem DEF-ed {{c|EXPLOSION}}, this time with an ExplosionEmitter. Of course do not forget the accompanying sound effect as well. Let the wick, we disable both the sound and the particle system for now, and will enable them when when the bomb is supposed to go off.
+The explosion takes the form of yet another ParticleSystem DEF-ed <code>EXPLOSION</code>, this time with an ExplosionEmitter. Of course do not forget the accompanying sound effect as well. Let the wick, we disable both the sound and the particle system for now, and will enable them when when the bomb is supposed to go off.
 
-<xml>
+<syntaxhighlight lang="xml">
   <Group DEF="SCENE">
     <!!-- code for matchbox -->
     <!!-- code for fire -->
     <!!-- code for wick and sparks -->
     <!!-- code for bomb -->
   </Group>
-</xml>
+</syntaxhighlight>
 
-When the explosion occur the scene whould be wiped out. Here we enclose all nodes pertaining to the scene objects in a Group node DEF-ed {{c|SCENE}}. We will later remove all the scene objects by clearing all the children of {{c|SCENE}}.
+When the explosion occur the scene whould be wiped out. Here we enclose all nodes pertaining to the scene objects in a Group node DEF-ed <code>SCENE</code>. We will later remove all the scene objects by clearing all the children of <code>SCENE</code>.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <PythonScript DEF="INTR" url="interaction.py">
     ...
@@ -265,23 +265,23 @@ When the explosion occur the scene whould be wiped out. Here we enclose all node
     <AudioClip USE="SOUND_BOMB" containerField="references" />
     <Group USE="SCENE" containerField="references" />
   </PythonScript>
-</xml>
+</syntaxhighlight>
 
-We pass in the node explosion-relevant node references to the {{c|interaction.py}} script.
+We pass in the node explosion-relevant node references to the <code>interaction.py</code> script.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- matchbomb.x3d -->
   <ROUTE fromNode="INTR" fromField="explode" toNode="EXPLOSION" toField="set_enabled" />
-</xml>
+</syntaxhighlight>
 
 The model of the explosion is very simple. Earlier we have seen that the wickLength sends a boolean flag to self-defined explode field indicating when the bomb should expode. We want three things to happen when wickLength sends out True:
-* enable {{c|EXPLOSION}}
+* enable <code>EXPLOSION</code>
 * enable explosion sound effect
 * erase scene objects
 
-The self defined explode field does this by routing to {{c|EXPLOSION}}, and doing the other two tasks within itself.
+The self defined explode field does this by routing to <code>EXPLOSION</code>, and doing the other two tasks within itself.
 
-<python>
+<syntaxhighlight lang="python">
 # interaction.py
 class Explode( SFBool ):
   def update( self, event ):
@@ -293,8 +293,8 @@ class Explode( SFBool ):
     return False
   
 explode = Explode()
-</python>
+</syntaxhighlight>
 
-If the event received is {{c|True}}, the explosion's {{c|update}} method enables the sound effect by setting its <em>startTime</em> to the current time, and removes all the children of the Group node {{c|SCENE}} by calling {{c|clear}}.
+If the event received is <code>True</code>, the explosion's <code>update</code> method enables the sound effect by setting its <em>startTime</em> to the current time, and removes all the children of the Group node <code>SCENE</code> by calling <code>clear</code>.
 
 And there you have it, an exploding haptic bomb!

@@ -2,17 +2,17 @@ By default, the haptics device tracker can only interact with the outermost surf
 
 {{examplenote|path=H3DAPI/examples/HapticLayers}}
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- hapticLayers.x3d -->
 <Group>
   <GlobalSettings>
     <HapticsOptions maxDistance="1" />
   </GlobalSettings>
-</xml>
+</syntaxhighlight>
 
 Here we set the <em>maxDistance</em> of HapticsOptions to one so that haptics is rendered when the tracker is 1m away from the object. Here, HapticsOptions is a child of the bindable node GlobalSettings, which is responsible for the default settings of an H3D program.
 
-<xml>
+<syntaxhighlight lang="xml">
 <!!-- hapticLayers.x3d -->
   <HapticLayeredGroup>
     <Shape>
@@ -32,6 +32,6 @@ Here we set the <em>maxDistance</em> of HapticsOptions to one so that haptics is
     </Shape>
   </HapticLayeredGroup>
 </Group>
-</xml>
+</syntaxhighlight>
 
 As can be seen, the HapticLayeredGroup functions just like any other X3DGroupingNode, with the special property that the haptics of all HapticLayeredGroup children can be felt. In this example, the Sphere resides inside the Box. When probing, the user will first feel the Box and if the user pushes the probe further in he would be able to feel the Sphere.
