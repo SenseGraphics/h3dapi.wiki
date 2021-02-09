@@ -82,7 +82,7 @@ The make file will only install the libraries and header files, so to set up a r
 
 ==Installation on Mac OS==
 ===H3DViewer installation only===
-If you want to install only H3DViewer then check out the [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=28 download] section of H3DAPI and hope that your version of OSX is supported.
+If you want to install only H3DViewer then check out the [https://github.com/SenseGraphics/h3dapi/releases download] section of H3DAPI and hope that your version of OSX is supported.
 ===Building from source===
 ====Using Macports====
 # Download and install MacPorts as instructed on http://www.macports.org.

@@ -1,6 +1,6 @@
 ==C++==
 ===Creating new node types===
-Here we will show you some examples of how to extend H3D API with new nodes with new or specialized behaviour which can then easily be used in your x3d scene descriptions. The source code can be obtained from the [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=22 downloads section] named "Various useful nodes".   
+Here we will show you some examples of how to extend H3D API with new nodes with new or specialized behaviour which can then easily be used in your x3d scene descriptions. The source code can be obtained from the [https://github.com/SenseGraphics/h3dapi/releases downloads section] named "Various useful nodes".   
 ====Torus (new geometry node)==== 
 [[Image:torus.jpg|thumbnail|right|250px|The Torus node]]
 In this example we will create a new geometry node to use, more specifically a torus geometry. Typically when you create a new geometry node you will have to do three things:

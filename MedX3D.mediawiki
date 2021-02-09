@@ -29,13 +29,13 @@ The formats for volume data supported by the MedX3D toolkit are:
 * [http://medical.nema.org/ DICOM]
 * [http://teem.sourceforge.net/nrrd/ nrrd]
 
-The MedX3D toolkit also contains various extra nodes not specified in the specification for the volume rendering component, such as an implementation of the Marching cubes algorithm and various nodes to extend the functionality of MedX3D. For more information about each node in MedX3D see the doxygen documentation for MedX3D. The doxygen documentation can be obtained from the [http://www.h3dapi.org/modules/judoc/ documentation section on h3dapi.org]. Note that the binary release for Windows contains this documentation.
+The MedX3D toolkit also contains various extra nodes not specified in the specification for the volume rendering component, such as an implementation of the Marching cubes algorithm and various nodes to extend the functionality of MedX3D. For more information about each node in MedX3D see the doxygen documentation for MedX3D. The doxygen documentation can be obtained from the [https://h3d.org/documentation/ documentation section on h3dapi.org]. Note that the binary release for Windows contains this documentation.
 
 MedX3D does not contain any specific haptic features.
 
 ==Installation on Windows==
-To install MedX3D on Windows simply download H3DViewer from [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=28 H3DViewer downloads] MedX3D is included in this installation as a plugin binary to H3DViewer.
-If x3d example files are desired then use the full H3D installation package instead [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=14 H3D downloads]
+To install MedX3D on Windows simply download H3DViewer from [https://github.com/SenseGraphics/h3dapi/releases H3DViewer downloads] MedX3D is included in this installation as a plugin binary to H3DViewer.
+If x3d example files are desired then use the full H3D installation package instead [https://github.com/SenseGraphics/h3dapi/releases H3D downloads]
 
 ===Building from source===
 To build MedX3D on Windows follow these steps.

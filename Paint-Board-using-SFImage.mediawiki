@@ -4,7 +4,6 @@ Unlike other examples which use X3D, we use VRML (X3DV) in this example.
 
 The example draws inspiration from the [[Various_useful_nodes#PaintableTexture|PaintableTexture example]].
 
-You can download the sourcecode of the example [http://www.h3dapi.org/uploads/examples/paintboard.zip here]
 
 ==The example==
 

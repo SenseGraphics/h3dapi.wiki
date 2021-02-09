@@ -88,7 +88,7 @@ The settings dialog allows you to configure a lot of properties for you scene. T
 * HapticsOptions - Control how haptics rendering is done.
 * OpenHapticsOptions - Specific options that can be used if OpenHapticsRenderer is used.
 
-For more info about each field in the option nodes see [http://www.h3dapi.org/modules/judoc/ class documentation].
+For more info about each field in the option nodes see [https://h3d.org/documentation/ class documentation].
 
 To use the options node add them to the options field of another node, such as X3DGeometryNode. If it is desired that the option should be globally add a GlobalSettings node and add options to that node.
 

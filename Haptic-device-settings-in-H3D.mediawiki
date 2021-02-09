@@ -108,7 +108,7 @@ To set up multiple Novint Falcon devices in H3D, the following steps apply:
 
 == Calibrating haptic devices on the immersive workbench ==
 === Co-located calibration ===
-Calibration of haptics device on the immersive workbench can done using the Calib tool in the [[Candy|Candy toolkit]] by Karljohan Lundin Palmerius. Calib is [http://www.h3dapi.org/modules/PDdownloads/singlefile.php?cid=23&lid=83 downloadable from H3D.org]. Check out this [http://www.youtube.com/watch?v=__nXgyGmb2s video] on how to do the calibration.
+Calibration of haptics device on the immersive workbench can done using the Calib tool in the [[Candy|Candy toolkit]] by Karljohan Lundin Palmerius. Check out this [http://www.youtube.com/watch?v=__nXgyGmb2s video] on how to do the calibration.
 
 === Calibrating by editing DeviceInfo ===
 Calibration may also be done by editing the <em>positionCalibration</em> and <em>orientationCalibration</em> fields of the H3DHapticsDevice node. The <em>positionCalibration</em> matrix is multiplied by the <em>devicePosition</em> to obtain the <em>trackerPosition</em> in world coordinates, as <em>orientationCalibration</em> is to <em>trackerOrientation</em> and <em>trackerOrientation</em>.
@@ -118,4 +118,4 @@ Hence for a 3-DOF input haptics device, calibration may be done by editing the v
 On the immersive workbench, the screen is tilted at a certain angle. This is a rotation about the x-axis. For the haptics device to behave corresponding to this (e.g. the tracker has to "move out" from the screen when the device is pulled diagonally upwards and toward the user), another transformation matrix has to be applied to <strong>M</strong>. Suppose we call this rotation matrix about the x-axis <strong>T<sub>2</sub></strong>. The new value of <em>positionCalibration</em> should be <strong>T<sub>2</sub></strong>x<strong>T<sub>1</sub></strong>x<strong>M</strong>
 
 Reference:
-[http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html#a0c7da7ee79e19f37826cf7ea46264231 H3DHapticsDevice class reference]
+[https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html#a0c7da7ee79e19f37826cf7ea46264231 H3DHapticsDevice class reference]

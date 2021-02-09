@@ -4,7 +4,6 @@ This simple application demonstrates the use of [[RigidBodyPhysics]] engine. It'
 Please make sure you're familiar with RigidBodyPhysics X3D syntax and logic by checking the basic [[RigidBodyPhysics#Examples|RigidBodyPhysics examples]] before reading on.
 
 {{examplenote|path=RigidBodyPhysics/examples/ballshooter/}}
-Alternatively, you can download the example [http://www.h3dapi.org/uploads/examples/RBP_ballshooter.zip here].
 
 
 ==Analysis==

@@ -2,7 +2,6 @@
 This simple application demonstrates the use of [[RigidBodyPhysics]] engine. A ball and a haptics device are attached to both ends of a elastic rope. As you move around, the ball will float according to the constraint made by the rope.
 
 {{examplenote|path=RigidBodyPhysics/examples/ballwithrope/}}
-Alternatively, you can download the example [http://www.h3dapi.org/uploads/examples/RBP_ballwithrope.zip here].
 
 ==Development==
 General developement flow:
@@ -28,7 +27,7 @@ The above code also attach the haptics device pointer with a small sphere.
 
 We then proceed to create the ball and its {{c|RigidBody}}'s equivalence. After that, add a {{c|SpringEffect}} node and attach its position to the ball's position
 
-''In case you don't know, {{c|[http://www.h3dapi.org/uploads/api/H3DAPI_2.1/docs/H3DAPI/html/classH3D_1_1SpringEffect.html SpringEffect]}} node gives a force to the haptics device based on the distance between it and a fixed point.''
+''In case you don't know, {{c|[https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/docs/H3DAPI/html/classH3D_1_1SpringEffect.html SpringEffect]}} node gives a force to the haptics device based on the distance between it and a fixed point.''
 
 <xml><SpringEffect DEF='spr' position='0 0 0' springConstant='40' startDistance='0.1' escapeDistance='1' deviceIndex='0'/></xml>
 <xml><ROUTE fromNode="rbbox" fromField="position" toNode="spr" toField="position" /></xml>
@@ -108,4 +107,4 @@ drawline = DrawLine()
 drawline.route(coorline.point)</python>
 
 ==Hula==
-You're done. Simple huh? Any issue please [http://www.h3dapi.org/modules/newbb/viewforum.php?forum=10 post on the forum].
+You're done. Simple huh? Any issue please [https://h3d.org/forum/ post on the forum].

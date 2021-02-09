@@ -13,8 +13,8 @@ The existing UI nodes are:
 * TouchButton - A button that changes state when it activated.
 
 ==Installation on Windows==
-To install UI on Windows simply download H3DViewer from [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=28 H3DViewer downloads] UI is included in this installation as a plugin binary to H3DViewer.
-If x3d example files are desired then use the full H3D installation package instead [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=14 H3D downloads]
+To install UI on Windows simply download H3DViewer from [https://github.com/SenseGraphics/h3dapi/releases H3DViewer downloads] UI is included in this installation as a plugin binary to H3DViewer.
+If x3d example files are desired then use the full H3D installation package instead [https://github.com/SenseGraphics/h3dapi/releases H3D downloads]
 
 ===Building from source===
 To build UI on Windows follow these steps.

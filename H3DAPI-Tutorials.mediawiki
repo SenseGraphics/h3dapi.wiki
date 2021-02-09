@@ -1,4 +1,4 @@
-This page contains tutorials for H3D programming. If you are new to H3D it is highly recommended that you read the [http://www.h3dapi.org/uploads/api/H3DAPI_2.3/doc/H3D%20API%20Manual.pdf H3DAPI manual] to gain fundamental knowledge on H3D before proceeding with the examples in this page.
+This page contains tutorials for H3D programming. If you are new to H3D it is highly recommended that you read the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3D%20API%20Manual.pdf H3DAPI manual] to gain fundamental knowledge on H3D before proceeding with the examples in this page.
 
 == H3D demo tutorials ==
 The tutorials listed below are specific to the demos that accompany the H3DAPI installation.

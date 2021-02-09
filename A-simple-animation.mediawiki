@@ -67,6 +67,6 @@ To change the colour and position of the the cube, we route the <em>value_change
 [[Image:Simpleanimation2.jpg|thumb|600px|center|Colors and movement using sensors and interpolators.]]
 
 == References ==
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1DynamicTransform.html H3D::DynamicTransform class reference]
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1TimeSensor.html H3D::TimeSensor class reference]
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1X3DInterpolatorNode.html H3D::X3DInterpolatorNode class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1DynamicTransform.html H3D::DynamicTransform class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1TimeSensor.html H3D::TimeSensor class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1X3DInterpolatorNode.html H3D::X3DInterpolatorNode class reference]

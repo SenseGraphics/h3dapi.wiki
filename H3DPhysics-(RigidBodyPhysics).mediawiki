@@ -2,7 +2,7 @@ H3DPhysics is an H3DAPI wrapper implementation of current widely-used physics en
 
 Currently H3DPhysics supports Open Dynamic Engines (ODE), Bullet Physics and PhysX3. Notice however that the soft body implementations might not be completely finished for all physics engines (that has soft body physics support).
 
-If you have any question/suggestion/discussion regarding this section, please post to the [http://www.h3dapi.org/modules/newbb/ forum]
+If you have any question/suggestion/discussion regarding this section, please post to the [https://h3d.org/forum/ forum]
 
 == Physics Engine==
 * [[ODE implementation details]]
@@ -21,8 +21,8 @@ If you have any question/suggestion/discussion regarding this section, please po
 * [https://github.com/bulletphysics/bullet3 Bullet Physics]
 
 ==Installation on Windows==
-To install H3DPhysics on Windows simply download H3DViewer from [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=28 H3DViewer downloads] H3DPhysics is included in this installation as a plugin binary to H3DViewer.
-If x3d example files are desired then use the full H3D installation package instead [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=14 H3D downloads]
+To install H3DPhysics on Windows simply download H3DViewer from [https://github.com/SenseGraphics/h3dapi/releases H3DViewer downloads] H3DPhysics is included in this installation as a plugin binary to H3DViewer.
+If x3d example files are desired then use the full H3D installation package instead [https://github.com/SenseGraphics/h3dapi/releases H3D downloads]
 
 ===Building from source===
 To build H3DPhysics on Windows follow these steps.

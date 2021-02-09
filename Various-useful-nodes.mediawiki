@@ -1,6 +1,6 @@
 ==Useful nodes==
 <span style="color:red">'''Note that these libraries are not update anymore and using them with newer release of H3D means adapting them to the new code.'''</span><br>
-The UsefulNodes library in the [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=22 downloads section] contains a collection of various nodes that hopefully can be useful for other people. I have decided to list the contents here with some simple examples for the usage to give you an idea how they work.
+The UsefulNodes library in the [https://github.com/SenseGraphics/h3dapi/releases downloads section] contains a collection of various nodes that hopefully can be useful for other people. I have decided to list the contents here with some simple examples for the usage to give you an idea how they work.
 
 ===WebCameraTexture===
 [[Image:Webcam_view.JPG|thumbnail|right|250px|Screen shot using camera with view from SenseGraphics office]]

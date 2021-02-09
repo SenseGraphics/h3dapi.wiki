@@ -1,4 +1,4 @@
-H3D allows user access and manipulation of haptics device properties in X3D and Python via H3DHapticsDevice node. The list of fields and other nodes that inherit from H3DHapticsDevice can be found at the [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html H3D reference page]. In this example we will use and modify five properties of the haptics device, namely:
+H3D allows user access and manipulation of haptics device properties in X3D and Python via H3DHapticsDevice node. The list of fields and other nodes that inherit from H3DHapticsDevice can be found at the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html H3D reference page]. In this example we will use and modify five properties of the haptics device, namely:
 * <em>trackerPosition</em> - gives the position of the device tracker in world coordinates
 * <em>trackerOrientation</em> - gives the orientation of the device tracker in world coordinates
 * <em>mainButton</em> - gives {{c|True}} if the main button is pressed, {{c|False}} otherwise
@@ -117,9 +117,9 @@ Second, to ensure that the bullets travel in the direction where the haptics dev
 Finally, we route the <em>mainButton</em> and <em>secondaryButton</em> to each <em>createParticles</em> field. Hence, bullets are only emitted when any of the buttons is pressed.
 
 == References ==
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html H3D::H3DHapticsDevice class reference]
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1ParticleSystem.html H3D::ParticleSystem class reference]
-* [http://www.h3dapi.org/uploads/api/Trunk/doc/H3DAPI/html/classH3D_1_1X3DParticleEmitterNode.html H3D::X3DParticleEmitterNode class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1H3DHapticsDevice.html H3D::H3DHapticsDevice class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1ParticleSystem.html H3D::ParticleSystem class reference]
+* [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1X3DParticleEmitterNode.html H3D::X3DParticleEmitterNode class reference]
 
 More examples using haptics device properties:
 * [[Dynamic transform]]

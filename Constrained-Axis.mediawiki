@@ -2,7 +2,7 @@
 
 The ability to constrain a haptic device to certain directions is important, especially in the realm of surgery where mistakes can be tragic. This can be accomplished using H3D force effects and a Python script. In order to activate the constraint only when we want, we will set the main button on the haptics device as a trigger. 
 
-A video of this tutorial can be found [http://www.youtube.com/watch?v=djVMf1G557I here]. Note this tutorial does not go over the application of the paint layer. This is talked about [http://www.h3dapi.org/modules/mediawiki/index.php/Various_useful_nodes#PaintableTexture here].
+A video of this tutorial can be found [http://www.youtube.com/watch?v=djVMf1G557I here]. Note this tutorial does not go over the application of the paint layer. This is talked about [[Various_useful_nodes#PaintableTexture here]].
 
 There are multiple parts to this: (1) Importing information from your haptics device, (2) Setting up your scene, (3) setting up default constraints in X3D, and (4) creating a script to define the constrain.
 
@@ -39,7 +39,7 @@ The PositionFunctionEffect node takes in GeneralFunction objects. We will define
 </xml>
 
 == Routing ==
-Next we must set up a link in the X3D file to the Python script. A more in-depth example can be found in [http://www.h3dapi.org/modules/mediawiki/index.php/H3DAPI_with_Python this tutorial]. We want to route the main button from the haptic device as well as the variable xFun from the GeneralFunction. This will update the function at every timestep.
+Next we must set up a link in the X3D file to the Python script. A more in-depth example can be found in [[H3DAPI_with_Python|this tutorial]]. We want to route the main button from the haptic device as well as the variable xFun from the GeneralFunction. This will update the function at every timestep.
 <xml>
     <PythonScript DEF="Constrain" url="C:\H3D\CLEA\Line\line_restrict.py"/>
 

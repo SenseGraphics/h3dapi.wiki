@@ -116,9 +116,6 @@ drawTexCoord = DrawTexCoord()
 
 </python>
 
-====C++ Examples====
-* [http://www.h3dapi.org/modules/newbb/viewtopic.php?topic_id=1445&forum=10&post_id=6656#forumpost6656 Extended C++ manual examples] - A kind forum user extended the C++ examples in manualExamples/C++ and added some extra features. Follow the link to the forum thread.
-
 ==Extending H3DAPI==
 Take a look at the source code. All classes inheriting from classes with the X3D-prefix or H3D-prefix are example implementation of the feature the base class represents.
 

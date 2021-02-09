@@ -6,7 +6,7 @@ This tutorial describes how to create the illusion of cutting with a knife or sc
 
 {{tip||note=The following tutorial will make a lot more sense if you first download and try the demo application. You can [ftp://www.h3dapi.org/pub/Demos/CuttingSimulation.zip download the source code here]. Please read on for compilation and usage instructions.}} 
 
-{{info||note=This tutorial does not assume much previous experience of H3DAPI, but a basic understanding of 3D geometry and a very basic idea of how the God Object haptic rendering method works will be helpful (see Chapter 4 of the [http://www.h3dapi.org/uploads/api/H3DAPI_2.3/doc/HAPI%20Manual.pdf HAPI Manual]).}}
+{{info||note=This tutorial does not assume much previous experience of H3DAPI, but a basic understanding of 3D geometry and a very basic idea of how the God Object haptic rendering method works will be helpful (see Chapter 4 of the [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf HAPI Manual]).}}
 
 ==Topics==
 
@@ -198,7 +198,7 @@ H3DUtil::PeriodicThreadBase::CallbackCode DirectionalFrictionSurfaceNode::syncWr
 
 [[Image:DirectionalFrictionAlgorithm.jpg|thumbnail|center|400px|Illustration of the directional friction algorithm implemented by DirectionalFrictionSurface in getProxyMovement(). The total proxy movement is from the Previous Proxy position (blue dot), to the Next Proxy position.]]
 
-Now we?ll examine how to implement the getProxyMovement() function of DirectionalFrictionSurface in order to create the direction dependant friction effect. This involves some basic geometry calculations for which we will rely on the vector and matrix operations readily available from [http://www.h3dapi.org/uploads/api/H3DAPI_2.1/docs/H3DUtil/html/index.html H3DUtil].
+Now we?ll examine how to implement the getProxyMovement() function of DirectionalFrictionSurface in order to create the direction dependant friction effect. This involves some basic geometry calculations for which we will rely on the vector and matrix operations readily available from [https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/docs/H3DUtil/html/index.html H3DUtil].
 
 The diagram (above) illustrates how to calculate the proxy movement for our surface. The final proxy movement will be a vector from the previous proxy position (the blue dot), to the next proxy position (green dot). The proxy movement is calculated in the method getProxyMovement() of DirectionalFrictionalSurface. We are passed a ContactInfo object by the haptic renderer, which provides details of the contact between the shape?s geometry and the haptic device, and contains a pointer to the haptic device (used to access information about the device, such as orientation). The local coordinate system of the ContactInfo object is relative to the surface being contacted (with the y-axis being aligned with the surface normal). This greatly simplifies our friction calculations.
 
@@ -855,7 +855,7 @@ So now, when our X3DGeometryNode is touched by the haptic device, the contact st
 
 ====The User Interface====
 
-Next we?ll describe how the user interface (the slider bars etc. at the top of the screen) is implemented. The sliders, labels and buttons are nodes provided by the H3D [[UI|UI component]]. The runtime part of this component (everything needed to load X3D files containing UI nodes) is installed by the Windows H3DAPI installer, and the full source code can be [http://www.h3dapi.org/modules/PDdownloads/viewcat.php?cid=19 downloaded here].
+Next we?ll describe how the user interface (the slider bars etc. at the top of the screen) is implemented. The sliders, labels and buttons are nodes provided by the H3D [[UI|UI component]]. The runtime part of this component (everything needed to load X3D files containing UI nodes) is installed by the Windows H3DAPI installer, and the full source code can be [https://github.com/SenseGraphics/h3dapi/releases downloaded here].
 
 =====Defining the User Interface=====
 
@@ -980,5 +980,3 @@ You can [[UI|learn more about the H3D UI component here]].
 ==Conclusions==
 
 We have described how to create a reasonable illusion of cutting with a scalpel by combining some simple haptic and graphic effects. Hopefully, in the process, we have learned some general points about how to create custom H3D nodes, such as H3DSurfaceNode subclasses, and how to use them in the scene graph to customize the haptic and graphic rendering.
-
-Please use the [http://www.h3dapi.org/modules/newbb/ H3D.org forums] to post any queries about this tutorial or the demo application, or contact me ([http://www.h3dapi.org/userinfo.php?uid=3834 neilf]).

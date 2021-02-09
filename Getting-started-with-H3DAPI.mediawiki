@@ -45,7 +45,7 @@ One of the goals for H3DAPI is to fully support X3D. Since X3D is an ongoing pro
 To find out what can be done with X3D, see the homepage of [http://www.web3d.org Web3D Consortium].
 
 ==Using Python==
-Python can be used to define special fields, set up routes, make calculations that X3D can not handle and a lot more. This section is divided into two parts. The first part shows how to define and use a field in python. The second part shows some useful features of the X3D/python connection. See [http://www.h3dapi.org/modules/judoc/ H3DAPI manual] for more information about python programming with H3D.
+Python can be used to define special fields, set up routes, make calculations that X3D can not handle and a lot more. This section is divided into two parts. The first part shows how to define and use a field in python. The second part shows some useful features of the X3D/python connection. See [https://h3d.org/documentation/ H3DAPI manual] for more information about python programming with H3D.
 
 ===Custom defined fields===
 In Python it is easy to define fields to add some new behaviour to a scene. We will modify the example in the [[Getting_started_with_H3DAPI#Using_X3D | Using X3D]] section. The field defined in Python will be used to change the color of the sphere when the sphere is touched by a haptics device. We will do this by setting up routes. Route connects field to each other. We have to know the types of the fields that are routed to our new field, and the type of the field the new field will route to. The field isTouched of a geometry (in our case the sphere) tells whether a geometry is touched by any of the connected haptics devices. This field is an MFBool, which means that this is what the field we define in Python will take as input. It will output an SFColor since this is the type of the diffuseColor field in a Material node. Input and output types of a field are by default the same but this can be changed by using the TypedField template. The Python code for this field looks like below:
@@ -94,7 +94,7 @@ To set up the routes we need to modify the X3D-example in the [[Getting_started_
 </X3D>
 </xml>
 
-To find out more about what features exist when defining fields in Python see [http://www.h3dapi.org/modules/judoc/ H3DAPI manual] and the source code.
+To find out more about what features exist when defining fields in Python see [https://h3d.org/documentation/ H3DAPI manual] and the source code.
 
 ===Accessing an X3D scene node from python===
 Sometimes there is need for accessing a node in the scene graph from Python. This can be accomplished by using the containerField statement to change the default container field to "references". In the example in the section [[Getting_started_with_H3DAPI#Custom_defined_fields | Custom defined fields]] we could setup the routes in Python instead if we could just access the nodes MySphere and MyMaterial. This can be accomplished by removing the ROUTE statements in the X3D file and modify the PythonScript part like this:
@@ -133,7 +133,7 @@ Including the H3DUtils Python module will give some useful templates for creatin
 * SField2MField( sfield, mfield ) - Converts an sfield to an mfield.
 * TimerCallback( AutoUpdate( SFTime ) ) - A field in which in which you can set callback functions to be called at a later time that you specify.
 
-For an extensive list of useful Python functions see the [http://www.h3dapi.org/modules/judoc/ H3DAPI manual].
+For an extensive list of useful Python functions see the [https://h3d.org/documentation/ H3DAPI manual].
 
 ==Video Guides==
 Check out [http://www.youtube.com/h3dapi H3DAPI on Youtube]. It contains basic instructions videos.
