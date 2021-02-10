@@ -135,7 +135,7 @@ A vertex shader is then defined by adding another ShaderProgram with
 compiled as a vertex shader program.
 
 ![400 px|Glass effect modelled with shaders written in
-Cg.](shader_glass.jpg
+Cg.](Shader_glass.jpg
 "400 px|Glass effect modelled with shaders written in Cg.")
 
 ## Shading with OpenGL GLSL
@@ -284,7 +284,7 @@ such, <em>rotation2Matrix</em> and <em>rotation2MatrixInverse</em> are
 used as intermediary routes.
 
 ![400 px|Texturing and lighting effects modelled with shaders written in
-GLSL.](shader_earth.jpg
+GLSL.](Shader_earth.jpg
 "400 px|Texturing and lighting effects modelled with shaders written in GLSL.")
 
 ## References

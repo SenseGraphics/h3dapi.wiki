@@ -10,7 +10,9 @@ named "Various useful nodes".
 
 #### Torus (new geometry node)
 
-![The Torus node](torus.jpg "The Torus node") In this example we will
+![The Torus node](Torus.jpg "The Torus node") 
+
+In this example we will
 create a new geometry node to use, more specifically a torus geometry.
 Typically when you create a new geometry node you will have to do three
 things:
@@ -322,7 +324,9 @@ Here is an example x3d-file you can try
 
 #### PaintableTexture (new texture node)
 
-![PaintableTexture node](painting.jpg "PaintableTexture node") In this
+![PaintableTexture node](Painting.jpg "PaintableTexture node") 
+
+In this
 tutorial we want to make it possible to draw on a geometry using the
 haptics device. In order to do this we will create a new texture node
 that supports dynamic updates of the texture data. The normally

@@ -108,7 +108,7 @@ TextureCoordinateGenerator, and set the <em>mode</em> to
 `CAMERASPACEREFLECTIONVECTOR`.
 
 ![360 px|Reflective appearance created with
-ComposedCubeMapTexture.](cubemap.jpg
+ComposedCubeMapTexture.](Cubemap.jpg
 "360 px|Reflective appearance created with ComposedCubeMapTexture.")
 
 ## References

@@ -67,7 +67,9 @@ For more information, see the documentation of the separate parts.
 ## Calib
 
 ![Calibration tool running.](Candy_calib_example.jpg
-"Calibration tool running.") This is an interactive tool for calibrating
+"Calibration tool running.") 
+
+This is an interactive tool for calibrating
 the haptic instruments used with H3D API. It provides a clean and easy
 way of finding both the position calibration matrix and the rotation
 calibration of any type of haptic device supported by H3D API. With
@@ -633,7 +635,9 @@ two example device setup files available in this package:
 ### ForceTorqueIcon
 
 ![Example of ForceTorqueIcon appearance.](Candy_ForceTorqueIcon.png
-"Example of ForceTorqueIcon appearance.") This node provides a visual
+"Example of ForceTorqueIcon appearance.") 
+
+This node provides a visual
 representation of the force and torque generated through the first
 haptic instrument. There are two X3D files provided for including this
 information in a general setup file:

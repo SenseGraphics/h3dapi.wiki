@@ -11,7 +11,7 @@ at [H3DAPI
 Installation\#Source\_repositories](H3DAPI_Installation#Source_repositories "wikilink")
 and find it at `H3DAPI/examples/DepthMapSurface/`*
 
-**warning :** DepthMapSurface only works for GodObjectRenderer,
+**⚠️ Warning:** DepthMapSurface only works for GodObjectRenderer,
 RuspiniRenderer, and user implemented renderers that use the functions
 getProxyMovement and getForces of the HAPISurfaceObjects
 
@@ -68,7 +68,7 @@ Its <em>containerField</em> is set to depthMap to indicate that it
 belongs to the <em>depthMap</em> field of its parent node, the
 DepthMapSurface.
 
-![360 px|Creating depth with DepthMapSurface.](depthmap.jpg
+![360 px|Creating depth with DepthMapSurface.](Depthmap.jpg
 "360 px|Creating depth with DepthMapSurface.")
 
 ## DepthMapSurface on an IndexedFaceSet

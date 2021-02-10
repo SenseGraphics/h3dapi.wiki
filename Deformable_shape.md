@@ -2,7 +2,7 @@ H3DAPI has a DeformableShape node that models a geometry that is
 deformable on contact with a haptics device. This tutorial shows a
 simple example of DeformableShape.
 
-![340 px|Defromable shape.](deformableshape.jpg
+![340 px|Defromable shape.](Deformableshape.jpg
 "340 px|Defromable shape.")
 
 ✅ *This tutorial refers to the source code. You can download it from SVN
@@ -87,7 +87,7 @@ of all the devices related to the DeviceInfo. The list is then iterated
 through, and for every device, the proxyWeighting is set to zero so that
 the position of the proxy is always the same as the tracker.
 
-**info :** More information on HAPI and proxy-based rendering available
+**ℹ️ Info:** More information on HAPI and proxy-based rendering available
 in the [HAPI
 manual](https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/HAPI%20Manual.pdf)
 

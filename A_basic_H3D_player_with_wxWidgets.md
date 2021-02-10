@@ -8,7 +8,7 @@ possible to use other GUI libraries to work with H3D. H3DLoad, the other
 installation-bundled loader for example, is created with the GLUT
 library.
 
-**tip :** This tutorial refers extensively to the source code. It is
+**✅ Tip:** This tutorial refers extensively to the source code. It is
 recommended that you refer to the source files as you proceed through
 the tutorial. The source code for this tutorial can be downloaded from
 [H3D Downloads](https://github.com/SenseGraphics/h3dapi/releases).
@@ -37,7 +37,7 @@ pre-implemented `WxWidgetsWindow` class that does this. In H3DAPI,
 [`GLUTWindow`](https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3DAPI/html/classH3D_1_1GLUTWindow.html)
 for applications using the GLUT framework.
 
-**tip :** The `WxWidgetsWindow` class is included in the source for this
+**✅ Tip:** The `WxWidgetsWindow` class is included in the source for this
 tutorial, and can be reused in your own H3D-wxWidgets project.
 
 Our general strategy is thus so:
@@ -185,10 +185,10 @@ MyFrame::MyFrame( ... ) : wxFrame( ... ) {
 With these connections, interaction with an item (e.g. `itemOpen`), will
 trigger an event handled by the assigned handler (e.g. `OnOpen`).
 
-**info :** If you are new to WxWidgets, more information is available at
+**ℹ️ Info:** If you are new to WxWidgets, more information is available at
 [wxWidgets.org](http://www.wxwidgets.org).
 
-**tip :** The wxFormBuilder tool is useful for rapid wxWidgets GUI
+**✅ Tip:** The wxFormBuilder tool is useful for rapid wxWidgets GUI
 development. Check it out [here](http://wxformbuilder.org/).
 
 ### Defining event handlers

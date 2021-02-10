@@ -2,7 +2,9 @@
 
 ![Screen shot from a volume rendered with
 MedX3D](Volren_seg_mrt8_angio2.x3d.png
-"Screen shot from a volume rendered with MedX3D") MedX3D is an
+"Screen shot from a volume rendered with MedX3D") 
+
+MedX3D is an
 implementation of Volume Rendering component of X3D.
 
 MedX3D contains nodes for visual rendering of volume data, such as
@@ -157,7 +159,9 @@ perhaps change the example X3D files provided with MedX3D.
 ### MedX3DDemo
 
 ![Old screen shot from MedX3DDemo](MedX3DDemoScreenShot.png
-"Old screen shot from MedX3DDemo") MedX3DDemo is an example application
+"Old screen shot from MedX3DDemo") 
+
+MedX3DDemo is an example application
 that lets the user load some volume data and explore it by choosing a
 render style and setting the properties of the styles.
 

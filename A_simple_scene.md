@@ -1,4 +1,6 @@
-![A simple scene](Asimplescene.jpg "A simple scene") This is a simple
+![A simple scene](Asimplescene.jpg "A simple scene") 
+
+This is a simple
 scene to illustrate the use of the more common nodes in X3D.
 
 <strong>Learning objectives:</strong>

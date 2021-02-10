@@ -12,7 +12,7 @@ a bit of extra scene set-up in `init.py` and an extra interaction.py
 that contains only four fields to model this program of mass
 destruction.
 
-**tip :** This tutorial makes extensive reference to the code. To avoid
+**✅ Tip:** This tutorial makes extensive reference to the code. To avoid
 frustration and to follow the code snippets here clearly, you may
 download the complete code files for this tutorial
 [here](http://www.h3d.org/uploads/examples/match_bomb.zip). Note that

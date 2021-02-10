@@ -235,7 +235,7 @@ the function. In this case we specify the functions f<sub>1</sub>=10y,
 f<sub>2</sub>=0 and f<sub>3</sub>=0, which eventually determines the
 force of the effect to be <strong>F</strong> = \<10y, 0, 0\>.
 
-**info :** The source code for this example contains additional
+**ℹ️ Info:** The source code for this example contains additional
 interfacing with ToggleGroup. ToggleGroup is discussed in [Magnetic
 geometry effect](Force_effects#Magnetic_geometry_effect "wikilink")
 above and will not be repeated here for purpose of brevity.

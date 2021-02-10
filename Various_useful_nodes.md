@@ -31,8 +31,10 @@ images from the camera and is very simple to use.
 
 ### PaintableTexture
 
-![Showing off great painting skills](painting.jpg
-"Showing off great painting skills") The PaintableTexture node allows
+![Showing off great painting skills](Painting.jpg
+"Showing off great painting skills") 
+
+The PaintableTexture node allows
 for real-time updates of a texture, by changing the pixel values at
 specified texture coordinates. It is a simple implementation that only
 sets the pixel at a texture coordinate but can be easily extended to
@@ -164,8 +166,10 @@ receiver.x3d
 
 ### Torus
 
-![Screen shot of Torus geometry](torus.jpg
-"Screen shot of Torus geometry") The Torus node provides a torus
+![Screen shot of Torus geometry](Torus.jpg
+"Screen shot of Torus geometry") 
+
+The Torus node provides a torus
 geometry using the glut library to generate it. There is a
 [tutorial](Tutorials#Creating_new_node_types "wikilink") available here
 that explains the c++-code used for the node.
@@ -184,10 +188,13 @@ that explains the c++-code used for the node.
 
 ### Shadow nodes
 
-![Screen shot shadow nodes in use](shadows.jpg
-"Screen shot shadow nodes in use") <span style="color:red">**These nodes
+![Screen shot shadow nodes in use](Shadows.jpg
+"Screen shot shadow nodes in use") 
+
+<span style="color:red">**These nodes
 and shadows in general are included in the latest releases of H3D and
 there is no need to use them from UsefulNodes.**</span>  
+
 The shadow nodes is a collection of nodes(ShadowCaster, ShadowBox,
 ShadowSphere) that let objects cast shadows. It uses shadow volumes and
 the stencil buffer to accomplish this. Currently only boxes and spheres

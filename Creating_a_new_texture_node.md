@@ -1,6 +1,8 @@
 ## PaintableTexture (new texture node)
 
-![PaintableTexture node](painting.jpg "PaintableTexture node") In this
+![PaintableTexture node](Painting.jpg "PaintableTexture node") 
+
+In this
 tutorial we want to make it possible to draw on a geometry using the
 haptics device. In order to do this we will create a new texture node
 that supports dynamic updates of the texture data. The normally

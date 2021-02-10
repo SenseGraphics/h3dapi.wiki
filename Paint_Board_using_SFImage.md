@@ -1,5 +1,7 @@
 ![Paintboard-screenshot.png](Paintboard-screenshot.png
-"Paintboard-screenshot.png") This example demonstrates the use of
+"Paintboard-screenshot.png") 
+
+This example demonstrates the use of
 SFImage in ECMAScript SpiderMonkey implementation to implement a
 paintable board using the haptic device. Unlike other examples which use
 X3D, we use VRML (X3DV) in this example.

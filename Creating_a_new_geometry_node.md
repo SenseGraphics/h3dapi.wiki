@@ -6,7 +6,9 @@ named "Various useful nodes".
 
 ## Torus (new geometry node)
 
-![The Torus node](torus.jpg "The Torus node") In this example we will
+![The Torus node](Torus.jpg "The Torus node") 
+
+In this example we will
 create a new geometry node to use, more specifically a torus geometry.
 Typically when you create a new geometry node you will have to do three
 things:

@@ -3,7 +3,7 @@ node that can create shapes derived from Superformula, a formula used to
 describe geometric shapes found in nature. The SuperShape node fields
 represent the parameters corresponding to Superformula.
 
-**info :** More information about Superformula
+**ℹ️ Info:** More information about Superformula
 [here](http://paulbourke.net/geometry/supershape/).
 
 ✅ *This tutorial refers to the source code. You can download it from SVN
@@ -31,7 +31,7 @@ and find it at `H3DAPI/examples/SuperShape`*
 </Group>
 ```
 
-![220 px|An example of SuperShape.](supershape.jpg
+![220 px|An example of SuperShape.](Supershape.jpg
 "220 px|An example of SuperShape.")
 
 In the example above, the Shape is contained in a FitToBoxTransform

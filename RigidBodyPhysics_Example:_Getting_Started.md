@@ -1,5 +1,7 @@
-![rbp\_gettingstarted.png](rbp_gettingstarted.png
-"rbp_gettingstarted.png") Welcome to the very first example of H3DAPI
+![rbp\_gettingstarted.png](Rbp_gettingstarted.png
+"rbp_gettingstarted.png") 
+
+Welcome to the very first example of H3DAPI
 [H3DPhysics
 (RigidBodyPhysics)](H3DPhysics_\(RigidBodyPhysics\) "wikilink") (RBP),
 in this example we'll show you how to add physics-enabled simulation to

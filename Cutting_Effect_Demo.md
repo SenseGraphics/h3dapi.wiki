@@ -14,12 +14,12 @@ that this example does not actually change the geometry of the shape
 during cutting, but simply produces the haptic and graphic effects to
 create the *illusion* of cutting.
 
-**tip :** The following tutorial will make a lot more sense if you first
+**✅ Tip:** The following tutorial will make a lot more sense if you first
 download and try the demo application. You can [download the source code
 here](ftp://www.h3dapi.org/pub/Demos/CuttingSimulation.zip). Please read
 on for compilation and usage instructions.
 
-**info :** This tutorial does not assume much previous experience of
+**ℹ️ Info:** This tutorial does not assume much previous experience of
 H3DAPI, but a basic understanding of 3D geometry and a very basic idea
 of how the God Object haptic rendering method works will be helpful (see
 Chapter 4 of the [HAPI
@@ -37,7 +37,7 @@ Subjects discussed in this tutorial include:
 
 ## Overview
 
-**info :** To get the most out of this tutorial you will need a haptic
+**ℹ️ Info:** To get the most out of this tutorial you will need a haptic
 device that supports rotation (i.e. has rotation encoders), so that you
 can control the angle of the scalpel in the demo. You can still learn
 from this tutorial if you use another type of haptic device, but the

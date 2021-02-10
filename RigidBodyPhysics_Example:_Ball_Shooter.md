@@ -1,4 +1,6 @@
-![Ballshooter1.jpg](Ballshooter1.jpg "Ballshooter1.jpg") This simple
+![Ballshooter1.jpg](Ballshooter1.jpg "Ballshooter1.jpg") 
+
+This simple
 application demonstrates the use of [H3DPhysics
 (RigidBodyPhysics)](H3DPhysics_\(RigidBodyPhysics\) "wikilink") engine.
 It's a ball shooting game where player control the haptics device and

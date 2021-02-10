@@ -1,4 +1,6 @@
-![Ballwithrope.gif](Ballwithrope.gif "Ballwithrope.gif") This simple
+![Ballwithrope.gif](Ballwithrope.gif "Ballwithrope.gif") 
+
+This simple
 application demonstrates the use of [H3DPhysics
 (RigidBodyPhysics)](H3DPhysics_\(RigidBodyPhysics\) "wikilink") engine.
 A ball and a haptics device are attached to both ends of a elastic rope.

@@ -1,4 +1,6 @@
-![Deformed clay.](Deformshape_clay.jpg "Deformed clay.") In the previous
+![Deformed clay.](Deformshape_clay.jpg "Deformed clay.") 
+
+In the previous
 [Deformable shape](Deformable_shape "wikilink") example, the geometry
 returns to its original shape when there is no contact with the haptics
 device. This behaviour can be changed by adjusting the
@@ -144,7 +146,9 @@ d.restingCoord.route( h.coord )
 
 We route DeformableShape's <em>restingCoord</em> to the coordinates of
 its <em>hapticGeometry</em>. Now the haptic triangles are drawn from the
-updated coordinates. ![Deformed clay with updated haptic
+updated coordinates. 
+
+![Deformed clay with updated haptic
 triangles.](Deformshape_haptictriangles2.jpg
 "Deformed clay with updated haptic triangles.")
 

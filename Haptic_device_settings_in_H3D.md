@@ -84,7 +84,7 @@ To set up multiple 3D Systems devices in H3D, the following steps apply:
     ```
 6.  Save the file to `$H3D_ROOT/settings/common/device`
 
-**tip :** It can also be saved to $H3D\_ROOT/settings/display/ and in
+**✅ Tip:** It can also be saved to $H3D\_ROOT/settings/display/ and in
 the respective immersive workbench directories.
 
 <li>
@@ -94,7 +94,7 @@ the new device configuration.
 
 </li>
 
-**tip :** H3DLoad Settings is found at
+**✅ Tip:** H3DLoad Settings is found at
 $H3D\_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at
 Start menu \> H3DAPI \> H3DLoad settings.)
 
@@ -102,7 +102,7 @@ Start menu \> H3DAPI \> H3DLoad settings.)
 
 #### Force Dimension
 
-**warning :** Dual setup for Force Dimension requires at least HAPI
+**⚠️ Warning:** Dual setup for Force Dimension requires at least HAPI
 trunk (revision 440) or HAPI branch 1.0.1 (revision 441). This feature
 is not included in the releases H3DAPI 2.0 and HAPI 1.0.
 
@@ -125,7 +125,7 @@ apply:
     ```
 2.  Save the file to `$H3D_ROOT/settings/common/device`
 
-**tip :** It can also be saved to $H3D\_ROOT/settings/display/ and in
+**✅ Tip:** It can also be saved to $H3D\_ROOT/settings/display/ and in
 the respective immersive workbench directories.
 
 <li>
@@ -135,7 +135,7 @@ the new device configuration.
 
 </li>
 
-**tip :** H3DLoad Settings is found at
+**✅ Tip:** H3DLoad Settings is found at
 $H3D\_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at
 Start menu \> H3DAPI \> H3DLoad settings.)
 
@@ -170,7 +170,7 @@ apply:
     ```
 7.  Save the file to `$H3D_ROOT/settings/common/device`
 
-**tip :** It can also be saved to $H3D\_ROOT/settings/display/ and in
+**✅ Tip:** It can also be saved to $H3D\_ROOT/settings/display/ and in
 the respective immersive workbench directories.
 
 <li>
@@ -180,7 +180,7 @@ the new device configuration.
 
 </li>
 
-**tip :** H3DLoad Settings is found at
+**✅ Tip:** H3DLoad Settings is found at
 $H3D\_ROOT/settings/SettingsGUI.py or, on Windows, by default it is at
 Start menu \> H3DAPI \> H3DLoad settings.)
 

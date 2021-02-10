@@ -1,4 +1,4 @@
-**info :** Before proceeding through the examples on this page, the
+**ℹ️ Info:** Before proceeding through the examples on this page, the
 reader should have gotten a background on H3D programming from Chapter 4
 of the [H3DAPI
 manual](https://h3d.org/wp-content/uploads/2021/02/H3DAPI_2.4/doc/H3D%20API%20Manual.pdf).

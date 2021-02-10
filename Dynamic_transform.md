@@ -70,8 +70,10 @@ with the PythonScript node.
 ## The physics
 
 ![340 px|Dynamic transformation with defined
-physics.](dynamictransform.jpg
-"340 px|Dynamic transformation with defined physics.") There are two
+physics.](Dynamictransform.jpg
+"340 px|Dynamic transformation with defined physics.") 
+
+There are two
 main aspects to consider when we define the behaviour of our cube: the
 linear forces and the angular forces. To return the cube to its original
 position we will apply on the cube the opposite of the current linear

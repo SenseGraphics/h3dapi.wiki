@@ -5,7 +5,7 @@ research project aiming at bringing haptics into volume data exploration
 interfaces and the volume data understanding process. During this
 project the algorithms needed for both simple and effective volume
 haptics were designed and the primary interface for VHTK was formed. The
-toolkit extends [ H3D API](What_is_H3D_API%3F "wikilink") by introducing
+toolkit extends [H3D API](What_is_H3D_API%3F "wikilink") by introducing
 the scene-graph nodes necessary for loading volumetric data, handling
 and processing the data and for using the data to produce both visual
 and haptic feedback.
@@ -76,16 +76,10 @@ feedback can be invaluable.
     local structure and other data features, as well as provide some
     guidance in certain tasks. The volumetric nature of many types of
     such data makes volume haptic very effective.
-
-<!-- end list -->
-
   - Needle or Biopsy Simulation : The volumetric nature of real tissues
     makes volume haptics suitable for simulation of simple interaction
     with tissues, for example pushing a needle through different tissue
     layers to perform a biopsy.
-
-<!-- end list -->
-
   - Physical Guidance : VHTK provides an arsenal of both passive and
     active modes of haptic feedback. If the best way or a suggested way
     to move the haptic instrument for any position in the virtual
@@ -233,7 +227,9 @@ video examples.
 
 ![A screen shot from the SHARC Windtunnel
 example.](VHTK_sharc_example.jpg
-"A screen shot from the SHARC Windtunnel example.") The SHARC aircraft
+"A screen shot from the SHARC Windtunnel example.") 
+
+The SHARC aircraft
 is an experimental unmanned aerial vehicle (UAV). In this example the
 air flow from a computational fluid dynamics simulation (CFD) is
 explored using multi-modal interaction. While only simple properties can
@@ -253,7 +249,9 @@ winds.
 
 ![A screen shot from the femur bone drilling
 simulation.](VHTK_bone_drilling_example.png
-"A screen shot from the femur bone drilling simulation.") When repairing
+"A screen shot from the femur bone drilling simulation.") 
+
+When repairing
 cervical hip fractures, long nails are used to fixate the bone. The
 surgeon first drills a pilot hole with a narrow drill that can be
 steered through the soft marrow during drilling. This is done mostly
@@ -270,7 +268,9 @@ data, during education or before surgery.
 
 ![A screen shot from the blood-flow exploration
 example.](VHTK_mriheart_example.png
-"A screen shot from the blood-flow exploration example.") Modern
+"A screen shot from the blood-flow exploration example.") 
+
+Modern
 MRI-scanners are capable of acquiring animated blood-flow data from
 withing a beating human heart. The phase contrast pulse sequence used to
 acquire flow information produces poor tissue contrast when used to scan
@@ -298,7 +298,9 @@ it unsuitable for close examination of the identified flow.
 
 ![A screen shot from the dichloroethane
 example.](VHTK_dichloroethane_example.jpg
-"A screen shot from the dichloroethane example.") This setup is a pretty
+"A screen shot from the dichloroethane example.") 
+
+This setup is a pretty
 simple example of how a molecule electropotential field can be explored
 using a multi-modal display. The visual rendering provide a general
 overview using iso-surfaces at zero potential and at a positive and a

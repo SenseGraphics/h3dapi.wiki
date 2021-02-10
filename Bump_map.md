@@ -45,7 +45,7 @@ is then blended with the brick wall image with the `MODULATE`
 <em>mode</em>.
 
 ![600 px|From left to right: normal map, brick wall image and
-multitextured bump map](bumpmap0.jpg
+multitextured bump map](Bumpmap0.jpg
 "600 px|From left to right: normal map, brick wall image and multitextured bump map")
 
 Up until now, the light source of the scene comes from a global light.
@@ -114,8 +114,8 @@ variables `light_pos_global`, `acc_inverse_matrix` and `points`. The the
 coordinates local to IndexedFaceSet by multiplying it with
 `acc_inverse_matrix`, and store the result in `light_pos`.
 
-![Final bump map 1](bumpmap2.jpg "Final bump map 1") ![Final bump map
-2](bumpmap1.jpg "Final bump map 2")
+![Final bump map 1](Bumpmap1.jpg "Final bump map 1") 
+![Final bump map 2](Bumpmap2.jpg "Final bump map 2")
 
 To calculate the direction of light from every point in IndexedFaceSet
 we iterate through each point and do a vector subtraction i.e.
