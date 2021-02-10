@@ -1,4 +1,4 @@
-{| cellpadding="8" align="center"
+{|
 |- style="background:#099; color:white"
 | <center><strong><big>H3DAPI</big></strong></center>
 | <center><strong><big>HAPI</big></strong></center>
@@ -8,9 +8,9 @@
 * [[What_you_can_do_with_H3DAPI|What you can do with H3DAPI]]
 * [[H3DAPI_Installation|Installation]]
 * [[Design_concepts|Design concepts]]
-* [[Getting started with H3DAPI|Getting started with H3DAPI]]
-* [[Advanced H3DAPI programming|Advanced H3DAPI programming]]
-* [[H3DAPI Tutorials|H3DAPI Tutorials]]
+* [[Getting_started_with_H3DAPI|Getting started with H3DAPI]]
+* [[Advanced_H3DAPI_programming|Advanced H3DAPI programming]]
+* [[H3DAPI_Tutorials|H3DAPI Tutorials]]
 * [[H3DAPI_Python_Interface|H3DAPI Python Interface]]
 * [[Haptic_device_settings_in_H3D|Haptic device settings in H3D]]
 * [[Further_reading|Further reading]]
